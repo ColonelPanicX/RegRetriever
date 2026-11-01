@@ -1,8 +1,8 @@
-"""Unit tests for compligator.ui."""
+"""Unit tests for regretriever.ui."""
 
 import pytest
 
-from compligator.ui import WIDTH, visual_len
+from regretriever.ui import WIDTH, visual_len
 
 
 @pytest.mark.unit
@@ -26,7 +26,7 @@ def test_visual_len_emoji():
 @pytest.mark.unit
 def test_visual_len_zero_width():
     # Variation selectors are zero-width
-    assert visual_len("\uFE0F") == 0
+    assert visual_len("\ufe0f") == 0
 
 
 @pytest.mark.unit

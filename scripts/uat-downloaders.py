@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""UAT test runner for CompliGator downloaders.
+"""UAT test runner for RegRetriever downloaders.
 
 Calls each downloader's run() directly (bypasses the interactive CLI) and
 prints a structured pass/fail results table. Large-file frameworks are tested
@@ -33,7 +33,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from compligator.downloaders import SERVICES, SERVICES_BY_KEY  # noqa: E402
+from regretriever.downloaders import SERVICES, SERVICES_BY_KEY  # noqa: E402
 
 # Frameworks that are too large for live automated UAT — tested in dry-run mode.
 # Dry-run still exercises API/scrape discovery logic; it just skips the actual download.
@@ -151,7 +151,7 @@ def run_uat(keys: list[str], output_dir: Path) -> int:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="CompliGator downloader UAT runner",
+        description="RegRetriever downloader UAT runner",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     group = parser.add_mutually_exclusive_group()

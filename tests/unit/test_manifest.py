@@ -1,4 +1,4 @@
-"""Unit tests for compligator.manifest."""
+"""Unit tests for regretriever.manifest."""
 
 import json
 import os
@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from compligator.manifest import (
+from regretriever.manifest import (
     Manifest,
     FrameworkEntry,
     _CACHE_TTL_HOURS,
@@ -119,7 +119,7 @@ def test_bundled_manifest_has_known_frameworks() -> None:
 
 @pytest.mark.unit
 def test_bundled_manifest_covers_all_services() -> None:
-    from compligator.downloaders import SERVICES
+    from regretriever.downloaders import SERVICES
 
     manifest = _load_bundled()
     missing = [s.key for s in SERVICES if manifest.get(s.key) is None]
@@ -133,10 +133,10 @@ def test_bundled_manifest_covers_all_services() -> None:
 
 @pytest.mark.unit
 def test_load_manifest_returns_manifest(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("compligator.manifest._CACHE_FILE", tmp_path / "cache.json")
-    monkeypatch.setattr("compligator.manifest._CACHE_DIR", tmp_path)
+    monkeypatch.setattr("regretriever.manifest._CACHE_FILE", tmp_path / "cache.json")
+    monkeypatch.setattr("regretriever.manifest._CACHE_DIR", tmp_path)
     # Patch remote fetch to always fail so we fall through to bundled
-    monkeypatch.setattr("compligator.manifest._fetch_remote", lambda: None)
+    monkeypatch.setattr("regretriever.manifest._fetch_remote", lambda: None)
 
     manifest = load_manifest()
     assert isinstance(manifest, Manifest)
@@ -147,9 +147,9 @@ def test_load_manifest_uses_valid_cache(tmp_path: Path, monkeypatch: pytest.Monk
     cache_file = tmp_path / "cache.json"
     cache_file.write_text(json.dumps(_VALID_RAW), encoding="utf-8")
 
-    monkeypatch.setattr("compligator.manifest._CACHE_FILE", cache_file)
-    monkeypatch.setattr("compligator.manifest._CACHE_DIR", tmp_path)
-    monkeypatch.setattr("compligator.manifest._fetch_remote", lambda: None)
+    monkeypatch.setattr("regretriever.manifest._CACHE_FILE", cache_file)
+    monkeypatch.setattr("regretriever.manifest._CACHE_DIR", tmp_path)
+    monkeypatch.setattr("regretriever.manifest._fetch_remote", lambda: None)
 
     manifest = load_manifest()
     assert manifest.updated == "2026-04-17"
@@ -163,9 +163,9 @@ def test_load_manifest_ignores_stale_cache(tmp_path: Path, monkeypatch: pytest.M
     stale_mtime = time.time() - (_CACHE_TTL_HOURS + 1) * 3600
     os.utime(cache_file, (stale_mtime, stale_mtime))
 
-    monkeypatch.setattr("compligator.manifest._CACHE_FILE", cache_file)
-    monkeypatch.setattr("compligator.manifest._CACHE_DIR", tmp_path)
-    monkeypatch.setattr("compligator.manifest._fetch_remote", lambda: None)
+    monkeypatch.setattr("regretriever.manifest._CACHE_FILE", cache_file)
+    monkeypatch.setattr("regretriever.manifest._CACHE_DIR", tmp_path)
+    monkeypatch.setattr("regretriever.manifest._fetch_remote", lambda: None)
 
     # Falls through to bundled (which has different updated value)
     manifest = load_manifest()
@@ -181,9 +181,9 @@ def test_load_manifest_ignores_wrong_schema_cache(
     cache_file = tmp_path / "cache.json"
     cache_file.write_text(json.dumps(bad_cache), encoding="utf-8")
 
-    monkeypatch.setattr("compligator.manifest._CACHE_FILE", cache_file)
-    monkeypatch.setattr("compligator.manifest._CACHE_DIR", tmp_path)
-    monkeypatch.setattr("compligator.manifest._fetch_remote", lambda: None)
+    monkeypatch.setattr("regretriever.manifest._CACHE_FILE", cache_file)
+    monkeypatch.setattr("regretriever.manifest._CACHE_DIR", tmp_path)
+    monkeypatch.setattr("regretriever.manifest._fetch_remote", lambda: None)
 
     manifest = load_manifest()
     assert manifest.schema_version == _SCHEMA_VERSION

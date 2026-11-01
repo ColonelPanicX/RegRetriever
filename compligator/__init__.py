@@ -1,1 +1,0 @@
-"""CompliGator — compliance document aggregator."""

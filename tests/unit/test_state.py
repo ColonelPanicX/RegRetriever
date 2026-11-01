@@ -1,11 +1,11 @@
-"""Unit tests for compligator.state."""
+"""Unit tests for regretriever.state."""
 
 import json
 from pathlib import Path
 
 import pytest
 
-from compligator.state import StateFile
+from regretriever.state import StateFile
 
 
 @pytest.fixture
@@ -87,3 +87,16 @@ def test_state_persists_across_instances(state_dir: Path) -> None:
 def test_unknown_service_total_returns_zero(state_dir: Path) -> None:
     state = StateFile(state_dir)
     assert state.get_service_total("nonexistent") == 0
+
+
+@pytest.mark.unit
+def test_legacy_state_file_is_migrated(state_dir: Path) -> None:
+    dest = state_dir / "old.pdf"
+    dest.write_bytes(b"data")
+    StateFile(state_dir).record(dest, "https://example.com/old.pdf")
+    (state_dir / ".regretriever-state.json").rename(state_dir / ".compligator-state.json")
+
+    state = StateFile(state_dir)
+    assert "old.pdf" in state.entries()
+    assert (state_dir / ".regretriever-state.json").exists()
+    assert not (state_dir / ".compligator-state.json").exists()

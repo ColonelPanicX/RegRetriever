@@ -1,17 +1,17 @@
-# CompliGator 🐊
+# RegRetriever 🐕
 
-CompliGator downloads cybersecurity compliance documentation directly from the
+RegRetriever downloads cybersecurity compliance documentation directly from the
 organizations that publish it (NIST, FedRAMP, CISA, DoD, and others), keeps a local copy
 current, and converts it into Markdown and JSON that people, scripts, and AI tools can read.
 
-> **What's in a name?** CompliGator = **Compli**ance Aggre**gator**.
+> **What's in a name?** It fetches the regs, so you don't have to go digging for them.
 
-**The publisher is the authority. CompliGator is the gateway.** CompliGator ships the
+**The publisher is the authority. RegRetriever is the gateway.** RegRetriever ships the
 means of retrieving documents, not the documents themselves. Everything it collects comes
 from the original publisher into your own environment, and you remain responsible for each
 publisher's licensing and usage terms.
 
-CompliGator is not a compliance platform, scanner, assessment tool, or dashboard. It tells
+RegRetriever is not a compliance platform, scanner, assessment tool, or dashboard. It tells
 you what the source material says and where it came from; it does not tell you whether you
 are compliant.
 
@@ -25,8 +25,8 @@ are compliant.
 ## Install
 
 ```bash
-git clone https://github.com/ColonelPanicX/CompliGator.git
-cd CompliGator
+git clone https://github.com/ColonelPanicX/RegRetriever.git
+cd RegRetriever
 uv sync
 uv run playwright install chromium
 ```
@@ -34,11 +34,11 @@ uv run playwright install chromium
 ## Run
 
 ```bash
-uv run compligator             # launch the TUI
-uv run compligator --version
+uv run regretriever             # launch the TUI
+uv run regretriever --version
 ```
 
-CompliGator reads and writes its data relative to the directory you launch it from (see
+RegRetriever reads and writes its data relative to the directory you launch it from (see
 [Output](#output)). Launch it from the same directory every time.
 
 ### TUI keys
@@ -136,7 +136,7 @@ see [Manual and user-supplied documents](#manual-and-user-supplied-documents).
 
 ## How retrieval works
 
-Each framework has its own downloader in `compligator/downloaders/`. Downloaders try, in
+Each framework has its own downloader in `regretriever/downloaders/`. Downloaders try, in
 order:
 
 1. A plain HTTP request.
@@ -147,7 +147,7 @@ order:
    TUI log says when this list was used and when it was last verified.
 4. Manual acquisition, when none of the above works.
 
-CompliGator does not bypass logins, paywalls, or other access controls.
+RegRetriever does not bypass logins, paywalls, or other access controls.
 
 GitHub-hosted sources use the GitHub API. Set `GITHUB_TOKEN` to raise the API rate limit
 from 60 to 5,000 requests per hour.
@@ -160,18 +160,21 @@ access (NSA advisories, some DoD and CMMC documents). For these, the sync report
 expected filename and the page to get it from. Place the file in that framework's folder
 under `source-content/` using the expected filename.
 
-Documents you supply stay on your machine. CompliGator never uploads or redistributes them.
+Documents you supply stay on your machine. RegRetriever never uploads or redistributes them.
 
 ## Output
 
-All paths are relative to the directory you launch CompliGator from.
+_Renamed from CompliGator. Existing `.compligator-state.json` and
+`.compligator-config.json` files are picked up and renamed automatically on first launch._
+
+All paths are relative to the directory you launch RegRetriever from.
 
 ```
 source-content/                    downloaded files, one folder per framework
-source-content/.compligator-state.json   SHA-256, source URL, size, and time per file
+source-content/.regretriever-state.json   SHA-256, source URL, size, and time per file
 normalized-content/                Markdown + JSON produced by normalize
 output/                            sync reports
-.compligator-config.json           TUI settings
+.regretriever-config.json           TUI settings
 ```
 
 ### Sync reports
@@ -216,9 +219,9 @@ Source-specific notes:
 
 ```bash
 uv sync
-uv run ruff check compligator/ scripts/
-uv run black --check compligator/ scripts/
-uv run mypy compligator/
+uv run ruff check regretriever/ scripts/
+uv run black --check regretriever/ scripts/
+uv run mypy regretriever/
 uv run pytest -m "not slow"
 ```
 
@@ -232,5 +235,5 @@ uv run python scripts/uat-downloaders.py --keys cisa-kev,nist-oscal
 
 Apache License 2.0. See [LICENSE](LICENSE).
 
-The license covers CompliGator's code only. Documents retrieved with CompliGator remain
+The license covers RegRetriever's code only. Documents retrieved with RegRetriever remain
 under their publishers' terms.
