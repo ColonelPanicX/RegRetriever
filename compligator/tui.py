@@ -1,12 +1,10 @@
-"""Layer 3 — Textual TUI for CompliGator.
+"""Textual TUI for CompliGator — the interactive interface.
 
-Launched by default from ``compligator.cli.main()`` when Textual is available.
-Force the CLI menu with ``--no-tui``.
+Launched from ``compligator.cli.main()``.
 """
 
 from __future__ import annotations
 
-import json
 from datetime import datetime
 from pathlib import Path
 from typing import Optional
@@ -29,9 +27,11 @@ from textual.widgets import (
 )
 from textual.widgets.tree import TreeNode
 
-from compligator.configure import active_service_keys, get_config_path, load_config
+from compligator.configure import active_service_keys, load_config, save_config
 from compligator.downloaders import GROUPS, SERVICES, SERVICES_BY_GROUP, SERVICES_BY_KEY, ServiceDef
+from compligator.downloaders.base import DownloadResult
 from compligator.manifest import FrameworkEntry, Manifest, load_manifest
+from compligator.reporter import build_report, save_report, slugify
 from compligator.state import StateFile
 
 # ---------------------------------------------------------------------------
@@ -85,13 +85,6 @@ def _make_label(
     icon = _status_icon(on_disk, m_entry, svc.acquisition)
     count = _count_str(on_disk, m_entry)
     return f"{icon}  {svc.label:<44} [dim]{count}[/dim]"
-
-
-def _save_config_quietly(cfg: dict) -> None:
-    """Persist config without printing (safe to call from within the TUI)."""
-    path = get_config_path()
-    with open(path, "w", encoding="utf-8") as fh:
-        json.dump(cfg, fh, indent=2)
 
 
 # ---------------------------------------------------------------------------
@@ -205,7 +198,7 @@ class SettingsScreen(ModalScreen[Optional[dict]]):
         new_cfg["auto_check_on_launch"] = self.query_one("#auto-check-switch", Switch).value
         new_cfg["tracked_frameworks"] = None if len(enabled) == len(all_keys) else enabled
         new_cfg["known_frameworks"] = all_keys
-        _save_config_quietly(new_cfg)
+        save_config(new_cfg)
         self.dismiss(new_cfg)
 
 
@@ -263,6 +256,8 @@ class CompliGatorApp(App[None]):
         self._cfg: dict = load_config()
         self._node_map: dict[str, TreeNode] = {}
         self._syncing: set[str] = set()
+        self._batch_running = False
+        self._normalize_running = False
 
     # ------------------------------------------------------------------
     # Layout
@@ -285,6 +280,7 @@ class CompliGatorApp(App[None]):
             "Ready — [bold]s[/bold] sync  "
             "[bold]A[/bold] sync all  "
             "[bold]c[/bold] check  "
+            "[bold]n[/bold] normalize  "
             "[bold],[/bold] settings  "
             "[bold]q[/bold] quit"
         )
@@ -340,20 +336,22 @@ class CompliGatorApp(App[None]):
         log.write(f"[dim]{ts}[/dim]  {message}")
 
     # ------------------------------------------------------------------
-    # Sync worker
+    # Sync workers
     # ------------------------------------------------------------------
 
-    @work(thread=True, exit_on_error=False)
-    def _sync_worker(self, key: str, dry_run: bool = False) -> None:
+    def _sync_one(self, key: str, dry_run: bool = False) -> Optional[DownloadResult]:
+        """Sync one framework and log the outcome. Runs in a worker thread.
+
+        Returns the DownloadResult, or None if the runner raised.
+        """
+        svc = SERVICES_BY_KEY.get(key)
+        if svc is None:
+            self.call_from_thread(self._write_log, f"[red]Unknown service key: {key}[/red]")
+            return None
+
         # Show in-progress indicator immediately
         self._syncing.add(key)
         self.call_from_thread(self._refresh_node, key)
-
-        svc = SERVICES_BY_KEY.get(key)
-        if svc is None:
-            self._syncing.discard(key)
-            self.call_from_thread(self._write_log, f"[red]Unknown service key: {key}[/red]")
-            return
 
         prefix = "[dim][DRY RUN][/dim] " if dry_run else ""
         self.call_from_thread(self._write_log, f"{prefix}Syncing [bold]{svc.label}[/bold]…")
@@ -395,20 +393,114 @@ class CompliGatorApp(App[None]):
                 for err in result.errors:
                     self.call_from_thread(self._write_log, f"  [red]✗[/red] {err[0]}: {err[1]}")
 
+            if result.manual_required:
+                self.call_from_thread(
+                    self._write_log,
+                    f"  [yellow]![/yellow] {mn} doc(s) require manual download "
+                    "(see sync report for URLs)",
+                )
+
             if result.notices:
                 for notice in result.notices:
                     self.call_from_thread(self._write_log, f"  [yellow]![/yellow] {notice}")
+
+            return result
 
         except Exception as exc:  # noqa: BLE001
             self.call_from_thread(
                 self._write_log,
                 f"[red]✗ {svc.label} failed: {exc}[/red]",
             )
+            return None
 
         finally:
             # Always restore node to normal state
             self._syncing.discard(key)
             self.call_from_thread(self._refresh_node, key)
+
+    @work(thread=True, exit_on_error=False)
+    def _sync_worker(self, key: str, dry_run: bool = False) -> None:
+        self._sync_one(key, dry_run=dry_run)
+
+    @work(thread=True, exit_on_error=False, group="batch")
+    def _sync_batch_worker(self, keys: list[str], title: str, slug: str) -> None:
+        """Sync several frameworks one at a time, then save a sync report.
+
+        Sequential on purpose: one framework hits its publisher at a time.
+        The caller sets ``_batch_running``; this worker clears it when done.
+        """
+        try:
+            results: list[tuple[ServiceDef, Optional[DownloadResult]]] = []
+            for key in keys:
+                result = self._sync_one(key)
+                results.append((SERVICES_BY_KEY[key], result))
+
+            _screen_text, full_md = build_report(results, title)
+            report_path = save_report(full_md, self._output_dir, slug)
+            self.call_from_thread(
+                self._write_log,
+                f"[bold]{title}[/bold] finished — report saved: {report_path}",
+            )
+        finally:
+            self._batch_running = False
+
+    def _start_batch(self, keys: list[str], title: str, slug: str) -> None:
+        if self._batch_running:
+            self._write_log("[yellow]A group sync is already running — wait for it.[/yellow]")
+            return
+        self._write_log(f"{title}: {len(keys)} framework(s), one at a time…")
+        self._batch_running = True
+        self._sync_batch_worker(keys, title, slug)
+
+    # ------------------------------------------------------------------
+    # Normalize worker
+    # ------------------------------------------------------------------
+
+    @work(thread=True, exit_on_error=False, group="normalize")
+    def _normalize_worker(self, services: list[ServiceDef], label: str) -> None:
+        from compligator.normalizer import normalize_all
+
+        seen: set[str] = set()
+
+        def _progress(framework_key: str, _filename: str) -> None:
+            if framework_key not in seen:
+                seen.add(framework_key)
+                self.call_from_thread(self._write_log, f"  Normalizing {framework_key}…")
+
+        self.call_from_thread(self._write_log, f"Normalizing [bold]{label}[/bold]…")
+        try:
+            result = normalize_all(
+                self._source_dir,
+                self._normalized_dir,
+                force=False,
+                progress_callback=_progress,
+                services=services,
+            )
+        except Exception as exc:  # noqa: BLE001
+            self.call_from_thread(self._write_log, f"[red]✗ Normalization failed: {exc}[/red]")
+            return
+        finally:
+            self._normalize_running = False
+
+        if not (result.processed or result.skipped or result.errors):
+            self.call_from_thread(
+                self._write_log, "  Nothing to normalize — sync this framework first."
+            )
+            return
+
+        parts = []
+        if result.processed:
+            parts.append(f"[green]{len(result.processed)} normalized[/green]")
+        if result.skipped:
+            parts.append(f"{len(result.skipped)} already done")
+        if result.unsupported:
+            parts.append(f"{len(result.unsupported)} unsupported format")
+        if result.errors:
+            parts.append(f"[red]{len(result.errors)} error(s)[/red]")
+        self.call_from_thread(self._write_log, f"[bold]{label}[/bold]  {'  '.join(parts)}")
+        for name, err in result.errors:
+            self.call_from_thread(self._write_log, f"  [red]✗[/red] {name}: {err}")
+        self.call_from_thread(self._write_log, f"  Output: {self._normalized_dir}/")
 
     # ------------------------------------------------------------------
     # Key actions
@@ -425,28 +517,31 @@ class CompliGatorApp(App[None]):
             # Cursor is on a group header — sync the whole group
             self.action_sync_group()
 
-    def action_sync_group(self) -> None:
+    def _cursor_group(self) -> Optional[TreeNode]:
+        """Return the group node under the cursor (or the selected framework's group)."""
         node = self.query_one("#framework-tree", Tree).cursor_node
         if node is None:
-            self._write_log("[dim]Navigate to a group first (arrow keys).[/dim]")
-            return
+            return None
         group_node = node.parent if node.data else node
         if group_node is None or group_node.is_root:
+            return None
+        return group_node
+
+    def action_sync_group(self) -> None:
+        group_node = self._cursor_group()
+        if group_node is None:
             self._write_log("[dim]Navigate to a framework or group first.[/dim]")
             return
         keys = [child.data for child in group_node.children if child.data]
         if not keys:
             return
-        self._write_log(f"Syncing group [bold]{group_node.label}[/bold] ({len(keys)} frameworks)…")
-        for key in keys:
-            self._sync_worker(key)
+        group = str(group_node.label)
+        self._start_batch(keys, f"{group} Sync", slugify(group))
 
     def action_sync_all(self) -> None:
         all_keys = [s.key for s in SERVICES]
         active_keys = active_service_keys(self._cfg, all_keys)
-        self._write_log(f"Syncing all {len(active_keys)} active frameworks…")
-        for key in active_keys:
-            self._sync_worker(key)
+        self._start_batch(active_keys, "Complete Sync", "complete")
 
     def action_check_selected(self) -> None:
         node = self.query_one("#framework-tree", Tree).cursor_node
@@ -459,7 +554,24 @@ class CompliGatorApp(App[None]):
             self._write_log("[dim]Navigate to a specific framework to check it.[/dim]")
 
     def action_normalize_selected(self) -> None:
-        self._write_log("[yellow]Normalization will be wired in a future session.[/yellow]")
+        if self._normalize_running:
+            self._write_log("[yellow]Normalization is already running.[/yellow]")
+            return
+        node = self.query_one("#framework-tree", Tree).cursor_node
+        if node is None:
+            self._write_log("[dim]Navigate to a framework or group first.[/dim]")
+            return
+        if node.data:
+            svc = SERVICES_BY_KEY[node.data]
+            self._normalize_running = True
+            self._normalize_worker([svc], svc.label)
+            return
+        group_node = self._cursor_group()
+        if group_node is None:
+            return
+        svcs = [SERVICES_BY_KEY[child.data] for child in group_node.children if child.data]
+        self._normalize_running = True
+        self._normalize_worker(svcs, str(group_node.label))
 
     def action_settings(self) -> None:
         all_svcs = list(SERVICES)
