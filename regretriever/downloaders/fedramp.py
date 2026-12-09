@@ -10,6 +10,8 @@ from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
+from regretriever.catalog import CatalogError, load_catalog
+
 if TYPE_CHECKING:
     from regretriever.state import StateFile
 
@@ -25,16 +27,16 @@ from .base import (
 
 ALLOWED_EXTENSIONS = {".pdf", ".doc", ".docx", ".xlsx", ".xls", ".zip"}
 
-SOURCE_URL = "https://www.fedramp.gov/rev5/documents-templates/"
+CATALOG_KEY = "fedramp"  # source page comes from the source catalog
 DOWNLOAD_WORKERS = 4
 
 
-def _fetch_html() -> str:
+def _fetch_html(source_url: str) -> str:
     """Fetch the FedRAMP page via requests; fall back to Playwright if blocked."""
     headers = {"User-Agent": USER_AGENT}
     for attempt in range(REQUEST_RETRIES):
         try:
-            resp = requests.get(SOURCE_URL, headers=headers, timeout=REQUEST_TIMEOUT)
+            resp = requests.get(source_url, headers=headers, timeout=REQUEST_TIMEOUT)
             if resp.status_code == 200:
                 return resp.text
         except requests.RequestException:
@@ -52,13 +54,13 @@ def _fetch_html() -> str:
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
         page = browser.new_page(user_agent=USER_AGENT)
-        page.goto(SOURCE_URL, wait_until="networkidle")
+        page.goto(source_url, wait_until="networkidle")
         html = page.content()
         browser.close()
     return html
 
 
-def _parse_links(html: str) -> list[tuple[str, str]]:
+def _parse_links(html: str, source_url: str) -> list[tuple[str, str]]:
     """Return list of (filename, url) for all downloadable links."""
     soup = BeautifulSoup(html, "html.parser")
     seen: set[str] = set()
@@ -67,7 +69,7 @@ def _parse_links(html: str) -> list[tuple[str, str]]:
         href = anchor["href"].strip()
         if not href:
             continue
-        url = urljoin(SOURCE_URL, href)
+        url = urljoin(source_url, href)
         if url in seen:
             continue
         ext = Path(urlparse(url).path).suffix.lower()
@@ -87,9 +89,14 @@ def run(
 ) -> DownloadResult:
     result = DownloadResult(framework="fedramp")
     dest = output_dir / "fedramp"
+    try:
+        source_url = load_catalog().framework(CATALOG_KEY).source_page
+    except CatalogError as exc:
+        result.errors.append(("", str(exc)))
+        return result
 
-    html = _fetch_html()
-    links = _parse_links(html)
+    html = _fetch_html(source_url)
+    links = _parse_links(html, source_url)
 
     if not links:
         result.errors.append(("", "No downloadable links found on FedRAMP page"))
@@ -110,7 +117,7 @@ def run(
     def _download(item: tuple[str, str]) -> tuple[str, bool, str]:
         filename, url = item
         target = dest / filename
-        ok, msg = download_file(session, url, target, force=force, referer=SOURCE_URL, state=state)
+        ok, msg = download_file(session, url, target, force=force, referer=source_url, state=state)
         return filename, ok, msg
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=DOWNLOAD_WORKERS) as executor:

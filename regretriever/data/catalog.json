@@ -1,0 +1,502 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-09",
+  "frameworks": {
+    "cmmc": {
+      "publisher": "DoD CIO",
+      "source_page": "https://dodcio.defense.gov/cmmc/Resources-Documentation/",
+      "discovery": "scrape",
+      "documents": [
+        {
+          "id": "cmmc/cmmc-faqsv4",
+          "title": "CMMC FAQsv4",
+          "filename": "CMMC-FAQsv4.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/CMMC/CMMC-FAQsv4.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-25",
+          "section": "internal"
+        },
+        {
+          "id": "cmmc/cmmc-101-nov2025",
+          "title": "CMMC 101 Nov2025",
+          "filename": "CMMC-101-Nov2025.pdf",
+          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/CMMC-101-Nov2025.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-25",
+          "section": "internal"
+        },
+        {
+          "id": "cmmc/modeloverviewv2",
+          "title": "ModelOverviewv2",
+          "filename": "ModelOverviewv2.pdf",
+          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/ModelOverviewv2.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-25",
+          "section": "internal"
+        },
+        {
+          "id": "cmmc/scopingguidel1v2",
+          "title": "ScopingGuideL1v2",
+          "filename": "ScopingGuideL1v2.pdf",
+          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/ScopingGuideL1v2.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-25",
+          "section": "internal"
+        },
+        {
+          "id": "cmmc/assessmentguidel1v2",
+          "title": "AssessmentGuideL1v2",
+          "filename": "AssessmentGuideL1v2.pdf",
+          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/AssessmentGuideL1v2.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-25",
+          "section": "internal"
+        },
+        {
+          "id": "cmmc/scopingguidel2v2",
+          "title": "ScopingGuideL2v2",
+          "filename": "ScopingGuideL2v2.pdf",
+          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/ScopingGuideL2v2.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-25",
+          "section": "internal"
+        },
+        {
+          "id": "cmmc/assessmentguidel2v2",
+          "title": "AssessmentGuideL2v2",
+          "filename": "AssessmentGuideL2v2.pdf",
+          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/AssessmentGuideL2v2.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-25",
+          "section": "internal"
+        },
+        {
+          "id": "cmmc/scopingguidel3v2",
+          "title": "ScopingGuideL3v2",
+          "filename": "ScopingGuideL3v2.pdf",
+          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/ScopingGuideL3v2.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-25",
+          "section": "internal"
+        },
+        {
+          "id": "cmmc/assessmentguidel3v2",
+          "title": "AssessmentGuideL3v2",
+          "filename": "AssessmentGuideL3v2.pdf",
+          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/AssessmentGuideL3v2.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-25",
+          "section": "internal"
+        },
+        {
+          "id": "cmmc/hashingguide-v2-14",
+          "title": "HashingGuide v2.14",
+          "filename": "HashingGuide_v2.14.pdf",
+          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/HashingGuide_v2.14.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-25",
+          "section": "internal"
+        },
+        {
+          "id": "cmmc/cmmc-alignmentnist-standards",
+          "title": "CMMC AlignmentNIST Standards",
+          "filename": "CMMC-AlignmentNIST-Standards.pdf",
+          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/CMMC-AlignmentNIST-Standards.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-25",
+          "section": "internal"
+        },
+        {
+          "id": "cmmc/cmmc-sprs",
+          "title": "CMMC SPRS",
+          "filename": "CMMC-SPRS.pdf",
+          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/CMMC-SPRS.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-25",
+          "section": "internal"
+        },
+        {
+          "id": "cmmc/cmmc-emass",
+          "title": "CMMC eMASS",
+          "filename": "CMMC-eMASS.pdf",
+          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/CMMC-eMASS.pdf?ver=l-hPeQGKDLRXdQrpxM2AQg%3d%3d",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-25",
+          "section": "internal"
+        },
+        {
+          "id": "cmmc/fedramp-authorizationequivalency",
+          "title": "FedRAMP AuthorizationEquivalency",
+          "filename": "FedRAMP-AuthorizationEquivalency.pdf",
+          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/FedRAMP-AuthorizationEquivalency.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-25",
+          "section": "internal"
+        },
+        {
+          "id": "cmmc/cmmc-levelsdeterminationbrief-v2",
+          "title": "CMMC LevelsDeterminationBrief v2",
+          "filename": "CMMC-LevelsDeterminationBrief_v2.pdf",
+          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/CMMC-LevelsDeterminationBrief_v2.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-25",
+          "section": "internal"
+        },
+        {
+          "id": "cmmc/techimplementationcmmc-rqrmnts",
+          "title": "TechImplementationCMMC Rqrmnts",
+          "filename": "TechImplementationCMMC-Rqrmnts.pdf",
+          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/TechImplementationCMMC-Rqrmnts.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-25",
+          "section": "internal"
+        },
+        {
+          "id": "cmmc/orgdefinedparmsnistsp800-171",
+          "title": "OrgDefinedParmsNISTSP800 171",
+          "filename": "OrgDefinedParmsNISTSP800-171.pdf",
+          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/OrgDefinedParmsNISTSP800-171.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-25",
+          "section": "internal"
+        },
+        {
+          "id": "cmmc/cmmc-assessment-process-v2-0",
+          "title": "CMMC Assessment Process v2.0",
+          "filename": "CMMC_Assessment_Process_v2.0.pdf",
+          "url": "https://cyberab.org/Portals/0/CMMC%20Assessment%20Process%20v2.0.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-25",
+          "section": "external"
+        },
+        {
+          "id": "cmmc/500090p",
+          "title": "500090p",
+          "filename": "500090p.PDF",
+          "url": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/500090p.PDF",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-25",
+          "section": "external"
+        },
+        {
+          "id": "cmmc/fulcrumadvstrat",
+          "title": "FulcrumAdvStrat",
+          "filename": "FulcrumAdvStrat.pdf",
+          "url": "https://dodcio.defense.gov/Portals/0/Documents/Library/FulcrumAdvStrat.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-25",
+          "section": "external"
+        }
+      ]
+    },
+    "cisa-bod": {
+      "publisher": "CISA",
+      "source_page": "https://www.cisa.gov/directives",
+      "discovery": "scrape",
+      "documents": [
+        {
+          "id": "cisa-bod/bod-26-02-mitigating-risk-end-support-edge-devices",
+          "title": "bod 26 02 mitigating risk end support edge devices",
+          "filename": "bod-26-02-mitigating-risk-end-support-edge-devices.html",
+          "url": "https://www.cisa.gov/news-events/directives/bod-26-02-mitigating-risk-end-support-edge-devices",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-26"
+        },
+        {
+          "id": "cisa-bod/bod-25-01-implementing-secure-practices-cloud-services",
+          "title": "bod 25 01 implementing secure practices cloud services",
+          "filename": "bod-25-01-implementing-secure-practices-cloud-services.html",
+          "url": "https://www.cisa.gov/news-events/directives/bod-25-01-implementing-secure-practices-cloud-services",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-26"
+        },
+        {
+          "id": "cisa-bod/bod-25-01-implementation-guidance-implementing-secure-practices-cloud-services",
+          "title": "bod 25 01 implementation guidance implementing secure practices cloud services",
+          "filename": "bod-25-01-implementation-guidance-implementing-secure-practices-cloud-services.html",
+          "url": "https://www.cisa.gov/news-events/directives/bod-25-01-implementation-guidance-implementing-secure-practices-cloud-services",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-26"
+        },
+        {
+          "id": "cisa-bod/binding-operational-directive-23-02",
+          "title": "binding operational directive 23 02",
+          "filename": "binding-operational-directive-23-02.html",
+          "url": "https://www.cisa.gov/news-events/directives/binding-operational-directive-23-02",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-26"
+        },
+        {
+          "id": "cisa-bod/bod-23-02-implementation-guidance-mitigating-risk-internet-exposed-management-interfaces",
+          "title": "bod 23 02 implementation guidance mitigating risk internet exposed management interfaces",
+          "filename": "bod-23-02-implementation-guidance-mitigating-risk-internet-exposed-management-interfaces.html",
+          "url": "https://www.cisa.gov/news-events/directives/bod-23-02-implementation-guidance-mitigating-risk-internet-exposed-management-interfaces",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-26"
+        },
+        {
+          "id": "cisa-bod/bod-23-01-improving-asset-visibility-and-vulnerability-detection-federal-networks",
+          "title": "bod 23 01 improving asset visibility and vulnerability detection federal networks",
+          "filename": "bod-23-01-improving-asset-visibility-and-vulnerability-detection-federal-networks.html",
+          "url": "https://www.cisa.gov/news-events/directives/bod-23-01-improving-asset-visibility-and-vulnerability-detection-federal-networks",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-26"
+        },
+        {
+          "id": "cisa-bod/bod-23-01-implementation-guidance-improving-asset-visibility-and-vulnerability-detection-federal",
+          "title": "bod 23 01 implementation guidance improving asset visibility and vulnerability detection federal",
+          "filename": "bod-23-01-implementation-guidance-improving-asset-visibility-and-vulnerability-detection-federal.html",
+          "url": "https://www.cisa.gov/news-events/directives/bod-23-01-implementation-guidance-improving-asset-visibility-and-vulnerability-detection-federal",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-26"
+        },
+        {
+          "id": "cisa-bod/bod-22-01-reducing-significant-risk-known-exploited-vulnerabilities",
+          "title": "bod 22 01 reducing significant risk known exploited vulnerabilities",
+          "filename": "bod-22-01-reducing-significant-risk-known-exploited-vulnerabilities.html",
+          "url": "https://www.cisa.gov/news-events/directives/bod-22-01-reducing-significant-risk-known-exploited-vulnerabilities",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-26"
+        },
+        {
+          "id": "cisa-bod/bod-20-01-develop-and-publish-vulnerability-disclosure-policy",
+          "title": "bod 20 01 develop and publish vulnerability disclosure policy",
+          "filename": "bod-20-01-develop-and-publish-vulnerability-disclosure-policy.html",
+          "url": "https://www.cisa.gov/news-events/directives/bod-20-01-develop-and-publish-vulnerability-disclosure-policy",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-26"
+        },
+        {
+          "id": "cisa-bod/bod-19-02-vulnerability-remediation-requirements-internet-accessible-systems",
+          "title": "bod 19 02 vulnerability remediation requirements internet accessible systems",
+          "filename": "bod-19-02-vulnerability-remediation-requirements-internet-accessible-systems.html",
+          "url": "https://www.cisa.gov/news-events/directives/bod-19-02-vulnerability-remediation-requirements-internet-accessible-systems",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-26"
+        },
+        {
+          "id": "cisa-bod/bod-18-02-securing-high-value-assets",
+          "title": "bod 18 02 securing high value assets",
+          "filename": "bod-18-02-securing-high-value-assets.html",
+          "url": "https://www.cisa.gov/news-events/directives/bod-18-02-securing-high-value-assets",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-26"
+        },
+        {
+          "id": "cisa-bod/bod-18-01-enhance-email-and-web-security",
+          "title": "bod 18 01 enhance email and web security",
+          "filename": "bod-18-01-enhance-email-and-web-security.html",
+          "url": "https://www.cisa.gov/news-events/directives/bod-18-01-enhance-email-and-web-security",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-26"
+        },
+        {
+          "id": "cisa-bod/bod-17-01-removal-kaspersky-branded-products",
+          "title": "bod 17 01 removal kaspersky branded products",
+          "filename": "bod-17-01-removal-kaspersky-branded-products.html",
+          "url": "https://www.cisa.gov/news-events/directives/bod-17-01-removal-kaspersky-branded-products",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-26"
+        },
+        {
+          "id": "cisa-bod/bod-16-03-2016-agency-cybersecurity-reporting-requirements",
+          "title": "bod 16 03 2016 agency cybersecurity reporting requirements",
+          "filename": "bod-16-03-2016-agency-cybersecurity-reporting-requirements.html",
+          "url": "https://www.cisa.gov/news-events/directives/bod-16-03-2016-agency-cybersecurity-reporting-requirements",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-26"
+        },
+        {
+          "id": "cisa-bod/bod-16-02-threat-network-infrastructure-devices",
+          "title": "bod 16 02 threat network infrastructure devices",
+          "filename": "bod-16-02-threat-network-infrastructure-devices.html",
+          "url": "https://www.cisa.gov/news-events/directives/bod-16-02-threat-network-infrastructure-devices",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-26"
+        },
+        {
+          "id": "cisa-bod/binding-operational-directive-16-01",
+          "title": "binding operational directive 16 01",
+          "filename": "binding-operational-directive-16-01.html",
+          "url": "https://www.cisa.gov/news-events/directives/binding-operational-directive-16-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-26"
+        },
+        {
+          "id": "cisa-bod/binding-operational-directive-15-01",
+          "title": "binding operational directive 15 01",
+          "filename": "binding-operational-directive-15-01.html",
+          "url": "https://www.cisa.gov/news-events/directives/binding-operational-directive-15-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": "2026-02-26"
+        }
+      ]
+    },
+    "cisa-ed": {
+      "publisher": "CISA",
+      "source_page": "https://www.cisa.gov/directives",
+      "discovery": "scrape",
+      "documents": []
+    },
+    "cisa-zt": {
+      "publisher": "CISA",
+      "source_page": "https://www.cisa.gov/zero-trust-maturity-model",
+      "discovery": "none",
+      "documents": [
+        {
+          "id": "cisa-zt/cisa-ztmm-v2-0",
+          "title": "CISA ZTMM v2.0",
+          "filename": "CISA-ZTMM-v2.0.pdf",
+          "url": "https://www.cisa.gov/sites/default/files/2023-04/zero_trust_maturity_model_v2_508.pdf",
+          "mirrors": [],
+          "fetch": "browser-download",
+          "keywords": [],
+          "verified": "2026-03-01"
+        }
+      ]
+    },
+    "cisa-kev": {
+      "publisher": "CISA",
+      "source_page": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "discovery": "none",
+      "documents": [
+        {
+          "id": "cisa-kev/known-exploited-vulnerabilities-json",
+          "title": "known exploited vulnerabilities",
+          "filename": "known_exploited_vulnerabilities.json",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": null
+        },
+        {
+          "id": "cisa-kev/known-exploited-vulnerabilities-csv",
+          "title": "known exploited vulnerabilities",
+          "filename": "known_exploited_vulnerabilities.csv",
+          "url": "https://www.cisa.gov/sites/default/files/csv/known_exploited_vulnerabilities.csv",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": null
+        }
+      ]
+    },
+    "nist-privacy": {
+      "publisher": "NIST",
+      "source_page": "https://www.nist.gov/privacy-framework",
+      "discovery": "none",
+      "documents": [
+        {
+          "id": "nist-privacy/nist-privacy-framework-v1-0",
+          "title": "NIST Privacy Framework v1.0",
+          "filename": "NIST-Privacy-Framework-v1.0.pdf",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "verified": null
+        }
+      ]
+    },
+    "fedramp": {
+      "publisher": "FedRAMP (GSA)",
+      "source_page": "https://www.fedramp.gov/rev5/documents-templates/",
+      "discovery": "scrape",
+      "documents": []
+    },
+    "nist-finals": {
+      "publisher": "NIST",
+      "source_page": "https://csrc.nist.gov/publications/final-pubs",
+      "discovery": "listing",
+      "documents": []
+    },
+    "nist-drafts": {
+      "publisher": "NIST",
+      "source_page": "https://csrc.nist.gov/publications/draft-pubs",
+      "discovery": "listing",
+      "documents": []
+    },
+    "disa": {
+      "publisher": "DISA",
+      "source_page": "https://www.cyber.mil/stigs/downloads",
+      "discovery": "probe",
+      "probe_base": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/",
+      "documents": []
+    }
+  }
+}

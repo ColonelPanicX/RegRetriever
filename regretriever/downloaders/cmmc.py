@@ -3,7 +3,7 @@
 Fetch strategy (in order):
 1. Plain requests.get() on the resources page — works if DoD WAF allows the request
 2. Playwright headless browser — fallback if plain request is access-denied
-3. Curated KNOWN_URLS list — used when the page itself cannot be scraped; the
+3. Known URLs from the source catalog — used when the page itself cannot be scraped; the
    individual PDF URLs are direct and publicly accessible even when the HTML
    page is blocked
 """
@@ -12,11 +12,14 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import TYPE_CHECKING, Optional
-from urllib.parse import unquote, urljoin, urlparse
+from urllib.parse import urljoin, urlparse
 
 import requests
 
+from regretriever.catalog import CatalogError, load_catalog
+
 if TYPE_CHECKING:
+    from regretriever.catalog import FrameworkSource
     from regretriever.state import StateFile
 
 from .base import (
@@ -28,7 +31,22 @@ from .base import (
     sanitize_filename,
 )
 
-SOURCE_URL = "https://dodcio.defense.gov/cmmc/Resources-Documentation/"
+CATALOG_KEY = "cmmc"
+
+
+def _source() -> "FrameworkSource":
+    """This framework's entry in the source catalog (source page + known URLs)."""
+    return load_catalog().framework(CATALOG_KEY)
+
+
+def _source_url() -> str:
+    return _source().source_page
+
+
+def _known_verified() -> str:
+    return _source().verified or "unknown"
+
+
 ALLOWED_EXTENSIONS = {".pdf", ".doc", ".docx"}
 
 # DNN CMS module IDs for the two content sections on the CMMC resources page.
@@ -44,53 +62,6 @@ _ACCESS_DENIED_TITLE = "access denied"
 # Curated fallback URL list
 # ---------------------------------------------------------------------------
 
-# Date these URLs were last manually verified against SOURCE_URL.
-# Update KNOWN_URLS_VERIFIED whenever you re-confirm the list is current.
-KNOWN_URLS_VERIFIED = "2026-02-25"
-
-# Direct download URLs extracted from SOURCE_URL.
-# Used as a fallback when the resources page cannot be scraped automatically.
-# Format: (section, url)  — section matches SECTION_MODULES keys above.
-KNOWN_URLS: list[tuple[str, str]] = [
-    ("internal", "https://dowcio.war.gov/Portals/0/Documents/CMMC/CMMC-FAQsv4.pdf"),
-    ("internal", "https://dodcio.defense.gov/Portals/0/Documents/CMMC/CMMC-101-Nov2025.pdf"),
-    ("internal", "https://dodcio.defense.gov/Portals/0/Documents/CMMC/ModelOverviewv2.pdf"),
-    ("internal", "https://dodcio.defense.gov/Portals/0/Documents/CMMC/ScopingGuideL1v2.pdf"),
-    ("internal", "https://dodcio.defense.gov/Portals/0/Documents/CMMC/AssessmentGuideL1v2.pdf"),
-    ("internal", "https://dodcio.defense.gov/Portals/0/Documents/CMMC/ScopingGuideL2v2.pdf"),
-    ("internal", "https://dodcio.defense.gov/Portals/0/Documents/CMMC/AssessmentGuideL2v2.pdf"),
-    ("internal", "https://dodcio.defense.gov/Portals/0/Documents/CMMC/ScopingGuideL3v2.pdf"),
-    ("internal", "https://dodcio.defense.gov/Portals/0/Documents/CMMC/AssessmentGuideL3v2.pdf"),
-    ("internal", "https://dodcio.defense.gov/Portals/0/Documents/CMMC/HashingGuide_v2.14.pdf"),
-    (
-        "internal",
-        "https://dodcio.defense.gov/Portals/0/Documents/CMMC/CMMC-AlignmentNIST-Standards.pdf",
-    ),
-    ("internal", "https://dodcio.defense.gov/Portals/0/Documents/CMMC/CMMC-SPRS.pdf"),
-    (
-        "internal",
-        "https://dodcio.defense.gov/Portals/0/Documents/CMMC/CMMC-eMASS.pdf?ver=l-hPeQGKDLRXdQrpxM2AQg%3d%3d",
-    ),
-    (
-        "internal",
-        "https://dodcio.defense.gov/Portals/0/Documents/CMMC/FedRAMP-AuthorizationEquivalency.pdf",
-    ),
-    (
-        "internal",
-        "https://dodcio.defense.gov/Portals/0/Documents/CMMC/CMMC-LevelsDeterminationBrief_v2.pdf",
-    ),
-    (
-        "internal",
-        "https://dodcio.defense.gov/Portals/0/Documents/CMMC/TechImplementationCMMC-Rqrmnts.pdf",
-    ),
-    (
-        "internal",
-        "https://dodcio.defense.gov/Portals/0/Documents/CMMC/OrgDefinedParmsNISTSP800-171.pdf",
-    ),
-    ("external", "https://cyberab.org/Portals/0/CMMC%20Assessment%20Process%20v2.0.pdf"),
-    ("external", "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/500090p.PDF"),
-    ("external", "https://dodcio.defense.gov/Portals/0/Documents/Library/FulcrumAdvStrat.pdf"),
-]
 
 # ---------------------------------------------------------------------------
 # Page fetching
@@ -104,7 +75,7 @@ def _fetch_html_plain() -> Optional[str]:
     """
     try:
         resp = requests.get(
-            SOURCE_URL,
+            _source_url(),
             headers={"User-Agent": USER_AGENT},
             timeout=REQUEST_TIMEOUT,
         )
@@ -123,7 +94,7 @@ def _fetch_html_playwright() -> str:
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
         page = browser.new_page(user_agent=USER_AGENT)
-        page.goto(SOURCE_URL, wait_until="networkidle")
+        page.goto(_source_url(), wait_until="networkidle")
         html = page.content()
         browser.close()
     return html
@@ -154,7 +125,7 @@ def _parse_links(html: str) -> list[tuple[str, str, str]]:
             raw_href = anchor["href"].strip()
             if not raw_href:
                 continue
-            url = urljoin(SOURCE_URL, raw_href)
+            url = urljoin(_source_url(), raw_href)
             if url in seen:
                 continue
             ext = Path(urlparse(url).path).suffix.lower()
@@ -190,12 +161,8 @@ def _try_scrape() -> Optional[list[tuple[str, str, str]]]:
 
 
 def _links_from_known_urls() -> list[tuple[str, str, str]]:
-    """Convert KNOWN_URLS to the standard (section, filename, url) format."""
-    links = []
-    for section, url in KNOWN_URLS:
-        filename = sanitize_filename(unquote(Path(urlparse(url).path).name))
-        links.append((section, filename, url))
-    return links
+    """Convert the catalog's known URLs to the standard (section, filename, url) format."""
+    return [(d.section or "internal", d.filename, d.url) for d in _source().documents]
 
 
 # ---------------------------------------------------------------------------
@@ -204,15 +171,15 @@ def _links_from_known_urls() -> list[tuple[str, str, str]]:
 
 
 def _write_known_urls_file(dest: Path) -> None:
-    """Write a plain-text list of KNOWN_URLS to dest/_known-urls.txt."""
+    """Write a plain-text list of the catalog's known URLs to dest/_known-urls.txt."""
     lines = [
-        f"# CMMC known fallback URLs — last verified {KNOWN_URLS_VERIFIED}",
+        f"# CMMC known fallback URLs — last verified {_known_verified()}",
         "# Used when the DoD portal blocks automated scraping of the resources page.",
-        f"# Source page: {SOURCE_URL}",
+        f"# Source page: {_source_url()}",
         "",
     ]
-    for _section, url in KNOWN_URLS:
-        lines.append(url)
+    for doc in _source().documents:
+        lines.append(doc.url)
     (dest / "_known-urls.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -240,7 +207,9 @@ def _requests_download(
             result.manual_required.append((filename, url))
             continue
         target = dest / filename
-        ok, msg = download_file(session, url, target, force=force, referer=SOURCE_URL, state=state)
+        ok, msg = download_file(
+            session, url, target, force=force, referer=_source_url(), state=state
+        )
         if msg == "skipped":
             result.skipped.append(filename)
         elif ok:
@@ -264,6 +233,11 @@ def run(
 ) -> DownloadResult:
     dest = output_dir / "cmmc"
     result = DownloadResult(framework="cmmc")
+    try:
+        _source()
+    except CatalogError as exc:
+        result.errors.append(("", str(exc)))
+        return result
 
     links = _try_scrape()
     used_known_urls = links is None
@@ -271,7 +245,7 @@ def run(
         links = _links_from_known_urls()
 
     if not links:
-        result.manual_required.append(("CMMC Resources page (no links detected)", SOURCE_URL))
+        result.manual_required.append(("CMMC Resources page (no links detected)", _source_url()))
         return result
 
     if dry_run:
@@ -286,7 +260,7 @@ def run(
                 f"Automated download unavailable — dodcio.defense.gov blocks server/cloud IPs "
                 f"at the network level (HTTP 403 regardless of tool or headers). "
                 f"Download manually from a browser on a local machine. "
-                f"URLs last verified {KNOWN_URLS_VERIFIED}; "
+                f"URLs last verified {_known_verified()}; "
                 f"see source-content/cmmc/_known-urls.txt for the full list."
             )
         return result
@@ -299,7 +273,7 @@ def run(
             f"Automated download unavailable — dodcio.defense.gov blocks server/cloud IPs "
             f"at the network level (HTTP 403 regardless of tool or headers). "
             f"Download manually from a browser on a local machine. "
-            f"URLs last verified {KNOWN_URLS_VERIFIED}; "
+            f"URLs last verified {_known_verified()}; "
             f"see source-content/cmmc/_known-urls.txt for the full list."
         )
     return result

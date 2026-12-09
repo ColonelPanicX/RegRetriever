@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, Optional
 import requests
 
 if TYPE_CHECKING:
+    from regretriever.catalog import DocumentEntry
     from regretriever.state import StateFile
 
 USER_AGENT = (
@@ -221,3 +222,87 @@ def playwright_navigate_file(
 
     except Exception as exc:  # noqa: BLE001
         return False, f"playwright navigation failed: {exc}"
+
+
+def download_document(
+    session: requests.Session,
+    doc: "DocumentEntry",
+    dest: Path,
+    *,
+    force: bool = False,
+    referer: Optional[str] = None,
+    state: Optional["StateFile"] = None,
+) -> tuple[bool, str, str]:
+    """Download a catalog document, trying its primary URL and then each mirror.
+
+    Uses the fetch method the catalog names for the document. Returns
+    ``(success, message, url)`` where *url* is the address that worked, or the
+    primary URL if every address failed (the message then lists each failure).
+    """
+    failures: list[str] = []
+    for url in doc.urls:
+        if doc.fetch == "browser-download":
+            ok, msg = playwright_download_file(url, dest, force=force, state=state)
+        elif doc.fetch == "browser-navigate":
+            ok, msg = playwright_navigate_file(url, dest, force=force, referer=referer, state=state)
+        else:
+            ok, msg = download_file(session, url, dest, force=force, referer=referer, state=state)
+        if ok:
+            return True, msg, url
+        failures.append(msg if len(doc.urls) == 1 else f"{url}: {msg}")
+    return False, "; ".join(failures), doc.url
+
+
+def dry_run_status(dest: Path, url: str, force: bool, state: Optional["StateFile"]) -> str:
+    """Return "skipped" if *dest* is already current, else "download"."""
+    if force:
+        return "download"
+    if state is not None and state.is_fresh(dest, url):
+        return "skipped"
+    if dest.exists() and dest.stat().st_size > 0:
+        return "skipped"
+    return "download"
+
+
+def run_catalog_documents(
+    key: str,
+    output_dir: Path,
+    subdir: str,
+    *,
+    dry_run: bool = False,
+    force: bool = False,
+    state: Optional["StateFile"] = None,
+) -> DownloadResult:
+    """Retrieve every document the catalog lists for framework *key*.
+
+    For frameworks whose catalog list is complete (discovery ``none``).
+    """
+    from regretriever.catalog import CatalogError, load_catalog
+
+    result = DownloadResult(framework=key)
+    try:
+        source = load_catalog().framework(key)
+    except CatalogError as exc:
+        result.errors.append(("", str(exc)))
+        return result
+
+    dest_dir = output_dir / subdir
+    session = requests.Session()
+    for doc in source.documents:
+        dest = dest_dir / doc.filename
+        if dry_run:
+            if dry_run_status(dest, doc.url, force, state) == "skipped":
+                result.skipped.append(doc.filename)
+            else:
+                result.downloaded.append(doc.filename)
+            continue
+        ok, msg, url = download_document(
+            session, doc, dest, force=force, referer=source.source_page, state=state
+        )
+        if ok and msg == "skipped":
+            result.skipped.append(doc.filename)
+        elif ok:
+            result.downloaded.append(doc.filename)
+        else:
+            result.errors.append((doc.filename, msg, url))
+    return result

@@ -8,6 +8,8 @@ SP 800-series — it is a CSWP publication hosted outside the CSRC catalog, so
 it is not captured by the NIST finals/drafts dynamic crawl.
 
 Source: https://www.nist.gov/privacy-framework
+
+URLs come from the source catalog (``regretriever/data/catalog.json``).
 """
 
 from __future__ import annotations
@@ -15,26 +17,10 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING, Optional
 
-import requests
-
 if TYPE_CHECKING:
     from regretriever.state import StateFile
 
-from .base import DownloadResult, download_file
-
-SOURCE_URL = "https://www.nist.gov/privacy-framework"
-
-KNOWN_DOCS: list[tuple[str, str]] = [
-    (
-        "NIST-Privacy-Framework-v1.0.pdf",
-        "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf",
-    ),
-]
-
-
-# ---------------------------------------------------------------------------
-# Entry point
-# ---------------------------------------------------------------------------
+from .base import DownloadResult, run_catalog_documents
 
 
 def run(
@@ -43,28 +29,6 @@ def run(
     force: bool = False,
     state: Optional["StateFile"] = None,
 ) -> DownloadResult:
-    result = DownloadResult(framework="nist-privacy")
-    dest_dir = output_dir / "nist-privacy"
-    session = requests.Session()
-
-    for filename, url in KNOWN_DOCS:
-        dest = dest_dir / filename
-
-        if dry_run:
-            if state is not None and state.is_fresh(dest, url):
-                result.skipped.append(filename)
-            elif dest.exists() and dest.stat().st_size > 0:
-                result.skipped.append(filename)
-            else:
-                result.downloaded.append(filename)
-            continue
-
-        ok, msg = download_file(session, url, dest, force=force, state=state)
-        if ok and msg == "skipped":
-            result.skipped.append(filename)
-        elif ok:
-            result.downloaded.append(filename)
-        else:
-            result.errors.append((filename, msg, url))
-
-    return result
+    return run_catalog_documents(
+        "nist-privacy", output_dir, "nist-privacy", dry_run=dry_run, force=force, state=state
+    )
