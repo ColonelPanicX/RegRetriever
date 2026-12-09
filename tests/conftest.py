@@ -1,3 +1,3 @@
-"""Shared pytest fixtures for CompliGator tests."""
+"""Shared pytest fixtures for RegRetriever tests."""
 
 import pytest
