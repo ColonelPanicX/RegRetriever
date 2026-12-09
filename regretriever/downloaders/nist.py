@@ -12,6 +12,8 @@ from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
+from regretriever.catalog import CatalogError, load_catalog
+
 if TYPE_CHECKING:
     from regretriever.state import StateFile
 
@@ -30,8 +32,7 @@ DOWNLOAD_RATE_DELAY = 0.2
 DETAIL_WORKERS = 6
 DOWNLOAD_WORKERS = 4
 
-FINAL_LISTING_URL = "https://csrc.nist.gov/publications/final-pubs"
-DRAFT_LISTING_URL = "https://csrc.nist.gov/publications/draft-pubs"
+# Listing URLs come from the source catalog (keys "nist-finals" / "nist-drafts").
 
 HEADERS = {"User-Agent": "cwm-nist-dl (https://csrc.nist.gov/)"}
 
@@ -214,7 +215,11 @@ def _run(
     state: Optional["StateFile"] = None,
 ) -> DownloadResult:
     result = DownloadResult(framework=f"nist-{series_type}")
-    base_url = FINAL_LISTING_URL if series_type == "finals" else DRAFT_LISTING_URL
+    try:
+        base_url = load_catalog().framework(f"nist-{series_type}").source_page
+    except CatalogError as exc:
+        result.errors.append(("", str(exc)))
+        return result
     subdir = "final-pubs" if series_type == "finals" else "draft-pubs"
     base_dir = output_dir / "nist" / subdir
 

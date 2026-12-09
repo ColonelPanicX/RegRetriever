@@ -5,7 +5,7 @@ CISA EDs are published as HTML pages at cisa.gov/news-events/directives/emergenc
 Fetch strategy (index page, in order):
 1. Plain requests.get() — fast, works if CISA's WAF allows it
 2. Playwright headless browser — fallback if plain request is blocked
-3. Curated KNOWN_URLS list — last resort if the index itself cannot be scraped;
+3. Known URLs from the source catalog — last resort if the index itself cannot be scraped;
    individual ED pages are still publicly accessible even when the index is blocked
 """
 
@@ -18,7 +18,10 @@ from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
+from regretriever.catalog import CatalogError, load_catalog
+
 if TYPE_CHECKING:
+    from regretriever.catalog import FrameworkSource
     from regretriever.state import StateFile
 
 from .base import (
@@ -32,7 +35,6 @@ from .base import (
     sanitize_filename,
 )
 
-SOURCE_URL = "https://www.cisa.gov/directives"
 BASE_URL = "https://www.cisa.gov"
 
 # URL path prefixes that cover ED detail pages and supplemental directions
@@ -45,12 +47,22 @@ ED_PATH_PREFIXES = (
 # Curated fallback URL list
 # ---------------------------------------------------------------------------
 
-# Date these URLs were last manually verified against SOURCE_URL.
-KNOWN_URLS_VERIFIED = "2026-03-05"
 
-# Direct ED detail page URLs. Used when the index page cannot be scraped.
-# Populate and update after verifying against SOURCE_URL.
-KNOWN_URLS: list[str] = []
+CATALOG_KEY = "cisa-ed"
+
+
+def _source() -> "FrameworkSource":
+    """This framework's entry in the source catalog (source page + known URLs)."""
+    return load_catalog().framework(CATALOG_KEY)
+
+
+def _source_url() -> str:
+    return _source().source_page
+
+
+def _known_verified() -> str:
+    return _source().verified or "unknown"
+
 
 # ---------------------------------------------------------------------------
 # Index page fetching
@@ -64,7 +76,7 @@ def _fetch_html_plain() -> Optional[str]:
     headers = {"User-Agent": USER_AGENT}
     for attempt in range(REQUEST_RETRIES):
         try:
-            resp = requests.get(SOURCE_URL, headers=headers, timeout=REQUEST_TIMEOUT)
+            resp = requests.get(_source_url(), headers=headers, timeout=REQUEST_TIMEOUT)
             if resp.status_code == 200:
                 return resp.text
         except requests.RequestException:
@@ -83,7 +95,7 @@ def _fetch_html_playwright() -> Optional[str]:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
             page = browser.new_page(user_agent=USER_AGENT)
-            page.goto(SOURCE_URL, wait_until="networkidle")
+            page.goto(_source_url(), wait_until="networkidle")
             html = page.content()
             browser.close()
         return html
@@ -116,25 +128,20 @@ def _parse_ed_links(html: str) -> list[tuple[str, str]]:
 
 
 def _links_from_known_urls() -> list[tuple[str, str]]:
-    """Convert KNOWN_URLS to (filename, url) format."""
-    links = []
-    for url in KNOWN_URLS:
-        slug = Path(urlparse(url).path).name
-        filename = sanitize_filename(slug) + ".html"
-        links.append((filename, url))
-    return links
+    """Convert the catalog's known URLs to (filename, url) format."""
+    return [(d.filename, d.url) for d in _source().documents]
 
 
 def _write_known_urls_file(dest: Path) -> None:
-    """Write a plain-text list of KNOWN_URLS to dest/_known-urls.txt."""
+    """Write a plain-text list of the catalog's known URLs to dest/_known-urls.txt."""
     lines = [
-        f"# CISA ED known fallback URLs — last verified {KNOWN_URLS_VERIFIED}",
+        f"# CISA ED known fallback URLs — last verified {_known_verified()}",
         "# Used when the CISA WAF blocks automated scraping of the directives index.",
-        f"# Source page: {SOURCE_URL}",
+        f"# Source page: {_source_url()}",
         "",
     ]
-    for url in KNOWN_URLS:
-        lines.append(url)
+    for doc in _source().documents:
+        lines.append(doc.url)
     (dest / "_known-urls.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -214,7 +221,9 @@ def _download_pages(
 
     for filename, url in links:
         target = dest / filename
-        ok, msg = download_file(session, url, target, force=force, referer=SOURCE_URL, state=state)
+        ok, msg = download_file(
+            session, url, target, force=force, referer=_source_url(), state=state
+        )
         if msg == "skipped":
             result.skipped.append(filename)
         elif ok:
@@ -243,6 +252,12 @@ def run(
     state: Optional["StateFile"] = None,
 ) -> DownloadResult:
     dest = output_dir / "cisa-ed"
+    try:
+        _source()
+    except CatalogError as exc:
+        result = DownloadResult(framework="cisa-ed")
+        result.errors.append(("", str(exc)))
+        return result
 
     links = _try_scrape()
     used_known_urls = links is None
@@ -251,7 +266,9 @@ def run(
 
     if not links:
         result = DownloadResult(framework="cisa-ed")
-        result.errors.append(("", f"Failed to fetch CISA emergency directives index: {SOURCE_URL}"))
+        result.errors.append(
+            ("", f"Failed to fetch CISA emergency directives index: {_source_url()}")
+        )
         return result
 
     if dry_run:
@@ -265,7 +282,7 @@ def run(
         if used_known_urls:
             result.notices.append(
                 f"Automated index scrape unavailable — CISA WAF blocked access. "
-                f"Used last-known-good URL list (last verified {KNOWN_URLS_VERIFIED}). "
+                f"Used last-known-good URL list (last verified {_known_verified()}). "
                 f"See source-content/cisa-ed/_known-urls.txt for the full URL list."
             )
         return result
@@ -276,7 +293,7 @@ def run(
     if used_known_urls:
         result.notices.append(
             f"Automated index scrape unavailable — CISA WAF blocked access. "
-            f"Used last-known-good URL list (last verified {KNOWN_URLS_VERIFIED}). "
+            f"Used last-known-good URL list (last verified {_known_verified()}). "
             f"See source-content/cisa-ed/_known-urls.txt for the full URL list."
         )
 

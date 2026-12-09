@@ -11,6 +11,8 @@ from urllib.parse import urlparse
 
 import requests
 
+from regretriever.catalog import CatalogError, load_catalog
+
 if TYPE_CHECKING:
     from regretriever.state import StateFile
 
@@ -23,12 +25,11 @@ from .base import (
     sanitize_filename,
 )
 
-LIBRARY_BASE = "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/"
-REFERER = "https://www.cyber.mil/stigs/downloads"
+CATALOG_KEY = "disa"  # probe_base (library folder) and source_page (referer) come from the catalog
 PROBE_MONTHS_BACK = 24
 
 
-def _probe_url() -> str | None:
+def _probe_url(library_base: str) -> str | None:
     """Probe recent month/year combinations to find the current library ZIP."""
     session = requests.Session()
     headers = {"User-Agent": USER_AGENT}
@@ -37,7 +38,7 @@ def _probe_url() -> str | None:
 
     for _ in range(PROBE_MONTHS_BACK):
         month_name = calendar.month_name[month]
-        candidate = f"{LIBRARY_BASE}U_SRG-STIG_Library_{month_name}_{year}.zip"
+        candidate = f"{library_base}U_SRG-STIG_Library_{month_name}_{year}.zip"
         try:
             resp = session.head(
                 candidate, headers=headers, timeout=REQUEST_TIMEOUT, allow_redirects=True
@@ -58,6 +59,7 @@ def _download_zip(
     url: str,
     dest: Path,
     force: bool,
+    referer: str,
     state: Optional["StateFile"] = None,
 ) -> tuple[bool, str]:
     """Stream-download the STIG library ZIP to dest."""
@@ -72,7 +74,7 @@ def _download_zip(
 
     dest.parent.mkdir(parents=True, exist_ok=True)
     session = requests.Session()
-    headers = {"User-Agent": USER_AGENT, "Referer": REFERER}
+    headers = {"User-Agent": USER_AGENT, "Referer": referer}
 
     for attempt in range(REQUEST_RETRIES):
         try:
@@ -107,14 +109,19 @@ def run(
 ) -> DownloadResult:
     result = DownloadResult(framework="disa")
     dest = output_dir / "disa-stigs"
+    try:
+        source = load_catalog().framework(CATALOG_KEY)
+    except CatalogError as exc:
+        result.errors.append(("", str(exc)))
+        return result
 
-    url = _probe_url()
+    url = _probe_url(source.probe_base or "")
     if not url:
         result.errors.append(
             (
                 "U_SRG-STIG_Library.zip",
                 f"Archive not found within {PROBE_MONTHS_BACK} months — "
-                "check LIBRARY_BASE URL or probe window in disa.py",
+                "check the DISA probe_base URL in the source catalog",
             )
         )
         return result
@@ -129,7 +136,7 @@ def run(
             result.downloaded.append(filename)
         return result
 
-    ok, msg = _download_zip(url, target, force, state)
+    ok, msg = _download_zip(url, target, force, source.source_page, state)
     if msg == "skipped":
         result.skipped.append(filename)
     elif ok:

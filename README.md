@@ -143,11 +143,26 @@ order:
 2. A headless Chromium browser (Playwright) for publishers whose web application firewalls
    reject non-browser clients. This fallback is a permanent part of the design: several
    government sites serve public documents only to browser traffic.
-3. A curated list of known document URLs, used when a listing page cannot be read. The
+3. The known document URLs in the source catalog, used when a listing page cannot be
+   read. Each catalog entry can list mirror URLs, tried in order if the primary fails. The
    TUI log says when this list was used and when it was last verified.
 4. Manual acquisition, when none of the above works.
 
 RegRetriever does not bypass logins, paywalls, or other access controls.
+
+### The source catalog
+
+Source pages and known document URLs live in one file,
+[`regretriever/data/catalog.json`](regretriever/data/catalog.json), rather than in the
+downloader code. The copy bundled with RegRetriever works offline. When online, RegRetriever
+also checks the copy on the `main` branch on GitHub (at most once a day) and uses whichever
+is newer, so a fixed URL reaches every user without a new release. Set
+`REGRETRIEVER_OFFLINE=1` to use the bundled copy only.
+
+**To fix a broken link:** edit that document's `url` (or add a `mirrors` entry) in
+`catalog.json`, update its `verified` date and the file's top-level `updated` date, and open
+a pull request. The core frameworks (NIST, FedRAMP, CMMC, DISA, CISA) are in the catalog
+today; the rest are moving over.
 
 GitHub-hosted sources use the GitHub API. Set `GITHUB_TOKEN` to raise the API rate limit
 from 60 to 5,000 requests per hour.
