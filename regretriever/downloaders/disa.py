@@ -17,11 +17,10 @@ if TYPE_CHECKING:
     from regretriever.state import StateFile
 
 from .base import (
-    REQUEST_RETRIES,
-    REQUEST_TIMEOUT,
-    RETRY_DELAY,
-    USER_AGENT,
     DownloadResult,
+    FetchError,
+    download_file,
+    fetch,
     sanitize_filename,
 )
 
@@ -32,7 +31,6 @@ PROBE_MONTHS_BACK = 24
 def _probe_url(library_base: str) -> str | None:
     """Probe recent month/year combinations to find the current library ZIP."""
     session = requests.Session()
-    headers = {"User-Agent": USER_AGENT}
     now = time.gmtime()
     year, month = now.tm_year, now.tm_mon
 
@@ -40,12 +38,9 @@ def _probe_url(library_base: str) -> str | None:
         month_name = calendar.month_name[month]
         candidate = f"{library_base}U_SRG-STIG_Library_{month_name}_{year}.zip"
         try:
-            resp = session.head(
-                candidate, headers=headers, timeout=REQUEST_TIMEOUT, allow_redirects=True
-            )
-            if resp.status_code == 200:
-                return candidate
-        except requests.RequestException:
+            fetch(session, candidate, method="HEAD").close()
+            return candidate
+        except FetchError:
             pass
         month -= 1
         if month == 0:
@@ -63,42 +58,7 @@ def _download_zip(
     state: Optional["StateFile"] = None,
 ) -> tuple[bool, str]:
     """Stream-download the STIG library ZIP to dest."""
-    if not force:
-        if state is not None:
-            if state.needs_adopt(dest):
-                state.adopt(dest, url)
-            if state.is_fresh(dest, url):
-                return True, "skipped"
-        elif dest.exists() and dest.stat().st_size > 0:
-            return True, "skipped"
-
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    session = requests.Session()
-    headers = {"User-Agent": USER_AGENT, "Referer": referer}
-
-    for attempt in range(REQUEST_RETRIES):
-        try:
-            with session.get(url, headers=headers, timeout=300, stream=True) as resp:
-                if resp.status_code == 200:
-                    with dest.open("wb") as fh:
-                        for chunk in resp.iter_content(chunk_size=65536):
-                            if chunk:
-                                fh.write(chunk)
-                    if dest.stat().st_size == 0:
-                        dest.unlink(missing_ok=True)
-                        raise OSError("Empty file after download")
-                    if state is not None:
-                        state.record(dest, url)
-                    return True, "downloaded"
-                if resp.status_code == 404:
-                    return False, "not found (404)"
-        except requests.RequestException as exc:
-            if attempt < REQUEST_RETRIES - 1:
-                time.sleep(RETRY_DELAY)
-            else:
-                return False, f"failed: {exc}"
-
-    return False, "failed after retries"
+    return download_file(None, url, dest, force=force, referer=referer, state=state, timeout=300)
 
 
 def run(

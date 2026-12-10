@@ -26,12 +26,12 @@ if TYPE_CHECKING:
     from regretriever.state import StateFile
 
 from .base import (
-    REQUEST_RETRIES,
-    REQUEST_TIMEOUT,
-    RETRY_DELAY,
     USER_AGENT,
     DownloadResult,
+    FetchError,
     download_file,
+    fetch_text,
+    launch_browser,
     require_playwright,
     sanitize_filename,
 )
@@ -68,20 +68,11 @@ def _known_verified() -> str:
 
 
 def _fetch_html_plain() -> Optional[str]:
-    """Fetch the index page via plain requests. Returns HTML or None."""
-    import time
-
-    headers = {"User-Agent": USER_AGENT}
-    for attempt in range(REQUEST_RETRIES):
-        try:
-            resp = requests.get(_source_url(), headers=headers, timeout=REQUEST_TIMEOUT)
-            if resp.status_code == 200:
-                return resp.text
-        except requests.RequestException:
-            pass
-        if attempt < REQUEST_RETRIES - 1:
-            time.sleep(RETRY_DELAY)
-    return None
+    """Fetch the index page over plain HTTP (with retries). Returns HTML or None."""
+    try:
+        return fetch_text(None, _source_url())
+    except FetchError:
+        return None
 
 
 def _fetch_html_playwright() -> Optional[str]:
@@ -91,7 +82,7 @@ def _fetch_html_playwright() -> Optional[str]:
         from playwright.sync_api import sync_playwright
 
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
+            browser = launch_browser(p)
             page = browser.new_page(user_agent=USER_AGENT)
             page.goto(_source_url(), wait_until="networkidle")
             html = page.content()
@@ -181,7 +172,7 @@ def _playwright_download_pages(
         from playwright.sync_api import sync_playwright
 
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
+            browser = launch_browser(p)
             pg = browser.new_page(user_agent=USER_AGENT)
             for filename, url in links:
                 target = dest / filename
