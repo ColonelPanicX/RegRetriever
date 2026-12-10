@@ -54,7 +54,8 @@ FETCH_METHODS = frozenset({"http", "browser-download", "browser-navigate"})
 
 # How a framework finds documents beyond the ones listed in the catalog.
 #   none     the catalog list is complete
-#   scrape   read links from source_page; the catalog list is the fallback
+#   scrape   read links from source_page (and any extra_pages); the catalog list is the
+#            fallback and is merged with what the pages show
 #   listing  crawl a paginated listing at source_page (e.g. NIST publications)
 #   probe    guess the current file name from probe_base (e.g. DISA monthly library)
 DISCOVERY_METHODS = frozenset({"none", "scrape", "listing", "probe"})
@@ -94,6 +95,7 @@ class FrameworkSource:
     discovery: str
     documents: tuple[DocumentEntry, ...] = ()
     probe_base: Optional[str] = None
+    extra_pages: tuple[str, ...] = ()  # more pages to read links from, after source_page
 
     @property
     def verified(self) -> Optional[str]:
@@ -187,6 +189,9 @@ def parse_catalog(raw: dict, origin: str = "bundled") -> Catalog:
             discovery=discovery,
             documents=tuple(docs),
             probe_base=_check_url(probe_base, f"{where} probe_base") if probe_base else None,
+            extra_pages=tuple(
+                _check_url(u, f"{where} extra page") for u in entry.get("extra_pages", [])
+            ),
         )
     return Catalog(
         schema_version=raw["schema_version"],

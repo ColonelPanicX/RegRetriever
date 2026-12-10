@@ -1,0 +1,198 @@
+"""Tests for page capture (TASK-142): link finding, catalog merge, withdrawn documents."""
+
+from __future__ import annotations
+
+import pytest
+
+import regretriever.downloaders.pages as pages_mod
+from regretriever.catalog import DocumentEntry
+from regretriever.downloaders import cmmc
+from regretriever.downloaders.base import FetchError
+
+PAGE = """
+<html><body>
+  <a href="/Portals/0/Documents/CMMC/FAQsv6.pdf">FAQs</a>
+  <a href="https://dowcio.war.gov/Portals/0/Documents/CMMC/ModelOverviewv2.pdf#page=2">Model</a>
+  <a href="/Portals/0/Documents/CMMC/FAQsv6.pdf">FAQs again</a>
+  <a href="/Portals/0/Documents/Library/FulcrumAdvStrat.pdf">Strategic Plan</a>
+  <a href="/Portals/0/Documents/Library/ImplementingSuspensionCMMC-PhaseII.pdf">Memo</a>
+  <a href="https://www.federalregister.gov/documents/2024/10/15/2024-22905/cmmc">Rule</a>
+  <a href="https://cyberab.org/Portals/0/CMMC%20Assessment%20Process%20v2.0.pdf?ver=x">CAP</a>
+  <a href="https://cyberab.org/Portals/0/Documents/R1001-Manual.pdf">Manual</a>
+  <a href="mailto:someone@example.gov">mail</a>
+</body></html>
+"""
+BASE = "https://dowcio.war.gov/CMMC/Resources-Documentation/"
+
+
+def _doc(name: str, url: str, **kw) -> DocumentEntry:
+    return DocumentEntry(id=f"t/{name}", title=f"Title {name}", filename=name, url=url, **kw)
+
+
+# --- link finding ------------------------------------------------------------
+
+
+@pytest.mark.unit
+def test_cmmc_filter_keeps_program_documents_only():
+    links = pages_mod.find_links(PAGE, BASE, cmmc.keep)
+    names = [pages_mod.filename_for(u) for u, _t in links]
+    assert names == [
+        "FAQsv6.pdf",
+        "ModelOverviewv2.pdf",
+        "ImplementingSuspensionCMMC-PhaseII.pdf",
+        "CMMC_Assessment_Process_v2.0.pdf",
+    ]
+    assert links[1][0].endswith("ModelOverviewv2.pdf")  # fragment dropped
+
+
+@pytest.mark.unit
+def test_cmmc_twin_host_mirror():
+    url = "https://dowcio.war.gov/Portals/0/Documents/CMMC/FAQsv6.pdf"
+    assert cmmc.twin(url) == ("https://dodcio.defense.gov/Portals/0/Documents/CMMC/FAQsv6.pdf",)
+    assert cmmc.twin(cmmc.twin(url)[0]) == (url,)
+    assert cmmc.twin("https://cyberab.org/a.pdf") == ()
+
+
+@pytest.mark.unit
+def test_filename_decodes_spaces():
+    url = "https://cyberab.org/Portals/0/CMMC%20Assessment%20Process%20v2.0.pdf"
+    assert pages_mod.filename_for(url) == "CMMC_Assessment_Process_v2.0.pdf"
+
+
+# --- merging pages with the catalog --------------------------------------------
+
+
+@pytest.fixture
+def one_page(monkeypatch):
+    def fake_read(url, session=None):
+        if url == BASE:
+            return PAGE, BASE
+        raise FetchError(url, "HTTP 403", 403)
+
+    monkeypatch.setattr(pages_mod, "read_page", fake_read)
+
+
+@pytest.mark.unit
+def test_page_url_wins_and_catalog_adds_title_and_mirrors(one_page):
+    listed = _doc(
+        "FAQsv6.pdf",
+        "https://dodcio.defense.gov/Portals/0/Documents/CMMC/FAQsv6.pdf",
+        mirrors=("https://example.org/FAQsv6.pdf",),
+    )
+    docs, listed_only, errors, read = pages_mod.collect_documents(
+        "cmmc", (BASE, "https://dowcio.war.gov/CMMC/"), (listed,), cmmc.keep, cmmc.twin
+    )
+    faq = docs[0]
+    assert faq.url == "https://dowcio.war.gov/Portals/0/Documents/CMMC/FAQsv6.pdf"
+    assert faq.title == "Title FAQsv6.pdf"
+    assert faq.mirrors == (
+        "https://dodcio.defense.gov/Portals/0/Documents/CMMC/FAQsv6.pdf",
+        "https://example.org/FAQsv6.pdf",
+    )
+    assert read == 1 and len(errors) == 1 and not listed_only
+
+
+@pytest.mark.unit
+def test_new_documents_on_the_page_are_added(one_page):
+    docs, *_ = pages_mod.collect_documents("cmmc", (BASE,), (), cmmc.keep)
+    assert {d.filename for d in docs} >= {"ImplementingSuspensionCMMC-PhaseII.pdf"}
+    memo = next(d for d in docs if d.filename.startswith("Implementing"))
+    assert memo.id == "cmmc/implementingsuspensioncmmc-phaseii"
+    assert memo.title == "Memo"
+
+
+@pytest.mark.unit
+def test_catalog_only_documents_are_kept_and_flagged(one_page):
+    gone = _doc("ScopingGuideL3v2.pdf", "https://dowcio.war.gov/x/ScopingGuideL3v2.pdf")
+    docs, listed_only, _e, _r = pages_mod.collect_documents("cmmc", (BASE,), (gone,), cmmc.keep)
+    assert docs[-1] is gone
+    assert listed_only == {"scopingguidel3v2.pdf"}
+
+
+# --- a full run -------------------------------------------------------------------
+
+
+@pytest.fixture
+def capture(monkeypatch, one_page):
+    """Run CMMC capture with a scripted downloader: name -> (ok, msg)."""
+
+    def run(tmp_path, outcomes, catalog_docs=()):
+        class Source:
+            source_page = BASE
+            extra_pages = ()
+            documents = tuple(catalog_docs)
+            verified = "2026-12-10"
+
+        class Cat:
+            def framework(self, key):
+                return Source()
+
+        monkeypatch.setattr(pages_mod, "load_catalog", lambda: Cat())
+        monkeypatch.setattr(
+            pages_mod,
+            "download_document",
+            lambda s, doc, dest, **k: (*outcomes.get(doc.filename, (True, "downloaded")), doc.url),
+        )
+        return cmmc.run(tmp_path)
+
+    return run
+
+
+@pytest.mark.unit
+def test_withdrawn_document_is_a_notice_not_an_error(capture, tmp_path):
+    gone = _doc("HashingGuide_v2.14.pdf", "https://dowcio.war.gov/x/HashingGuide_v2.14.pdf")
+    result = capture(tmp_path, {"HashingGuide_v2.14.pdf": (False, "HTTP 404")}, [gone])
+    assert not result.errors and not result.manual_required
+    assert any("No longer published" in n and "HashingGuide" in n for n in result.notices)
+    assert len(result.downloaded) == 4
+
+
+@pytest.mark.unit
+def test_blocked_document_is_manual_with_reason(capture, tmp_path):
+    result = capture(tmp_path, {"FAQsv6.pdf": (False, "http: HTTP 403; browser: HTTP 403")})
+    assert result.manual_required == [
+        ("FAQsv6.pdf", "https://dowcio.war.gov/Portals/0/Documents/CMMC/FAQsv6.pdf")
+    ]
+    assert not result.errors
+    assert any("refused" in n and "HTTP 403" in n for n in result.notices)
+
+
+@pytest.mark.unit
+def test_page_document_404_is_an_error(capture, tmp_path):
+    result = capture(tmp_path, {"FAQsv6.pdf": (False, "HTTP 404")})
+    assert result.errors and result.errors[0][0] == "FAQsv6.pdf"
+
+
+@pytest.mark.unit
+def test_unreadable_pages_fall_back_to_catalog(monkeypatch, capture, tmp_path):
+    monkeypatch.setattr(
+        pages_mod, "read_page", lambda u, s=None: (_ for _ in ()).throw(FetchError(u, "HTTP 403"))
+    )
+    listed = _doc("FAQsv6.pdf", "https://dowcio.war.gov/Portals/0/Documents/CMMC/FAQsv6.pdf")
+    result = capture(tmp_path, {}, [listed])
+    assert result.downloaded == ["FAQsv6.pdf"]
+    assert any("came from the source catalog" in n for n in result.notices)
+
+
+@pytest.mark.unit
+def test_read_page_uses_browser_when_http_refused(monkeypatch):
+    monkeypatch.setattr(
+        pages_mod, "fetch_page", lambda s, u: (_ for _ in ()).throw(FetchError(u, "HTTP 403"))
+    )
+    monkeypatch.setattr(pages_mod, "playwright_available", lambda: True)
+    monkeypatch.setattr(pages_mod, "browser_page", lambda u: ("<html>ok</html>", u))
+    assert pages_mod.read_page(BASE) == ("<html>ok</html>", BASE)
+
+
+@pytest.mark.unit
+def test_bundled_cmmc_catalog_shape():
+    from regretriever.catalog import load_catalog
+
+    src = load_catalog().framework("cmmc")
+    assert src.source_page.startswith("https://dowcio.war.gov/")
+    assert "https://cyberab.org/Resources/Downloads" in src.extra_pages
+    names = {d.filename for d in src.documents}
+    assert {"FAQsv6.pdf", "32-CFR-Part-170.pdf", "CMMC_Assessment_Process_v2.0.pdf"} <= names
+    for d in src.documents:
+        if "dowcio.war.gov" in d.url:
+            assert d.mirrors == cmmc.twin(d.url)

@@ -1,231 +1,240 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "frameworks": {
     "cmmc": {
-      "publisher": "DoD CIO",
-      "source_page": "https://dodcio.defense.gov/cmmc/Resources-Documentation/",
+      "publisher": "DoD CIO (Department of War CIO)",
+      "source_page": "https://dowcio.war.gov/CMMC/Resources-Documentation/",
+      "extra_pages": [
+        "https://dowcio.war.gov/CMMC/",
+        "https://cyberab.org/Resources/Downloads"
+      ],
       "discovery": "scrape",
       "documents": [
         {
-          "id": "cmmc/cmmc-faqsv4",
-          "title": "CMMC FAQsv4",
-          "filename": "CMMC-FAQsv4.pdf",
-          "url": "https://dowcio.war.gov/Portals/0/Documents/CMMC/CMMC-FAQsv4.pdf",
-          "mirrors": [],
+          "id": "cmmc/faqsv6",
+          "title": "CMMC Frequently Asked Questions (FAQs)",
+          "filename": "FAQsv6.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/CMMC/FAQsv6.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/CMMC/FAQsv6.pdf"
+          ],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-25",
-          "section": "internal"
+          "keywords": [
+            "faq"
+          ],
+          "verified": "2026-12-10"
         },
         {
           "id": "cmmc/cmmc-101-nov2025",
-          "title": "CMMC 101 Nov2025",
+          "title": "CMMC 101 Brief",
           "filename": "CMMC-101-Nov2025.pdf",
-          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/CMMC-101-Nov2025.pdf",
-          "mirrors": [],
+          "url": "https://dowcio.war.gov/Portals/0/Documents/CMMC/CMMC-101-Nov2025.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/CMMC/CMMC-101-Nov2025.pdf"
+          ],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-25",
-          "section": "internal"
+          "keywords": [
+            "overview",
+            "briefing"
+          ],
+          "verified": "2026-12-10"
         },
         {
           "id": "cmmc/modeloverviewv2",
-          "title": "ModelOverviewv2",
+          "title": "CMMC Model Overview",
           "filename": "ModelOverviewv2.pdf",
-          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/ModelOverviewv2.pdf",
-          "mirrors": [],
+          "url": "https://dowcio.war.gov/Portals/0/Documents/CMMC/ModelOverviewv2.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/CMMC/ModelOverviewv2.pdf"
+          ],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-25",
-          "section": "internal"
+          "keywords": [
+            "model",
+            "levels"
+          ],
+          "verified": "2026-12-10"
         },
         {
           "id": "cmmc/scopingguidel1v2",
-          "title": "ScopingGuideL1v2",
+          "title": "CMMC Scoping Guide - Level 1",
           "filename": "ScopingGuideL1v2.pdf",
-          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/ScopingGuideL1v2.pdf",
-          "mirrors": [],
+          "url": "https://dowcio.war.gov/Portals/0/Documents/CMMC/ScopingGuideL1v2.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/CMMC/ScopingGuideL1v2.pdf"
+          ],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-25",
-          "section": "internal"
+          "keywords": [
+            "scoping",
+            "level 1"
+          ],
+          "verified": "2026-12-10"
         },
         {
           "id": "cmmc/assessmentguidel1v2",
-          "title": "AssessmentGuideL1v2",
+          "title": "CMMC Assessment Guide - Level 1 (Self-Assessment)",
           "filename": "AssessmentGuideL1v2.pdf",
-          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/AssessmentGuideL1v2.pdf",
-          "mirrors": [],
+          "url": "https://dowcio.war.gov/Portals/0/Documents/CMMC/AssessmentGuideL1v2.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/CMMC/AssessmentGuideL1v2.pdf"
+          ],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-25",
-          "section": "internal"
+          "keywords": [
+            "assessment",
+            "level 1"
+          ],
+          "verified": "2026-12-10"
         },
         {
           "id": "cmmc/scopingguidel2v2",
-          "title": "ScopingGuideL2v2",
+          "title": "CMMC Scoping Guide - Level 2",
           "filename": "ScopingGuideL2v2.pdf",
-          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/ScopingGuideL2v2.pdf",
-          "mirrors": [],
+          "url": "https://dowcio.war.gov/Portals/0/Documents/CMMC/ScopingGuideL2v2.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/CMMC/ScopingGuideL2v2.pdf"
+          ],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-25",
-          "section": "internal"
+          "keywords": [
+            "scoping",
+            "level 2"
+          ],
+          "verified": "2026-12-10"
         },
         {
           "id": "cmmc/assessmentguidel2v2",
-          "title": "AssessmentGuideL2v2",
+          "title": "CMMC Assessment Guide - Level 2",
           "filename": "AssessmentGuideL2v2.pdf",
-          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/AssessmentGuideL2v2.pdf",
-          "mirrors": [],
+          "url": "https://dowcio.war.gov/Portals/0/Documents/CMMC/AssessmentGuideL2v2.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/CMMC/AssessmentGuideL2v2.pdf"
+          ],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-25",
-          "section": "internal"
-        },
-        {
-          "id": "cmmc/scopingguidel3v2",
-          "title": "ScopingGuideL3v2",
-          "filename": "ScopingGuideL3v2.pdf",
-          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/ScopingGuideL3v2.pdf",
-          "mirrors": [],
-          "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-25",
-          "section": "internal"
-        },
-        {
-          "id": "cmmc/assessmentguidel3v2",
-          "title": "AssessmentGuideL3v2",
-          "filename": "AssessmentGuideL3v2.pdf",
-          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/AssessmentGuideL3v2.pdf",
-          "mirrors": [],
-          "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-25",
-          "section": "internal"
-        },
-        {
-          "id": "cmmc/hashingguide-v2-14",
-          "title": "HashingGuide v2.14",
-          "filename": "HashingGuide_v2.14.pdf",
-          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/HashingGuide_v2.14.pdf",
-          "mirrors": [],
-          "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-25",
-          "section": "internal"
+          "keywords": [
+            "assessment",
+            "level 2"
+          ],
+          "verified": "2026-12-10"
         },
         {
           "id": "cmmc/cmmc-alignmentnist-standards",
-          "title": "CMMC AlignmentNIST Standards",
+          "title": "CMMC Alignment to NIST Standards",
           "filename": "CMMC-AlignmentNIST-Standards.pdf",
-          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/CMMC-AlignmentNIST-Standards.pdf",
-          "mirrors": [],
+          "url": "https://dowcio.war.gov/Portals/0/Documents/CMMC/CMMC-AlignmentNIST-Standards.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/CMMC/CMMC-AlignmentNIST-Standards.pdf"
+          ],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-25",
-          "section": "internal"
+          "keywords": [
+            "nist",
+            "800-171",
+            "800-172"
+          ],
+          "verified": "2026-12-10"
         },
         {
           "id": "cmmc/cmmc-sprs",
-          "title": "CMMC SPRS",
+          "title": "CMMC and the Supplier Performance Risk System (SPRS)",
           "filename": "CMMC-SPRS.pdf",
-          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/CMMC-SPRS.pdf",
-          "mirrors": [],
+          "url": "https://dowcio.war.gov/Portals/0/Documents/CMMC/CMMC-SPRS.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/CMMC/CMMC-SPRS.pdf"
+          ],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-25",
-          "section": "internal"
-        },
-        {
-          "id": "cmmc/cmmc-emass",
-          "title": "CMMC eMASS",
-          "filename": "CMMC-eMASS.pdf",
-          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/CMMC-eMASS.pdf?ver=l-hPeQGKDLRXdQrpxM2AQg%3d%3d",
-          "mirrors": [],
-          "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-25",
-          "section": "internal"
-        },
-        {
-          "id": "cmmc/fedramp-authorizationequivalency",
-          "title": "FedRAMP AuthorizationEquivalency",
-          "filename": "FedRAMP-AuthorizationEquivalency.pdf",
-          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/FedRAMP-AuthorizationEquivalency.pdf",
-          "mirrors": [],
-          "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-25",
-          "section": "internal"
-        },
-        {
-          "id": "cmmc/cmmc-levelsdeterminationbrief-v2",
-          "title": "CMMC LevelsDeterminationBrief v2",
-          "filename": "CMMC-LevelsDeterminationBrief_v2.pdf",
-          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/CMMC-LevelsDeterminationBrief_v2.pdf",
-          "mirrors": [],
-          "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-25",
-          "section": "internal"
-        },
-        {
-          "id": "cmmc/techimplementationcmmc-rqrmnts",
-          "title": "TechImplementationCMMC Rqrmnts",
-          "filename": "TechImplementationCMMC-Rqrmnts.pdf",
-          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/TechImplementationCMMC-Rqrmnts.pdf",
-          "mirrors": [],
-          "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-25",
-          "section": "internal"
+          "keywords": [
+            "sprs"
+          ],
+          "verified": "2026-12-10"
         },
         {
           "id": "cmmc/orgdefinedparmsnistsp800-171",
-          "title": "OrgDefinedParmsNISTSP800 171",
+          "title": "Organization-Defined Parameters for NIST SP 800-171",
           "filename": "OrgDefinedParmsNISTSP800-171.pdf",
-          "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/OrgDefinedParmsNISTSP800-171.pdf",
-          "mirrors": [],
+          "url": "https://dowcio.war.gov/Portals/0/Documents/CMMC/OrgDefinedParmsNISTSP800-171.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/CMMC/OrgDefinedParmsNISTSP800-171.pdf"
+          ],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-25",
-          "section": "internal"
+          "keywords": [
+            "odp",
+            "800-171"
+          ],
+          "verified": "2026-12-10"
         },
         {
-          "id": "cmmc/cmmc-assessment-process-v2-0",
-          "title": "CMMC Assessment Process v2.0",
+          "id": "cmmc/implementingsuspensioncmmc-phaseii",
+          "title": "Implementing Suspension of CMMC Phase II (Memo)",
+          "filename": "ImplementingSuspensionCMMC-PhaseII.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/ImplementingSuspensionCMMC-PhaseII.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/ImplementingSuspensionCMMC-PhaseII.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "memo",
+            "phase ii",
+            "suspension"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "cmmc/cmmc-reformmemo",
+          "title": "Removing Barriers to DIB Expansion (CMMC Reform Memo)",
+          "filename": "CMMC-ReformMemo.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/CMMC-ReformMemo.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/CMMC-ReformMemo.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "memo",
+            "reform"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "cmmc/fedramp-equivalencycloudserviceproviders",
+          "title": "FedRAMP Moderate Equivalency for Cloud Service Providers (Memo)",
+          "filename": "FEDRAMP-EquivalencyCloudServiceProviders.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/FEDRAMP-EquivalencyCloudServiceProviders.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/FEDRAMP-EquivalencyCloudServiceProviders.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "memo",
+            "fedramp",
+            "cloud",
+            "equivalency"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "cmmc/cmmc_assessment_process",
+          "title": "CMMC Assessment Process (CAP) v2.0",
           "filename": "CMMC_Assessment_Process_v2.0.pdf",
           "url": "https://cyberab.org/Portals/0/CMMC%20Assessment%20Process%20v2.0.pdf",
           "mirrors": [],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-25",
-          "section": "external"
+          "keywords": [
+            "cap",
+            "c3pao",
+            "assessment"
+          ],
+          "verified": "2026-12-10"
         },
         {
-          "id": "cmmc/500090p",
-          "title": "500090p",
-          "filename": "500090p.PDF",
-          "url": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/500090p.PDF",
+          "id": "cmmc/32-cfr-part-170",
+          "title": "32 CFR Part 170 - CMMC Program (the CMMC rule)",
+          "filename": "32-CFR-Part-170.pdf",
+          "url": "https://www.govinfo.gov/link/cfr/32/170?link-type=pdf&year=mostrecent",
           "mirrors": [],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-25",
-          "section": "external"
-        },
-        {
-          "id": "cmmc/fulcrumadvstrat",
-          "title": "FulcrumAdvStrat",
-          "filename": "FulcrumAdvStrat.pdf",
-          "url": "https://dodcio.defense.gov/Portals/0/Documents/Library/FulcrumAdvStrat.pdf",
-          "mirrors": [],
-          "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-25",
-          "section": "external"
+          "keywords": [
+            "rule",
+            "regulation",
+            "cfr"
+          ],
+          "verified": "2026-12-10"
         }
       ]
     },

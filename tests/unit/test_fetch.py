@@ -6,7 +6,6 @@ import pytest
 import requests
 
 import regretriever.downloaders.base as base_mod
-from regretriever.downloaders import cmmc
 
 
 class FakeResp:
@@ -290,41 +289,6 @@ def test_blocked_without_browser_says_so(monkeypatch, tmp_path):
     )
     assert not ok
     assert msg == "HTTP 403 (browser fallback not installed)"
-
-
-# --- CMMC: try first, manual only on failure --------------------------------
-
-
-@pytest.mark.unit
-def test_cmmc_tries_dodcio_urls_before_marking_manual(monkeypatch, tmp_path):
-    tried: list[str] = []
-
-    def fake_download(session, url, dest, **kw):
-        tried.append(url)
-        if "dodcio" in url:
-            return False, "HTTP 403"
-        return True, "downloaded"
-
-    monkeypatch.setattr(cmmc, "download_file", fake_download)
-    links = [
-        ("internal", "a.pdf", "https://dodcio.defense.gov/a.pdf"),
-        ("internal", "b.pdf", "https://dowcio.war.gov/b.pdf"),
-    ]
-    result = cmmc._requests_download(links, tmp_path, force=False)
-    assert tried == [url for _s, _f, url in links]
-    assert result.downloaded == ["b.pdf"]
-    assert result.manual_required == [("a.pdf", "https://dodcio.defense.gov/a.pdf")]
-    assert any("HTTP 403" in n for n in result.notices)
-
-
-@pytest.mark.unit
-def test_cmmc_dodcio_success_needs_no_manual_step(monkeypatch, tmp_path):
-    monkeypatch.setattr(cmmc, "download_file", lambda *a, **k: (True, "downloaded"))
-    links = [("internal", "a.pdf", "https://dodcio.defense.gov/a.pdf")]
-    result = cmmc._requests_download(links, tmp_path, force=False)
-    assert result.downloaded == ["a.pdf"]
-    assert not result.manual_required
-    assert not result.notices
 
 
 # --- content check ----------------------------------------------------------
