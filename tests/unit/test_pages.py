@@ -196,3 +196,21 @@ def test_bundled_cmmc_catalog_shape():
     for d in src.documents:
         if "dowcio.war.gov" in d.url:
             assert d.mirrors == cmmc.twin(d.url)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "url,kept",
+    [
+        ("https://www.fedramp.gov/legacy/assets/LEGACY FedRAMP-POAM-Template.xlsx", True),
+        ("https://www.fedramp.gov/legacy/assets/fedramp-legacy-assets.zip", False),
+        ("https://www.fedramp.gov/2026/sources/latest/fedramp-definitions.json", True),
+        ("https://www.fedramp.gov/2026/sources/latest/fedramp-definitions-min.json", False),
+        ("https://www.fedramp.gov/2026/llms-full.txt", False),  # catalog lists it by name
+        ("https://github.com/FedRAMP/rules/releases/x.zip", False),
+    ],
+)
+def test_fedramp_filter(url, kept):
+    from regretriever.downloaders import fedramp
+
+    assert fedramp.keep(url, "") is kept

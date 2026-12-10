@@ -483,10 +483,489 @@
       ]
     },
     "fedramp": {
-      "publisher": "FedRAMP (GSA)",
-      "source_page": "https://www.fedramp.gov/rev5/documents-templates/",
+      "publisher": "GSA FedRAMP PMO",
+      "source_page": "https://www.fedramp.gov/2026/sources/rules/",
+      "extra_pages": [
+        "https://www.fedramp.gov/legacy/"
+      ],
       "discovery": "scrape",
-      "documents": []
+      "documents": [
+        {
+          "id": "fedramp/legacy_fedramp-initial-certification-package-checklist",
+          "title": "LEGACY FedRAMP Initial Certification Package Checklist",
+          "filename": "LEGACY_FedRAMP-Initial-Certification-Package-Checklist.xlsx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY_FedRAMP-Initial-Certification-Package-Checklist.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_fedramp-high-moderate-low-li-saas-baseline-system-security-plan-_ssp_",
+          "title": "LEGACY FedRAMP High Moderate Low LI-SaaS Baseline System Security Plan (SSP)",
+          "filename": "LEGACY_FedRAMP-High-Moderate-Low-LI-SaaS-Baseline-System-Security-Plan-_SSP_.docx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY_FedRAMP-High-Moderate-Low-LI-SaaS-Baseline-System-Security-Plan-(SSP).docx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_fedramp_security_controls_baseline",
+          "title": "LEGACY FedRAMP Security Controls Baseline",
+          "filename": "LEGACY_FedRAMP_Security_Controls_Baseline.xlsx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY FedRAMP_Security_Controls_Baseline.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_ssp-appendix-a-high-fedramp-security-controls",
+          "title": "LEGACY SSP Appendix A High FedRAMP Security Controls",
+          "filename": "LEGACY_SSP-Appendix-A-High-FedRAMP-Security-Controls.docx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY SSP-Appendix-A-High-FedRAMP-Security-Controls.docx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_ssp-appendix-a-li-saas-fedramp-security-controls",
+          "title": "LEGACY SSP Appendix A LI-SaaS FedRAMP Security Controls",
+          "filename": "LEGACY_SSP-Appendix-A-LI-SaaS-FedRAMP-Security-Controls.docx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY SSP-Appendix-A-LI-SaaS-FedRAMP-Security-Controls.docx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_ssp-appendix-a-low-fedramp-security-controls",
+          "title": "LEGACY SSP Appendix A Low FedRAMP Security Controls",
+          "filename": "LEGACY_SSP-Appendix-A-Low-FedRAMP-Security-Controls.docx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY SSP-Appendix-A-Low-FedRAMP-Security-Controls.docx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_ssp-appendix-a-moderate-fedramp-security-controls",
+          "title": "LEGACY SSP Appendix A Moderate FedRAMP Security Controls",
+          "filename": "LEGACY_SSP-Appendix-A-Moderate-FedRAMP-Security-Controls.docx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY SSP-Appendix-A-Moderate-FedRAMP-Security-Controls.docx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_ssp-appendix-f-rules-of-behavior-_rob_-template",
+          "title": "LEGACY SSP Appendix F Rules of Behavior (RoB) Template",
+          "filename": "LEGACY_SSP-Appendix-F-Rules-of-Behavior-_RoB_-Template.docx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY SSP-Appendix-F-Rules-of-Behavior-(RoB)-Template.docx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_ssp-appendix-g-information-system-contingency-plan-_iscp_-template",
+          "title": "LEGACY SSP Appendix G Information System Contingency Plan (ISCP) Template",
+          "filename": "LEGACY_SSP-Appendix-G-Information-System-Contingency-Plan-_ISCP_-Template.docx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY SSP-Appendix-G-Information-System-Contingency-Plan-(ISCP)-Template.docx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_ssp-appendix-j-cso-cis-and-crm-workbook",
+          "title": "LEGACY SSP Appendix J CSO CIS and CRM Workbook",
+          "filename": "LEGACY_SSP-Appendix-J-CSO-CIS-and-CRM-Workbook.xlsx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY SSP-Appendix-J-CSO-CIS-and-CRM-Workbook.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_ssp-appendix-m-integrated-inventory-workbook-template",
+          "title": "LEGACY SSP Appendix M Integrated Inventory Workbook Template",
+          "filename": "LEGACY_SSP-Appendix-M-Integrated-Inventory-Workbook-Template.xlsx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY SSP-Appendix-M-Integrated-Inventory-Workbook-Template.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_ssp-appendix-q-cryptographic-modules-table",
+          "title": "LEGACY SSP Appendix Q Cryptographic Modules Table",
+          "filename": "LEGACY_SSP-Appendix-Q-Cryptographic-Modules-Table.docx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY SSP-Appendix-Q-Cryptographic-Modules-Table.docx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_fedramp-continuous-monitoring-monthly-executive-summary-template",
+          "title": "LEGACY FedRAMP Continuous Monitoring Monthly Executive Summary Template",
+          "filename": "LEGACY_FedRAMP-Continuous-Monitoring-Monthly-Executive-Summary-Template.xlsx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY FedRAMP-Continuous-Monitoring-Monthly-Executive-Summary-Template.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_fedramp-continuous-monitoring-deliverables-template",
+          "title": "LEGACY FedRAMP Continuous Monitoring Deliverables Template",
+          "filename": "LEGACY_FedRAMP-Continuous-Monitoring-Deliverables-Template.xlsx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY FedRAMP-Continuous-Monitoring-Deliverables-Template.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_fedramp-poam-template",
+          "title": "LEGACY FedRAMP POAM Template",
+          "filename": "LEGACY_FedRAMP-POAM-Template.xlsx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY FedRAMP-POAM-Template.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_fedramp-vulnerability-deviation-request-form",
+          "title": "LEGACY FedRAMP Vulnerability Deviation Request Form",
+          "filename": "LEGACY_FedRAMP-Vulnerability-Deviation-Request-Form.xlsx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY FedRAMP-Vulnerability-Deviation-Request-Form.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_csp_annual_assessment_controls_selection_worksheet_3.1",
+          "title": "LEGACY CSP Annual Assessment Controls Selection Worksheet v3.1",
+          "filename": "LEGACY_CSP_Annual_Assessment_Controls_Selection_Worksheet_3.1.xlsx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY_CSP_Annual_Assessment_Controls_Selection_Worksheet 3.1.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_fedramp-high-readiness-assessment-report-_rar_-template",
+          "title": "LEGACY FedRAMP High Readiness Assessment Report (RAR) Template",
+          "filename": "LEGACY_FedRAMP-High-Readiness-Assessment-Report-_RAR_-Template.docx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY FedRAMP-High-Readiness-Assessment-Report-(RAR)-Template.docx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_fedramp-moderate-readiness-assessment-report-_rar_-template",
+          "title": "LEGACY FedRAMP Moderate Readiness Assessment Report (RAR) Template",
+          "filename": "LEGACY_FedRAMP-Moderate-Readiness-Assessment-Report-_RAR_-Template.docx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY FedRAMP-Moderate-Readiness-Assessment-Report-(RAR)-Template.docx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_fedramp-sar-appendix-b-high-security-requirements-traceability-matrix-template",
+          "title": "LEGACY FedRAMP SAR Appendix B High Security Requirements Traceability Matrix Template",
+          "filename": "LEGACY_FedRAMP-SAR-Appendix-B-High-Security-Requirements-Traceability-Matrix-Template.xlsx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY FedRAMP-SAR-Appendix-B-High-Security-Requirements-Traceability-Matrix-Template.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_fedramp-sar-appendix-b-low-security-requirements-traceability-matrix-template",
+          "title": "LEGACY FedRAMP SAR Appendix B Low Security Requirements Traceability Matrix Template",
+          "filename": "LEGACY_FedRAMP-SAR-Appendix-B-Low-Security-Requirements-Traceability-Matrix-Template.xlsx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY FedRAMP-SAR-Appendix-B-Low-Security-Requirements-Traceability-Matrix-Template.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_fedramp-sar-appendix-b-moderate-security-requirements-traceability-matrix-template",
+          "title": "LEGACY FedRAMP SAR Appendix B Moderate Security Requirements Traceability Matrix Template",
+          "filename": "LEGACY_FedRAMP-SAR-Appendix-B-Moderate-Security-Requirements-Traceability-Matrix-Template.xlsx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY FedRAMP-SAR-Appendix-B-Moderate-Security-Requirements-Traceability-Matrix-Template.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_fedramp-security-assessment-plan-_sap_-template",
+          "title": "LEGACY FedRAMP Security Assessment Plan (SAP) Template",
+          "filename": "LEGACY_FedRAMP-Security-Assessment-Plan-_SAP_-Template.docx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY FedRAMP-Security-Assessment-Plan-(SAP)-Template.docx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_fedramp-security-assessment-report-_sar_-template",
+          "title": "LEGACY FedRAMP Security Assessment Report (SAR) Template",
+          "filename": "LEGACY_FedRAMP-Security-Assessment-Report-_SAR_-Template.docx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY FedRAMP-Security-Assessment-Report-(SAR)-Template.docx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_sar-appendix-a-fedramp-risk-exposure-table-_ret_-template",
+          "title": "LEGACY SAR Appendix A FedRAMP Risk Exposure Table (RET) Template",
+          "filename": "LEGACY_SAR-Appendix-A-FedRAMP-Risk-Exposure-Table-_RET_-Template.xlsx",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY SAR-Appendix-A-FedRAMP-Risk-Exposure-Table-(RET)-Template.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/legacy_fedramp_policy_for_cryptographic_module_selection_-_board_approved",
+          "title": "LEGACY FedRAMP Policy for Cryptographic Module Selection (Board Approved)",
+          "filename": "LEGACY_FedRAMP_Policy_for_Cryptographic_Module_Selection_-_BOARD_APPROVED.pdf",
+          "url": "https://www.fedramp.gov/legacy/assets/LEGACY FedRAMP_Policy_for_Cryptographic_Module_Selection - BOARD APPROVED.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "legacy",
+            "rev5"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/fedramp-consolidated-rules",
+          "title": "FedRAMP Consolidated Rules 2026 - Complete Rules (JSON)",
+          "filename": "fedramp-consolidated-rules.json",
+          "url": "https://www.fedramp.gov/2026/sources/latest/fedramp-consolidated-rules.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "2026",
+            "cr26",
+            "rules",
+            "json"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/fedramp-definitions",
+          "title": "FedRAMP Definitions (CR26, JSON)",
+          "filename": "fedramp-definitions.json",
+          "url": "https://www.fedramp.gov/2026/sources/latest/fedramp-definitions.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "2026",
+            "cr26",
+            "rules",
+            "json"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/fedramp-providers-20x-class-a-rules",
+          "title": "FedRAMP 20x Class A Provider Rules (CR26, JSON)",
+          "filename": "fedramp-providers-20x-class-a-rules.json",
+          "url": "https://www.fedramp.gov/2026/sources/latest/fedramp-providers-20x-class-a-rules.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "2026",
+            "cr26",
+            "20x",
+            "json"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/fedramp-providers-20x-class-b-rules",
+          "title": "FedRAMP 20x Class B Provider Rules (CR26, JSON)",
+          "filename": "fedramp-providers-20x-class-b-rules.json",
+          "url": "https://www.fedramp.gov/2026/sources/latest/fedramp-providers-20x-class-b-rules.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "2026",
+            "cr26",
+            "20x",
+            "json"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/fedramp-providers-20x-class-c-rules",
+          "title": "FedRAMP 20x Class C Provider Rules (CR26, JSON)",
+          "filename": "fedramp-providers-20x-class-c-rules.json",
+          "url": "https://www.fedramp.gov/2026/sources/latest/fedramp-providers-20x-class-c-rules.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "2026",
+            "cr26",
+            "20x",
+            "json"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/fedramp-providers-rev5-class-b-rules",
+          "title": "FedRAMP Rev5 Class B Provider Rules (CR26, JSON)",
+          "filename": "fedramp-providers-rev5-class-b-rules.json",
+          "url": "https://www.fedramp.gov/2026/sources/latest/fedramp-providers-rev5-class-b-rules.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "2026",
+            "cr26",
+            "rev5",
+            "json"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/fedramp-providers-rev5-class-c-rules",
+          "title": "FedRAMP Rev5 Class C Provider Rules (CR26, JSON)",
+          "filename": "fedramp-providers-rev5-class-c-rules.json",
+          "url": "https://www.fedramp.gov/2026/sources/latest/fedramp-providers-rev5-class-c-rules.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "2026",
+            "cr26",
+            "rev5",
+            "json"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/fedramp-providers-rev5-class-d-rules",
+          "title": "FedRAMP Rev5 Class D Provider Rules (CR26, JSON)",
+          "filename": "fedramp-providers-rev5-class-d-rules.json",
+          "url": "https://www.fedramp.gov/2026/sources/latest/fedramp-providers-rev5-class-d-rules.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "2026",
+            "cr26",
+            "rev5",
+            "json"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "fedramp/consolidated-rules-2026-narrative",
+          "title": "FedRAMP Consolidated Rules for 2026 - Full Narrative Text",
+          "filename": "FedRAMP-Consolidated-Rules-2026.md",
+          "url": "https://www.fedramp.gov/2026/llms-full.txt",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "2026",
+            "cr26",
+            "20x",
+            "rev5",
+            "rules",
+            "narrative"
+          ],
+          "verified": "2026-12-10"
+        }
+      ]
     },
     "nist-finals": {
       "publisher": "NIST",

@@ -1,77 +1,43 @@
-"""FedRAMP Rev 5 documents and templates downloader."""
+"""FedRAMP: the 2026 Consolidated Rules (20x and Rev5) and the legacy Rev5 templates.
+
+Source (surveyed 12.10.2026): fedramp.gov.
+
+- Current rules: FedRAMP publishes the Consolidated Rules for 2026 (CR26) as a website,
+  with the official machine-readable rules as JSON at fixed "latest" addresses (complete
+  rules, definitions, and one file per 20x and Rev5 class), listed on the source-data
+  page. The full narrative text of the site comes as one Markdown file, which the
+  catalog lists under a readable name.
+- Legacy Rev5 templates: fedramp.gov/legacy/, files labeled LEGACY. Kept on purpose:
+  agencies and providers will reference them for at least another year (Nick,
+  12.10.2026). The page also offers all of them as one ZIP, which is skipped.
+"""
 
 from __future__ import annotations
 
-import concurrent.futures
 from pathlib import Path
 from typing import TYPE_CHECKING, Optional
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urlparse
 
-import requests
-from bs4 import BeautifulSoup
-
-from regretriever.catalog import CatalogError, load_catalog
+from .base import DownloadResult
+from .pages import is_document_url, run_page_capture
 
 if TYPE_CHECKING:
     from regretriever.state import StateFile
 
-from .base import (
-    USER_AGENT,
-    DownloadResult,
-    FetchError,
-    download_file,
-    fetch_page,
-    launch_browser,
-    sanitize_filename,
-)
-
-ALLOWED_EXTENSIONS = {".pdf", ".doc", ".docx", ".xlsx", ".xls", ".zip"}
-
-CATALOG_KEY = "fedramp"  # source page comes from the source catalog
-DOWNLOAD_WORKERS = 4
+CATALOG_KEY = "fedramp"
 
 
-def _fetch_html(source_url: str) -> tuple[str, str]:
-    """Fetch the FedRAMP page; fall back to a browser if refused. Returns (html, final_url)."""
-    try:
-        return fetch_page(None, source_url)
-    except FetchError:
-        pass
-
-    # Playwright fallback
-    from .base import require_playwright
-
-    require_playwright()
-    from playwright.sync_api import sync_playwright
-
-    with sync_playwright() as p:
-        browser = launch_browser(p)
-        page = browser.new_page(user_agent=USER_AGENT)
-        page.goto(source_url, wait_until="networkidle")
-        html, final_url = page.content(), page.url
-        browser.close()
-    return html, final_url
-
-
-def _parse_links(html: str, source_url: str) -> list[tuple[str, str]]:
-    """Return list of (filename, url) for all downloadable links."""
-    soup = BeautifulSoup(html, "html.parser")
-    seen: set[str] = set()
-    links: list[tuple[str, str]] = []
-    for anchor in soup.find_all("a", href=True):
-        href = anchor["href"].strip()
-        if not href:
-            continue
-        url = urljoin(source_url, href)
-        if url in seen:
-            continue
-        ext = Path(urlparse(url).path).suffix.lower()
-        if ext not in ALLOWED_EXTENSIONS:
-            continue
-        seen.add(url)
-        filename = sanitize_filename(Path(urlparse(url).path).name)
-        links.append((filename, url))
-    return links
+def keep(url: str, _text: str) -> bool:
+    """Legacy templates (not the bundle ZIP) and the full-size latest rules JSON."""
+    parts = urlparse(url)
+    path = parts.path.lower()
+    if not parts.netloc.lower().endswith("fedramp.gov") or not is_document_url(url):
+        return False
+    if path.startswith("/legacy/assets/"):
+        return not path.endswith(".zip")
+    if path.startswith("/2026/sources/latest/"):
+        return path.endswith(".json") and not path.endswith("-min.json")
+    return False
 
 
 def run(
@@ -80,46 +46,6 @@ def run(
     force: bool = False,
     state: Optional["StateFile"] = None,
 ) -> DownloadResult:
-    result = DownloadResult(framework="fedramp")
-    dest = output_dir / "fedramp"
-    try:
-        source_url = load_catalog().framework(CATALOG_KEY).source_page
-    except CatalogError as exc:
-        result.errors.append(("", str(exc)))
-        return result
-
-    html, page_url = _fetch_html(source_url)
-    links = _parse_links(html, page_url)
-
-    if not links:
-        result.errors.append(("", "No downloadable links found on FedRAMP page"))
-        return result
-
-    if dry_run:
-        for filename, _url in links:
-            target = dest / filename
-            if not force and target.exists() and target.stat().st_size > 0:
-                result.skipped.append(filename)
-            else:
-                result.downloaded.append(filename)
-        return result
-
-    dest.mkdir(parents=True, exist_ok=True)
-    session = requests.Session()
-
-    def _download(item: tuple[str, str]) -> tuple[str, bool, str]:
-        filename, url = item
-        target = dest / filename
-        ok, msg = download_file(session, url, target, force=force, referer=source_url, state=state)
-        return filename, ok, msg
-
-    with concurrent.futures.ThreadPoolExecutor(max_workers=DOWNLOAD_WORKERS) as executor:
-        for filename, ok, msg in executor.map(_download, links):
-            if msg == "skipped":
-                result.skipped.append(filename)
-            elif ok:
-                result.downloaded.append(filename)
-            else:
-                result.errors.append((filename, msg))
-
-    return result
+    return run_page_capture(
+        CATALOG_KEY, output_dir, "fedramp", keep, dry_run=dry_run, force=force, state=state
+    )
