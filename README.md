@@ -76,22 +76,22 @@ see [Manual and user-supplied documents](#manual-and-user-supplied-documents).
 **FedRAMP**
 | Framework | Source |
 |---|---|
-| FedRAMP Rev 5 | fedramp.gov |
+| FedRAMP (2026 Consolidated Rules, 20x and Rev5, plus legacy Rev5 templates) | fedramp.gov |
 | GovRAMP | govrampsecurity.com |
 
 **CISA**
 | Framework | Source |
 |---|---|
-| CISA Binding Operational Directives | cisa.gov |
-| CISA Emergency Directives | cisa.gov |
+| CISA Binding Operational Directives (active only) | cisa.gov |
+| CISA Emergency Directives (active only) | cisa.gov |
 | CISA Zero Trust Maturity Model | cisa.gov |
 | CISA Known Exploited Vulnerabilities | cisa.gov |
 
 **DoD / Defense**
 | Framework | Source |
 |---|---|
-| CMMC | dodcio.defense.gov (partly manual) |
-| DISA STIGs | dl.dod.cyber.mil |
+| CMMC (program guides, memos, CAP, 32 CFR Part 170) | dowcio.war.gov / dodcio.defense.gov, cyberab.org, govinfo.gov |
+| DISA SRG/STIG Library Compilation | cyber.mil |
 | DFARS / FAR Cybersecurity Clauses | acquisition.gov / ecfr.gov |
 | DoD Zero Trust & Directives | dowcio.war.gov (partly manual) |
 | DoD DevSecOps & cATO | dowcio.war.gov |

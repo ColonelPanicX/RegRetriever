@@ -358,3 +358,19 @@ def test_nist_nccoe_www_mirror():
     url = "https://nccoe.nist.gov/sites/default/files/library/x.pdf"
     assert nist._mirrors(url) == ("https://www.nccoe.nist.gov/sites/default/files/library/x.pdf",)
     assert nist._mirrors("https://nvlpubs.nist.gov/x.pdf") == ()
+
+
+@pytest.mark.unit
+def test_nist_detail_prefers_pdf_over_web_version():
+    from regretriever.downloaders import nist
+
+    html = (
+        '<a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-171r3.html">'
+        "HTML</a>"
+        '<a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-171r3.pdf">'
+        "PDF</a>"
+        '<a href="https://doi.org/10.6028/NIST.SP.800-171r3">DOI</a>'
+    )
+    url = "https://csrc.nist.gov/pubs/sp/800/171/r3/final"
+    assert nist._parse_detail(html, url).endswith("NIST.SP.800-171r3.pdf")
+    assert nist._parse_doi(html) == "https://doi.org/10.6028/NIST.SP.800-171r3"

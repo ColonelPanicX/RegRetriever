@@ -122,13 +122,19 @@ def _extract_series_number(url: str, series_type: str = "") -> tuple[str, str]:
 
 
 def _parse_detail(html: str, detail_url: str) -> Optional[str]:
-    """Return the PDF download URL from a detail page, or None."""
+    """Return the document's download URL from a detail page, or None.
+
+    A PDF link wins: some publications (SP 800-171r3) are published both as a web
+    page on nvlpubs and as a PDF, and the web page link can come first.
+    """
     soup = BeautifulSoup(html, "html.parser")
-    for anchor in soup.find_all("a", href=True):
-        href = anchor["href"]
-        text = anchor.get_text(strip=True).lower()
-        if href.lower().endswith(".pdf"):
+    anchors = [
+        (str(a["href"]), a.get_text(strip=True).lower()) for a in soup.find_all("a", href=True)
+    ]
+    for href, _text in anchors:
+        if href.lower().split("?", 1)[0].endswith(".pdf"):
             return urljoin(detail_url, href)
+    for href, text in anchors:
         if "nvlpubs.nist.gov" in href.lower():
             return urljoin(detail_url, href)
         if "download" in text and href.startswith("http"):
@@ -243,6 +249,17 @@ def _run(
             pub_map[url] = pdf
             if doi and pdf:
                 dois[url] = doi
+
+    # A page that failed under load usually loads on a second, unhurried try.
+    for url in sorted(unreadable):
+        html = _fetch(session, url, DETAIL_RATE_DELAY * 4)
+        if html is None:
+            continue
+        unreadable.discard(url)
+        pub_map[url] = _parse_detail(html, url)
+        doi = _parse_doi(html)
+        if doi and pub_map[url]:
+            dois[url] = doi
 
     downloadable = [(durl, purl) for durl, purl in pub_map.items() if purl]
     for durl, purl in pub_map.items():
