@@ -1,66 +1,93 @@
-"""DFARS / FAR Cybersecurity Clauses downloader.
+"""DFARS / FAR cybersecurity clauses downloader.
 
-Downloads the HTML text of key DFARS and FAR cybersecurity contract clauses
-from the Electronic Code of Federal Regulations (eCFR) at ecfr.gov.
+Retrieves the current text of the cybersecurity, CUI, cloud and supply-chain
+sections of the FAR and DFARS (48 CFR) from the eCFR renderer API, the
+official, continuously updated online CFR. The list of sections is in the
+source catalog under ``dfars-far``.
 
-Covered clauses:
-  DFARS (Title 48, Chapter 2, Part 252):
-    - 252.204-7012  Safeguarding Covered Defense Information and Cyber Incident Reporting
-    - 252.204-7019  Notice of NIST SP 800-171 DoD Assessment Requirements
-    - 252.204-7020  NIST SP 800-171 DoD Assessment Requirements
-    - 252.204-7021  Cybersecurity Maturity Model Certification Requirements
+Regulations are amended in place: a section keeps its number while its text
+changes. So every run fetches each section again (they are small) and replaces
+the saved copy only when the text has changed. A section eCFR no longer
+carries (404) or now marks ``[Reserved]`` is reported as removed, not as an
+error.
 
-  FAR (Title 48, Chapter 1, Part 52):
-    - 52.239-1  Privacy or Security Safeguards
-
-Saved as .html files for downstream normalization.
+Each file is saved as a standalone HTML page wrapping eCFR's section markup,
+with a canonical link to the public eCFR page.
 """
 
 from __future__ import annotations
 
+import html
+import os
+import re
 from pathlib import Path
 from typing import TYPE_CHECKING, Optional
+from urllib.parse import parse_qs, urlparse
 
 import requests
+
+from regretriever.catalog import CatalogError, DocumentEntry, load_catalog
 
 if TYPE_CHECKING:
     from regretriever.state import StateFile
 
-from .base import (
-    DownloadResult,
-    download_file,
-)
+from .base import DownloadResult, FetchError, dry_run_status, fetch
 
-SOURCE_URL = "https://www.ecfr.gov"
+KEY = "dfars-far"
+SUBDIR = "dfars-far"
 
-# (filename, ecfr_url)
-CLAUSES: list[tuple[str, str]] = [
-    (
-        "DFARS-252.204-7012-Safeguarding-Covered-Defense-Information.html",
-        "https://www.ecfr.gov/current/title-48/chapter-2/subchapter-H/part-252/subpart-B/section-252.204-7012",
-    ),
-    (
-        "DFARS-252.204-7019-Notice-NIST-800-171-Assessment-Requirements.html",
-        "https://www.ecfr.gov/current/title-48/chapter-2/subchapter-H/part-252/subpart-B/section-252.204-7019",
-    ),
-    (
-        "DFARS-252.204-7020-NIST-800-171-Assessment-Requirements.html",
-        "https://www.ecfr.gov/current/title-48/chapter-2/subchapter-H/part-252/subpart-B/section-252.204-7020",
-    ),
-    (
-        "DFARS-252.204-7021-CMMC-Requirements.html",
-        "https://www.ecfr.gov/current/title-48/chapter-2/subchapter-H/part-252/subpart-B/section-252.204-7021",
-    ),
-    (
-        "FAR-52.239-1-Privacy-or-Security-Safeguards.html",
-        "https://www.ecfr.gov/current/title-48/chapter-1/subchapter-H/part-52/subpart-52.2/section-52.239-1",
-    ),
-]
+_HEADING = re.compile(r"<h\d[^>]*data-hierarchy-metadata[^>]*>(.*?)</h\d>", re.S)
+_RESERVED = re.compile(r"\[Reserved\]", re.I)
 
 
-# ---------------------------------------------------------------------------
-# Entry point
-# ---------------------------------------------------------------------------
+def public_url(api_url: str) -> str:
+    """The public eCFR page for a renderer API URL (used as the canonical link)."""
+    parsed = urlparse(api_url)
+    title = parsed.path.rsplit("/", 1)[-1]
+    query = parse_qs(parsed.query)
+    if "section" in query:
+        return f"https://www.ecfr.gov/current/{title}/section-{query['section'][0]}"
+    if "subpart" in query:
+        return f"https://www.ecfr.gov/current/{title}/subpart-{query['subpart'][0]}"
+    return f"https://www.ecfr.gov/current/{title}/part-{query['part'][0]}"
+
+
+def check_fragment(fragment: str) -> Optional[str]:
+    """Why *fragment* is not usable section text ("reserved" if eCFR reserves it), or None."""
+    match = _HEADING.search(fragment)
+    if match is None:
+        return "response is not eCFR section text"
+    if _RESERVED.search(match.group(1)):
+        return "reserved"
+    return None
+
+
+def wrap(doc: DocumentEntry, fragment: str) -> str:
+    """A standalone HTML page holding eCFR's markup for *doc*."""
+    return (
+        "<!DOCTYPE html>\n"
+        '<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+        f"<title>{html.escape(doc.title)}</title>\n"
+        f'<link rel="canonical" href="{html.escape(public_url(doc.url))}">\n'
+        "</head>\n<body>\n"
+        f"{fragment.strip()}\n"
+        "</body>\n</html>\n"
+    )
+
+
+def save_if_changed(dest: Path, text: str) -> bool:
+    """Write *text* to *dest* atomically. Returns False (and writes nothing) if unchanged."""
+    data = text.encode("utf-8")
+    if dest.exists() and dest.read_bytes() == data:
+        return False
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    part = dest.with_name(dest.name + ".part")
+    try:
+        part.write_bytes(data)
+        os.replace(part, dest)
+    finally:
+        part.unlink(missing_ok=True)
+    return True
 
 
 def run(
@@ -69,29 +96,61 @@ def run(
     force: bool = False,
     state: Optional["StateFile"] = None,
 ) -> DownloadResult:
-    dest = output_dir / "dfars-far"
-    result = DownloadResult(framework="dfars-far")
-
-    if dry_run:
-        for filename, _url in CLAUSES:
-            target = dest / filename
-            if not force and target.exists() and target.stat().st_size > 0:
-                result.skipped.append(filename)
-            else:
-                result.downloaded.append(filename)
+    result = DownloadResult(framework=KEY)
+    try:
+        source = load_catalog().framework(KEY)
+    except CatalogError as exc:
+        result.errors.append(("", str(exc)))
         return result
 
-    dest.mkdir(parents=True, exist_ok=True)
+    dest_dir = output_dir / SUBDIR
     session = requests.Session()
+    removed: list[str] = []
+    blocked: list[str] = []
 
-    for filename, url in CLAUSES:
-        target = dest / filename
-        ok, msg = download_file(session, url, target, force=force, referer=SOURCE_URL, state=state)
-        if msg == "skipped":
-            result.skipped.append(filename)
-        elif ok:
-            result.downloaded.append(filename)
+    for doc in source.documents:
+        dest = dest_dir / doc.filename
+        if dry_run:
+            status = dry_run_status(dest, doc.url, force, state)
+            (result.skipped if status == "skipped" else result.downloaded).append(doc.filename)
+            continue
+        try:
+            resp = fetch(session, doc.url, referer=source.source_page)
+        except FetchError as exc:
+            if exc.status in (404, 410):
+                removed.append(doc.title)
+            elif exc.blocked:
+                result.manual_required.append((doc.filename, public_url(doc.url)))
+                blocked.append(f"{doc.filename}: {exc}")
+            else:
+                result.errors.append((doc.filename, str(exc), doc.url))
+            continue
+
+        problem = check_fragment(resp.text)
+        if problem == "reserved":
+            removed.append(doc.title)
+            continue
+        if problem:
+            result.errors.append((doc.filename, problem, doc.url))
+            continue
+
+        changed = save_if_changed(dest, wrap(doc, resp.text))
+        if changed or force:
+            result.downloaded.append(doc.filename)
         else:
-            result.errors.append((filename, msg))
+            result.skipped.append(doc.filename)
+        if state is not None and (changed or state.needs_adopt(dest)):
+            state.record(dest, doc.url)
 
+    if blocked:
+        result.notices.append(
+            f"eCFR refused {len(blocked)} request(s) on every attempt. Open each page in a "
+            f"browser and save it into the {SUBDIR} folder under the name shown, or try "
+            f"again later. Reasons: {'; '.join(blocked)}"
+        )
+    if removed:
+        result.notices.append(
+            f"No longer in the eCFR (removed or now [Reserved]): {', '.join(removed)}. "
+            f"Remove them from the catalog."
+        )
     return result

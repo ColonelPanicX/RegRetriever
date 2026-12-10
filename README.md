@@ -90,9 +90,9 @@ see [Manual and user-supplied documents](#manual-and-user-supplied-documents).
 **DoD / Defense**
 | Framework | Source |
 |---|---|
-| CMMC (program guides, memos, CAP, 32 CFR Part 170) | dowcio.war.gov / dodcio.defense.gov, cyberab.org, govinfo.gov |
+| CMMC (program guides, memos, CAP, 32 CFR Part 170; Level 3 and Hashing guides watched until DoD republishes them) | dowcio.war.gov / dodcio.defense.gov, cyberab.org, govinfo.gov |
 | DISA SRG/STIG Library Compilation | cyber.mil |
-| DFARS / FAR Cybersecurity Clauses | acquisition.gov / ecfr.gov |
+| DFARS / FAR cybersecurity, CUI, cloud and supply-chain sections (32, rechecked every run) | ecfr.gov (eCFR API) |
 | DoD Zero Trust & Directives | dowcio.war.gov (partly manual) |
 | DoD DevSecOps & cATO | dowcio.war.gov |
 | DoD ICAM | dowcio.war.gov |

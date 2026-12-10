@@ -148,6 +148,31 @@ def test_withdrawn_document_is_a_notice_not_an_error(capture, tmp_path):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("msg", ["HTTP 404", "http: HTTP 403; browser: HTTP 403"])
+def test_watched_document_missing_is_a_watch_notice(capture, tmp_path, msg):
+    watched = _doc(
+        "ScopingGuideL3v2.pdf",
+        "https://dowcio.war.gov/x/ScopingGuideL3v2.pdf",
+        watch="listed in 32 CFR 170",
+    )
+    result = capture(tmp_path, {"ScopingGuideL3v2.pdf": (False, msg)}, [watched])
+    assert not result.errors and not result.manual_required
+    assert any(
+        "Still not published" in n and "ScopingGuideL3v2.pdf (listed in 32 CFR 170)" in n
+        for n in result.notices
+    )
+    assert not any("No longer published" in n for n in result.notices)
+
+
+@pytest.mark.unit
+def test_watched_document_back_online_downloads(capture, tmp_path):
+    watched = _doc("ScopingGuideL3v2.pdf", "https://dowcio.war.gov/x/S.pdf", watch="why")
+    result = capture(tmp_path, {}, [watched])
+    assert "ScopingGuideL3v2.pdf" in result.downloaded
+    assert not any("Still not published" in n for n in result.notices)
+
+
+@pytest.mark.unit
 def test_blocked_document_is_manual_with_reason(capture, tmp_path):
     result = capture(tmp_path, {"FAQsv6.pdf": (False, "http: HTTP 403; browser: HTTP 403")})
     assert result.manual_required == [
@@ -196,6 +221,8 @@ def test_bundled_cmmc_catalog_shape():
     for d in src.documents:
         if "dowcio.war.gov" in d.url:
             assert d.mirrors == cmmc.twin(d.url)
+    watched = {d.filename for d in src.documents if d.watch}
+    assert watched == {"ScopingGuideL3v2.pdf", "AssessmentGuideL3v2.pdf", "HashingGuide_v2.14.pdf"}
 
 
 @pytest.mark.unit

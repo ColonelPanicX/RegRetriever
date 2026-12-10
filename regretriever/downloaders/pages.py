@@ -232,6 +232,7 @@ def run_page_capture(
 
     dest_dir = output_dir / subdir
     withdrawn: list[str] = []
+    watched: list[str] = []
     blocked: list[str] = []
     for doc in documents:
         dest = dest_dir / doc.filename
@@ -244,6 +245,8 @@ def run_page_capture(
         )
         if ok:
             (result.skipped if msg == "skipped" else result.downloaded).append(doc.filename)
+        elif doc.watch:
+            watched.append(f"{doc.filename} ({doc.watch})")
         elif pages_read and doc.filename.lower() in listed_only and _GONE.search(msg):
             withdrawn.append(doc.filename)
         elif _GONE.search(msg):
@@ -258,6 +261,11 @@ def run_page_capture(
             f"Some sites refuse server and cloud networks; an ordinary home or office "
             f"connection usually works. Otherwise open each URL in a browser and save the "
             f"file into the {subdir} folder under the name shown. Reasons: {'; '.join(blocked)}"
+        )
+    if watched:
+        result.notices.append(
+            f"Still not published, checked again this run: {'; '.join(watched)}. "
+            f"They download automatically once the publisher puts them back."
         )
     if withdrawn:
         result.notices.append(
