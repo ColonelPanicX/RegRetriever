@@ -71,7 +71,7 @@ see [Manual and user-supplied documents](#manual-and-user-supplied-documents).
 | NIST Final Publications | csrc.nist.gov |
 | NIST Draft Publications | csrc.nist.gov |
 | NIST OSCAL Content | github.com/usnistgov/oscal-content |
-| NIST Privacy Framework v1.0 | nist.gov/privacy-framework |
+| NIST Privacy Framework | nist.gov/privacy-framework |
 
 **FedRAMP**
 | Framework | Source |

@@ -686,14 +686,19 @@
       "discovery": "none",
       "documents": [
         {
-          "id": "nist-privacy/nist-privacy-framework-v1-0",
-          "title": "NIST Privacy Framework v1.0",
-          "filename": "NIST-Privacy-Framework-v1.0.pdf",
-          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf",
-          "mirrors": [],
+          "id": "nist-privacy/nist-cswp-40",
+          "title": "NIST Privacy Framework 1.1 (CSWP 40)",
+          "filename": "NIST.CSWP.40.pdf",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf",
+          "mirrors": [
+            "https://doi.org/10.6028/NIST.CSWP.40"
+          ],
           "fetch": "http",
-          "keywords": [],
-          "verified": null
+          "keywords": [
+            "privacy",
+            "framework"
+          ],
+          "verified": "2026-12-10"
         }
       ]
     },
@@ -1183,13 +1188,13 @@
       ]
     },
     "nist-finals": {
-      "publisher": "NIST",
+      "publisher": "NIST CSRC",
       "source_page": "https://csrc.nist.gov/publications/final-pubs",
       "discovery": "listing",
       "documents": []
     },
     "nist-drafts": {
-      "publisher": "NIST",
+      "publisher": "NIST CSRC",
       "source_page": "https://csrc.nist.gov/publications/draft-pubs",
       "discovery": "listing",
       "documents": []

@@ -37,8 +37,6 @@ DOWNLOAD_WORKERS = 4
 
 HEADERS = {"User-Agent": "cwm-nist-dl (https://csrc.nist.gov/)"}
 
-DRAFT_TERMINATORS = {"draft", "ipd", "fpd", "pd", "iprd", "2pd"}
-
 
 # ---------------------------------------------------------------------------
 # Listing crawl
@@ -68,18 +66,16 @@ def _fetch(session: requests.Session, url: str, delay: float) -> Optional[str]:
 def _parse_listing(html: str, origin: str, series_type: str) -> list[str]:
     """Extract detail page URLs from a listing page."""
     soup = BeautifulSoup(html, "html.parser")
-    pattern = (
-        r"/pubs/.+/final"
-        if series_type == "finals"
-        else r"/pubs/.+/(?:draft|ipd|fpd|pd|iprd|2pd)(?:/|$)"
-    )
     links: list[str] = []
     seen: set[str] = set()
     for anchor in soup.find_all("a", href=True):
         href = anchor["href"]
-        if not href or not re.search(pattern, href):
+        if not href:
             continue
         url = urljoin(origin, href)
+        stage = _stage(url)
+        if stage is None or (stage == "final") != (series_type == "finals"):
+            continue
         if url not in seen:
             seen.add(url)
             links.append(url)
@@ -106,21 +102,23 @@ def _crawl_listings(session: requests.Session, base_url: str, series_type: str) 
 # ---------------------------------------------------------------------------
 
 
-def _extract_series_number(url: str, series_type: str) -> tuple[str, str]:
+def _stage(url: str) -> Optional[str]:
+    """A publication page's stage (``final``, ``ipd``, ``2pd``, ``iwd``...), or None.
+
+    CSRC publication pages are /pubs/<series>/<number parts>/<stage>; NIST adds new
+    draft stage codes from time to time, so anything that is not "final" is a draft.
+    """
     parts = [p for p in urlparse(url).path.split("/") if p]
-    try:
-        idx = parts.index("pubs") + 1
-        series = parts[idx].lower()
-        terminators = {"final"} if series_type == "finals" else DRAFT_TERMINATORS
-        number_parts = []
-        for part in parts[idx + 1 :]:
-            if part.lower() in terminators:
-                break
-            number_parts.append(part)
-        number = "-".join(number_parts) or "unknown"
-    except (ValueError, IndexError):
-        series, number = "unknown", "unknown"
-    return series, number
+    if len(parts) < 4 or parts[0] != "pubs":
+        return None
+    return parts[-1].lower()
+
+
+def _extract_series_number(url: str, series_type: str = "") -> tuple[str, str]:
+    parts = [p for p in urlparse(url).path.split("/") if p]
+    if len(parts) < 4 or parts[0] != "pubs":
+        return "unknown", "unknown"
+    return parts[1].lower(), "-".join(parts[2:-1]) or "unknown"
 
 
 def _parse_detail(html: str, detail_url: str) -> Optional[str]:
@@ -138,6 +136,20 @@ def _parse_detail(html: str, detail_url: str) -> Optional[str]:
     return None
 
 
+def _parse_doi(html: str) -> Optional[str]:
+    """The publication's DOI link, which always resolves to the file's current home."""
+    match = re.search(r'href="(https://doi\.org/10\.6028/[^"]+)"', html)
+    return match.group(1) if match else None
+
+
+def _legacy_guess(detail_url: str) -> Optional[str]:
+    """Where NIST's legacy archive keeps an old IR whose page links no file."""
+    series, number = _extract_series_number(detail_url)
+    if series != "ir" or not number.isdigit():
+        return None
+    return f"https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir{number}.pdf"
+
+
 # ---------------------------------------------------------------------------
 # Download
 # ---------------------------------------------------------------------------
@@ -152,6 +164,7 @@ def _download_pub(
     series_type: str,
     force: bool,
     state: Optional["StateFile"] = None,
+    extra_mirrors: tuple[str, ...] = (),
 ) -> tuple[str, bool, str]:
     """Download one publication. Returns (filename, success, message)."""
     ser, _num = _extract_series_number(detail_url, series_type)
@@ -162,8 +175,22 @@ def _download_pub(
         return filename, True, "skipped"
 
     time.sleep(DOWNLOAD_RATE_DELAY)
-    ok, msg = download_file(session, download_url, target, force=True, state=state, headers=HEADERS)
-    return filename, ok, msg
+    failures: list[str] = []
+    for url in (download_url, *_mirrors(download_url), *extra_mirrors):
+        ok, msg = download_file(session, url, target, force=True, state=state, headers=HEADERS)
+        if ok:
+            return filename, True, msg
+        failures.append(msg)
+    return filename, False, "; ".join(failures)
+
+
+def _mirrors(url: str) -> tuple[str, ...]:
+    """Other addresses for a NIST file. NCCoE's bare host refuses requests that its
+    www host answers (and redirects to where the file lives now)."""
+    parts = urlparse(url)
+    if parts.netloc.lower() == "nccoe.nist.gov":
+        return (parts._replace(netloc="www.nccoe.nist.gov").geturl(),)
+    return ()
 
 
 # ---------------------------------------------------------------------------
@@ -196,14 +223,41 @@ def _run(
 
     # Fetch detail pages concurrently to extract download URLs
     pub_map: dict[str, Optional[str]] = {}
+    unreadable: set[str] = set()
+    guessed: set[str] = set()  # old IRs: legacy-archive address tried, page linked nothing
+    dois: dict[str, str] = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=DETAIL_WORKERS) as ex:
         futures = {ex.submit(_fetch, session, url, DETAIL_RATE_DELAY): url for url in detail_urls}
         for future in concurrent.futures.as_completed(futures):
             url = futures[future]
             html = future.result()
-            pub_map[url] = _parse_detail(html, url) if html else None
+            if html is None:
+                unreadable.add(url)
+                pub_map[url] = None
+                continue
+            pdf = _parse_detail(html, url)
+            doi = _parse_doi(html)
+            if pdf is None and doi is None and _legacy_guess(url):
+                pdf = _legacy_guess(url)
+                guessed.add(url)
+            pub_map[url] = pdf
+            if doi and pdf:
+                dois[url] = doi
 
     downloadable = [(durl, purl) for durl, purl in pub_map.items() if purl]
+    for durl, purl in pub_map.items():
+        if purl is None and durl in unreadable:
+            result.errors.append((durl.split("/pubs/", 1)[-1], "publication page unreadable", durl))
+    no_file = sorted(
+        durl.split("/pubs/", 1)[-1]
+        for durl, purl in pub_map.items()
+        if purl is None and durl not in unreadable
+    )
+    if no_file:
+        result.notices.append(
+            f"{len(no_file)} NIST publication page(s) link no document file (working drafts "
+            f"kept on GitHub, calls for comments, NCCoE project pages): {', '.join(no_file)}"
+        )
 
     if dry_run:
         for detail_url, download_url in downloadable:
@@ -222,18 +276,35 @@ def _run(
         detail_url, download_url = item
         ser, _num = _extract_series_number(detail_url, series_type)
         filename, ok, msg = _download_pub(
-            session, detail_url, download_url, base_dir, ser, series_type, force, state
+            session,
+            detail_url,
+            download_url,
+            base_dir,
+            ser,
+            series_type,
+            force,
+            state,
+            extra_mirrors=(dois[detail_url],) if detail_url in dois else (),
         )
-        return filename, ok, msg, download_url
+        return filename, ok, msg, detail_url
 
+    not_archived: list[str] = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=DOWNLOAD_WORKERS) as ex:
-        for filename, ok, msg, url in ex.map(_dl, downloadable):
+        for filename, ok, msg, detail_url in ex.map(_dl, downloadable):
             if msg == "skipped":
                 result.skipped.append(filename)
             elif ok:
                 result.downloaded.append(filename)
+            elif detail_url in guessed:
+                not_archived.append(detail_url.split("/pubs/", 1)[-1])
             else:
-                result.errors.append((filename, msg, url))
+                result.errors.append((filename, msg, pub_map[detail_url] or detail_url))
+    if not_archived:
+        result.notices.append(
+            f"{len(not_archived)} older NIST publication(s) are listed by CSRC with no "
+            f"document, and NIST's legacy archive does not have them either: "
+            f"{', '.join(sorted(not_archived))}"
+        )
 
     return result
 

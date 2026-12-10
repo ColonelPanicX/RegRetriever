@@ -312,15 +312,20 @@ def download_file(
             tried.append(f"browser: {msg}")
             return False, "; ".join(tried)
         if not ok:
-            tried.append(f"browser: {msg}")
+            tried.append(f"browser: {_first_line(msg)}")
             ok, msg = playwright_download_file(url, dest, force=True)
             if not ok:
-                tried.append(f"browser download: {msg}")
+                tried.append(f"browser download: {_first_line(msg)}")
                 return False, "; ".join(tried)
 
     if state is not None:
         state.record(dest, url)
     return True, "downloaded"
+
+
+def _first_line(message: str) -> str:
+    """Browser errors run to many lines of call log; the first line says what happened."""
+    return message.strip().splitlines()[0] if message.strip() else message
 
 
 def playwright_available() -> bool:

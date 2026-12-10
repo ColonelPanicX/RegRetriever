@@ -313,3 +313,48 @@ def test_disa_probe_walks_back_by_month(monkeypatch):
     monkeypatch.setattr(disa, "fetch", fake_fetch)
     assert disa._probe_url("https://x.mil/").endswith("U_SRG-STIG_Library_October_2026.zip")
     assert tried == ["December", "November", "October"]
+
+
+# --- NIST ---------------------------------------------------------------------
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "path,stage,series,number",
+    [
+        ("/pubs/sp/800/53/r5/upd1/final", "final", "sp", "800-53-r5-upd1"),
+        ("/pubs/sp/800/73/pt1/6/iwd", "iwd", "sp", "800-73-pt1-6"),
+        ("/pubs/sp/1800/38/iprd-(1)", "iprd-(1)", "sp", "1800-38"),
+        ("/pubs/ir/8546/2pd", "2pd", "ir", "8546"),
+        ("/publications/final-pubs", None, "unknown", "unknown"),
+    ],
+)
+def test_nist_stage_and_number(path, stage, series, number):
+    from regretriever.downloaders import nist
+
+    url = "https://csrc.nist.gov" + path
+    assert nist._stage(url) == stage
+    assert nist._extract_series_number(url) == (series, number)
+
+
+@pytest.mark.unit
+def test_nist_listing_splits_finals_from_any_draft_stage():
+    from regretriever.downloaders import nist
+
+    html = "".join(
+        f'<a href="/pubs/{p}">x</a>'
+        for p in ("sp/800/53/r5/final", "sp/800/60/r2/iwd", "sp/800/38/d/r1/2prd", "ir/1/ipd")
+    )
+    finals = nist._parse_listing(html, "https://csrc.nist.gov/publications/x", "finals")
+    drafts = nist._parse_listing(html, "https://csrc.nist.gov/publications/x", "drafts")
+    assert [u.rsplit("/", 1)[1] for u in finals] == ["final"]
+    assert [u.rsplit("/", 1)[1] for u in drafts] == ["iwd", "2prd", "ipd"]
+
+
+@pytest.mark.unit
+def test_nist_nccoe_www_mirror():
+    from regretriever.downloaders import nist
+
+    url = "https://nccoe.nist.gov/sites/default/files/library/x.pdf"
+    assert nist._mirrors(url) == ("https://www.nccoe.nist.gov/sites/default/files/library/x.pdf",)
+    assert nist._mirrors("https://nvlpubs.nist.gov/x.pdf") == ()
