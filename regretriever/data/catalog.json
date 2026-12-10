@@ -240,228 +240,443 @@
     },
     "cisa-bod": {
       "publisher": "CISA",
-      "source_page": "https://www.cisa.gov/directives",
+      "source_page": "https://www.cisa.gov/news-events/directives/all",
+      "extra_pages": [
+        "https://www.cisa.gov/news-events/directives/all?page=1",
+        "https://www.cisa.gov/news-events/directives/all?page=2",
+        "https://www.cisa.gov/news-events/directives/all?page=3",
+        "https://www.cisa.gov/news-events/directives/all?page=4"
+      ],
       "discovery": "scrape",
       "documents": [
         {
+          "id": "cisa-bod/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk",
+          "title": "BOD 26-04: Implementation Guidance for Prioritizing Security Updates Based on Risk",
+          "filename": "bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk.html",
+          "url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "directive",
+            "bod",
+            "implementation guidance"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "cisa-bod/bod-26-04-prioritizing-security-updates-based-risk",
+          "title": "BOD 26-04: Prioritizing Security Updates Based on Risk",
+          "filename": "bod-26-04-prioritizing-security-updates-based-risk.html",
+          "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "directive",
+            "bod"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
           "id": "cisa-bod/bod-26-02-mitigating-risk-end-support-edge-devices",
-          "title": "bod 26 02 mitigating risk end support edge devices",
+          "title": "BOD 26-02: Mitigating Risk From End-of-Support Edge Devices",
           "filename": "bod-26-02-mitigating-risk-end-support-edge-devices.html",
           "url": "https://www.cisa.gov/news-events/directives/bod-26-02-mitigating-risk-end-support-edge-devices",
           "mirrors": [],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-26"
+          "keywords": [
+            "directive",
+            "bod"
+          ],
+          "verified": "2026-12-10"
         },
         {
           "id": "cisa-bod/bod-25-01-implementing-secure-practices-cloud-services",
-          "title": "bod 25 01 implementing secure practices cloud services",
+          "title": "BOD 25-01: Implementing Secure Practices for Cloud Services",
           "filename": "bod-25-01-implementing-secure-practices-cloud-services.html",
           "url": "https://www.cisa.gov/news-events/directives/bod-25-01-implementing-secure-practices-cloud-services",
           "mirrors": [],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-26"
+          "keywords": [
+            "directive",
+            "bod"
+          ],
+          "verified": "2026-12-10"
         },
         {
           "id": "cisa-bod/bod-25-01-implementation-guidance-implementing-secure-practices-cloud-services",
-          "title": "bod 25 01 implementation guidance implementing secure practices cloud services",
+          "title": "BOD 25-01: Implementation Guidance for Implementing Secure Practices for Cloud Services",
           "filename": "bod-25-01-implementation-guidance-implementing-secure-practices-cloud-services.html",
           "url": "https://www.cisa.gov/news-events/directives/bod-25-01-implementation-guidance-implementing-secure-practices-cloud-services",
           "mirrors": [],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-26"
+          "keywords": [
+            "directive",
+            "bod",
+            "implementation guidance"
+          ],
+          "verified": "2026-12-10"
         },
         {
           "id": "cisa-bod/binding-operational-directive-23-02",
-          "title": "binding operational directive 23 02",
+          "title": "BOD 23-02: Mitigating the Risk from Internet-Exposed Management Interfaces",
           "filename": "binding-operational-directive-23-02.html",
           "url": "https://www.cisa.gov/news-events/directives/binding-operational-directive-23-02",
           "mirrors": [],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-26"
+          "keywords": [
+            "directive",
+            "bod"
+          ],
+          "verified": "2026-12-10"
         },
         {
           "id": "cisa-bod/bod-23-02-implementation-guidance-mitigating-risk-internet-exposed-management-interfaces",
-          "title": "bod 23 02 implementation guidance mitigating risk internet exposed management interfaces",
+          "title": "BOD 23-02: Implementation Guidance for Mitigating the Risk from Internet-Exposed Management Interfaces",
           "filename": "bod-23-02-implementation-guidance-mitigating-risk-internet-exposed-management-interfaces.html",
           "url": "https://www.cisa.gov/news-events/directives/bod-23-02-implementation-guidance-mitigating-risk-internet-exposed-management-interfaces",
           "mirrors": [],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-26"
-        },
-        {
-          "id": "cisa-bod/bod-23-01-improving-asset-visibility-and-vulnerability-detection-federal-networks",
-          "title": "bod 23 01 improving asset visibility and vulnerability detection federal networks",
-          "filename": "bod-23-01-improving-asset-visibility-and-vulnerability-detection-federal-networks.html",
-          "url": "https://www.cisa.gov/news-events/directives/bod-23-01-improving-asset-visibility-and-vulnerability-detection-federal-networks",
-          "mirrors": [],
-          "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-26"
+          "keywords": [
+            "directive",
+            "bod",
+            "implementation guidance"
+          ],
+          "verified": "2026-12-10"
         },
         {
           "id": "cisa-bod/bod-23-01-implementation-guidance-improving-asset-visibility-and-vulnerability-detection-federal",
-          "title": "bod 23 01 implementation guidance improving asset visibility and vulnerability detection federal",
+          "title": "BOD 23-01: Implementation Guidance for Improving Asset Visibility and Vulnerability Detection on Federal Networks",
           "filename": "bod-23-01-implementation-guidance-improving-asset-visibility-and-vulnerability-detection-federal.html",
           "url": "https://www.cisa.gov/news-events/directives/bod-23-01-implementation-guidance-improving-asset-visibility-and-vulnerability-detection-federal",
           "mirrors": [],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-26"
+          "keywords": [
+            "directive",
+            "bod",
+            "implementation guidance"
+          ],
+          "verified": "2026-12-10"
         },
         {
-          "id": "cisa-bod/bod-22-01-reducing-significant-risk-known-exploited-vulnerabilities",
-          "title": "bod 22 01 reducing significant risk known exploited vulnerabilities",
-          "filename": "bod-22-01-reducing-significant-risk-known-exploited-vulnerabilities.html",
-          "url": "https://www.cisa.gov/news-events/directives/bod-22-01-reducing-significant-risk-known-exploited-vulnerabilities",
+          "id": "cisa-bod/bod-23-01-improving-asset-visibility-and-vulnerability-detection-federal-networks",
+          "title": "BOD 23-01: Improving Asset Visibility and Vulnerability Detection on Federal Networks",
+          "filename": "bod-23-01-improving-asset-visibility-and-vulnerability-detection-federal-networks.html",
+          "url": "https://www.cisa.gov/news-events/directives/bod-23-01-improving-asset-visibility-and-vulnerability-detection-federal-networks",
           "mirrors": [],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-26"
+          "keywords": [
+            "directive",
+            "bod"
+          ],
+          "verified": "2026-12-10"
         },
         {
           "id": "cisa-bod/bod-20-01-develop-and-publish-vulnerability-disclosure-policy",
-          "title": "bod 20 01 develop and publish vulnerability disclosure policy",
+          "title": "BOD 20-01: Develop and Publish a Vulnerability Disclosure Policy",
           "filename": "bod-20-01-develop-and-publish-vulnerability-disclosure-policy.html",
           "url": "https://www.cisa.gov/news-events/directives/bod-20-01-develop-and-publish-vulnerability-disclosure-policy",
           "mirrors": [],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-26"
-        },
-        {
-          "id": "cisa-bod/bod-19-02-vulnerability-remediation-requirements-internet-accessible-systems",
-          "title": "bod 19 02 vulnerability remediation requirements internet accessible systems",
-          "filename": "bod-19-02-vulnerability-remediation-requirements-internet-accessible-systems.html",
-          "url": "https://www.cisa.gov/news-events/directives/bod-19-02-vulnerability-remediation-requirements-internet-accessible-systems",
-          "mirrors": [],
-          "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-26"
+          "keywords": [
+            "directive",
+            "bod"
+          ],
+          "verified": "2026-12-10"
         },
         {
           "id": "cisa-bod/bod-18-02-securing-high-value-assets",
-          "title": "bod 18 02 securing high value assets",
+          "title": "BOD 18-02: Securing High Value Assets",
           "filename": "bod-18-02-securing-high-value-assets.html",
           "url": "https://www.cisa.gov/news-events/directives/bod-18-02-securing-high-value-assets",
           "mirrors": [],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-26"
+          "keywords": [
+            "directive",
+            "bod"
+          ],
+          "verified": "2026-12-10"
         },
         {
           "id": "cisa-bod/bod-18-01-enhance-email-and-web-security",
-          "title": "bod 18 01 enhance email and web security",
+          "title": "BOD 18-01: Enhance Email and Web Security",
           "filename": "bod-18-01-enhance-email-and-web-security.html",
           "url": "https://www.cisa.gov/news-events/directives/bod-18-01-enhance-email-and-web-security",
           "mirrors": [],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-26"
+          "keywords": [
+            "directive",
+            "bod"
+          ],
+          "verified": "2026-12-10"
         },
         {
           "id": "cisa-bod/bod-17-01-removal-kaspersky-branded-products",
-          "title": "bod 17 01 removal kaspersky branded products",
+          "title": "BOD 17-01: Removal of Kaspersky-branded Products",
           "filename": "bod-17-01-removal-kaspersky-branded-products.html",
           "url": "https://www.cisa.gov/news-events/directives/bod-17-01-removal-kaspersky-branded-products",
           "mirrors": [],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-26"
+          "keywords": [
+            "directive",
+            "bod"
+          ],
+          "verified": "2026-12-10"
         },
         {
           "id": "cisa-bod/bod-16-03-2016-agency-cybersecurity-reporting-requirements",
-          "title": "bod 16 03 2016 agency cybersecurity reporting requirements",
+          "title": "BOD 16-03: 2016 Agency Cybersecurity Reporting Requirements",
           "filename": "bod-16-03-2016-agency-cybersecurity-reporting-requirements.html",
           "url": "https://www.cisa.gov/news-events/directives/bod-16-03-2016-agency-cybersecurity-reporting-requirements",
           "mirrors": [],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-26"
+          "keywords": [
+            "directive",
+            "bod"
+          ],
+          "verified": "2026-12-10"
         },
         {
           "id": "cisa-bod/bod-16-02-threat-network-infrastructure-devices",
-          "title": "bod 16 02 threat network infrastructure devices",
+          "title": "BOD 16-02: Threat to Network Infrastructure Devices",
           "filename": "bod-16-02-threat-network-infrastructure-devices.html",
           "url": "https://www.cisa.gov/news-events/directives/bod-16-02-threat-network-infrastructure-devices",
           "mirrors": [],
           "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-26"
-        },
-        {
-          "id": "cisa-bod/binding-operational-directive-16-01",
-          "title": "binding operational directive 16 01",
-          "filename": "binding-operational-directive-16-01.html",
-          "url": "https://www.cisa.gov/news-events/directives/binding-operational-directive-16-01",
-          "mirrors": [],
-          "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-26"
-        },
-        {
-          "id": "cisa-bod/binding-operational-directive-15-01",
-          "title": "binding operational directive 15 01",
-          "filename": "binding-operational-directive-15-01.html",
-          "url": "https://www.cisa.gov/news-events/directives/binding-operational-directive-15-01",
-          "mirrors": [],
-          "fetch": "http",
-          "keywords": [],
-          "verified": "2026-02-26"
+          "keywords": [
+            "directive",
+            "bod"
+          ],
+          "verified": "2026-12-10"
         }
       ]
     },
     "cisa-ed": {
       "publisher": "CISA",
-      "source_page": "https://www.cisa.gov/directives",
+      "source_page": "https://www.cisa.gov/news-events/directives/all",
+      "extra_pages": [
+        "https://www.cisa.gov/news-events/directives/all?page=1",
+        "https://www.cisa.gov/news-events/directives/all?page=2",
+        "https://www.cisa.gov/news-events/directives/all?page=3",
+        "https://www.cisa.gov/news-events/directives/all?page=4"
+      ],
       "discovery": "scrape",
-      "documents": []
+      "documents": [
+        {
+          "id": "cisa-ed/v1-ed-25-03-identify-and-mitigate-potential-compromise-cisco-devices",
+          "title": "V1: ED 25-03: Identify and Mitigate Potential Compromise of Cisco Devices",
+          "filename": "v1-ed-25-03-identify-and-mitigate-potential-compromise-cisco-devices.html",
+          "url": "https://www.cisa.gov/news-events/directives/v1-ed-25-03-identify-and-mitigate-potential-compromise-cisco-devices",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "directive",
+            "ed"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "cisa-ed/v1-ed-26-03-mitigate-vulnerabilities-cisco-sd-wan-systems",
+          "title": "V1: ED 26-03: Mitigate Vulnerabilities in Cisco SD-WAN Systems",
+          "filename": "v1-ed-26-03-mitigate-vulnerabilities-cisco-sd-wan-systems.html",
+          "url": "https://www.cisa.gov/news-events/directives/v1-ed-26-03-mitigate-vulnerabilities-cisco-sd-wan-systems",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "directive",
+            "ed"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "cisa-ed/ed-26-03-mitigate-vulnerabilities-cisco-sd-wan-systems",
+          "title": "ED 26-03: Mitigate Vulnerabilities in Cisco SD-WAN Systems",
+          "filename": "ed-26-03-mitigate-vulnerabilities-cisco-sd-wan-systems.html",
+          "url": "https://www.cisa.gov/news-events/directives/ed-26-03-mitigate-vulnerabilities-cisco-sd-wan-systems",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "directive",
+            "ed"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "cisa-ed/supplemental-direction-ed-26-03-hunt-and-hardening-guidance-cisco-sd-wan-systems",
+          "title": "Supplemental Direction ED 26-03: Hunt and Hardening Guidance for Cisco SD-WAN Systems",
+          "filename": "supplemental-direction-ed-26-03-hunt-and-hardening-guidance-cisco-sd-wan-systems.html",
+          "url": "https://www.cisa.gov/news-events/directives/supplemental-direction-ed-26-03-hunt-and-hardening-guidance-cisco-sd-wan-systems",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "directive",
+            "ed",
+            "supplemental direction"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "cisa-ed/ed-26-01-mitigate-vulnerabilities-f5-devices",
+          "title": "ED 26-01: Mitigate Vulnerabilities in F5 Devices",
+          "filename": "ed-26-01-mitigate-vulnerabilities-f5-devices.html",
+          "url": "https://www.cisa.gov/news-events/directives/ed-26-01-mitigate-vulnerabilities-f5-devices",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "directive",
+            "ed"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "cisa-ed/ed-25-03-identify-and-mitigate-potential-compromise-cisco-devices",
+          "title": "ED 25-03: Identify and Mitigate Potential Compromise of Cisco Devices",
+          "filename": "ed-25-03-identify-and-mitigate-potential-compromise-cisco-devices.html",
+          "url": "https://www.cisa.gov/news-events/directives/ed-25-03-identify-and-mitigate-potential-compromise-cisco-devices",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "directive",
+            "ed"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "cisa-ed/supplemental-direction-ed-25-03-core-dump-and-hunt-instructions",
+          "title": "Supplemental Direction ED 25-03: Core Dump and Hunt Instructions",
+          "filename": "supplemental-direction-ed-25-03-core-dump-and-hunt-instructions.html",
+          "url": "https://www.cisa.gov/news-events/directives/supplemental-direction-ed-25-03-core-dump-and-hunt-instructions",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "directive",
+            "ed",
+            "supplemental direction"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "cisa-ed/ed-25-02-mitigate-microsoft-exchange-vulnerability",
+          "title": "ED 25-02: Mitigate Microsoft Exchange Vulnerability",
+          "filename": "ed-25-02-mitigate-microsoft-exchange-vulnerability.html",
+          "url": "https://www.cisa.gov/news-events/directives/ed-25-02-mitigate-microsoft-exchange-vulnerability",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "directive",
+            "ed"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "cisa-ed/supplemental-direction-v2-ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure",
+          "title": "Supplemental Direction V2: ED 24-01: Mitigate Ivanti Connect Secure and Ivanti Policy Secure Vulnerabilities",
+          "filename": "supplemental-direction-v2-ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure.html",
+          "url": "https://www.cisa.gov/news-events/directives/supplemental-direction-v2-ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "directive",
+            "ed",
+            "supplemental direction"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "cisa-ed/supplemental-direction-v1-ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure",
+          "title": "Supplemental Direction V1: ED 24-01: Mitigate Ivanti Connect Secure and Ivanti Policy Secure Vulnerabilities",
+          "filename": "supplemental-direction-v1-ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure.html",
+          "url": "https://www.cisa.gov/news-events/directives/supplemental-direction-v1-ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "directive",
+            "ed",
+            "supplemental direction"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "cisa-ed/ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure-vulnerabilities",
+          "title": "ED 24-01: Mitigate Ivanti Connect Secure and Ivanti Policy Secure Vulnerabilities",
+          "filename": "ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure-vulnerabilities.html",
+          "url": "https://www.cisa.gov/news-events/directives/ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure-vulnerabilities",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "directive",
+            "ed"
+          ],
+          "verified": "2026-12-10"
+        }
+      ]
     },
     "cisa-zt": {
       "publisher": "CISA",
       "source_page": "https://www.cisa.gov/zero-trust-maturity-model",
-      "discovery": "none",
+      "discovery": "scrape",
       "documents": [
         {
-          "id": "cisa-zt/cisa-ztmm-v2-0",
-          "title": "CISA ZTMM v2.0",
-          "filename": "CISA-ZTMM-v2.0.pdf",
+          "id": "cisa-zt/zero_trust_maturity_model_v2_508",
+          "title": "CISA Zero Trust Maturity Model v2.0",
+          "filename": "zero_trust_maturity_model_v2_508.pdf",
           "url": "https://www.cisa.gov/sites/default/files/2023-04/zero_trust_maturity_model_v2_508.pdf",
           "mirrors": [],
-          "fetch": "browser-download",
-          "keywords": [],
-          "verified": "2026-03-01"
+          "fetch": "http",
+          "keywords": [
+            "zero trust",
+            "ztmm",
+            "maturity model"
+          ],
+          "verified": "2026-12-10"
         }
       ]
     },
     "cisa-kev": {
       "publisher": "CISA",
       "source_page": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "discovery": "none",
+      "discovery": "scrape",
       "documents": [
         {
-          "id": "cisa-kev/known-exploited-vulnerabilities-json",
-          "title": "known exploited vulnerabilities",
-          "filename": "known_exploited_vulnerabilities.json",
-          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-          "mirrors": [],
-          "fetch": "http",
-          "keywords": [],
-          "verified": null
-        },
-        {
-          "id": "cisa-kev/known-exploited-vulnerabilities-csv",
-          "title": "known exploited vulnerabilities",
+          "id": "cisa-kev/known_exploited_vulnerabilities-csv",
+          "title": "CISA Known Exploited Vulnerabilities Catalog (CSV)",
           "filename": "known_exploited_vulnerabilities.csv",
           "url": "https://www.cisa.gov/sites/default/files/csv/known_exploited_vulnerabilities.csv",
           "mirrors": [],
           "fetch": "http",
-          "keywords": [],
-          "verified": null
+          "keywords": [
+            "kev",
+            "vulnerabilities",
+            "feed"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "cisa-kev/known_exploited_vulnerabilities-json",
+          "title": "CISA Known Exploited Vulnerabilities Catalog (JSON)",
+          "filename": "known_exploited_vulnerabilities.json",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "kev",
+            "vulnerabilities",
+            "feed"
+          ],
+          "verified": "2026-12-10"
+        },
+        {
+          "id": "cisa-kev/known_exploited_vulnerabilities_schema-json",
+          "title": "CISA KEV Catalog JSON Schema",
+          "filename": "known_exploited_vulnerabilities_schema.json",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities_schema.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "kev",
+            "vulnerabilities",
+            "feed"
+          ],
+          "verified": "2026-12-10"
         }
       ]
     },

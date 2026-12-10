@@ -214,3 +214,46 @@ def test_fedramp_filter(url, kept):
     from regretriever.downloaders import fedramp
 
     assert fedramp.keep(url, "") is kept
+
+
+D = "https://www.cisa.gov/news-events/directives/"
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "slug,bod,ed",
+    [
+        ("bod-26-04-prioritizing-security-updates-based-risk", True, False),
+        ("binding-operational-directive-23-02", True, False),
+        ("bod-23-01-implementation-guidance-improving-asset-visibility", True, False),
+        ("ed-26-03-mitigate-vulnerabilities-cisco-sd-wan-systems", False, True),
+        ("v1-ed-25-03-identify-and-mitigate-potential-compromise-cisco-devices", False, True),
+        ("supplemental-direction-v2-ed-24-01-mitigate-ivanti", False, True),
+        ("homeland-security-presidential-directive-7", False, False),
+        ("all", False, False),
+        ("archive", False, False),
+    ],
+)
+def test_cisa_directive_filters(slug, bod, ed):
+    from regretriever.downloaders import cisa_bod, cisa_ed
+
+    assert cisa_bod.keep(D + slug, "") is bod
+    assert cisa_ed.keep(D + slug, "") is ed
+
+
+@pytest.mark.unit
+def test_directive_pages_are_saved_as_html():
+    assert pages_mod.filename_for(D + "bod-18-01-enhance-email-and-web-security") == (
+        "bod-18-01-enhance-email-and-web-security.html"
+    )
+    assert pages_mod.filename_for(D + "bod-18-01-x/") == "bod-18-01-x.html"
+
+
+@pytest.mark.unit
+def test_same_stem_different_types_get_distinct_ids(monkeypatch):
+    html = '<a href="/f/kev.csv">CSV</a><a href="/f/kev.json">JSON</a>'
+    monkeypatch.setattr(pages_mod, "read_page", lambda u, s=None: (html, "https://www.cisa.gov/"))
+    docs, *_ = pages_mod.collect_documents(
+        "cisa-kev", ("https://www.cisa.gov/",), (), lambda u, t: True
+    )
+    assert [d.id for d in docs] == ["cisa-kev/kev", "cisa-kev/kev-json"]

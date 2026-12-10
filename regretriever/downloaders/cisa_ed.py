@@ -1,239 +1,42 @@
-"""CISA Emergency Directives (ED) downloader.
+"""CISA Emergency Directives (EDs).
 
-CISA EDs are published as HTML pages at cisa.gov/news-events/directives/emergency-directive-*.
+Source (surveyed 12.10.2026): CISA's list of active directives,
+https://www.cisa.gov/news-events/directives/all (paged; the catalog names each page).
+Revoked or expired directives move to CISA's archive list and are not collected:
+RegRetriever keeps the directives in force, not their history.
 
-Fetch strategy (index page, in order):
-1. Plain requests.get() — fast, works if CISA's WAF allows it
-2. Playwright headless browser — fallback if plain request is blocked
-3. Known URLs from the source catalog — last resort if the index itself cannot be scraped;
-   individual ED pages are still publicly accessible even when the index is blocked
+Each directive is published as a web page, saved as .html. Implementation guidance,
+supplemental direction and updated versions (V1, V2) are separate pages and are kept.
 """
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import TYPE_CHECKING, Optional
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urlparse
 
-import requests
-from bs4 import BeautifulSoup
-
-from regretriever.catalog import CatalogError, load_catalog
+from .base import DownloadResult
+from .pages import run_page_capture
 
 if TYPE_CHECKING:
-    from regretriever.catalog import FrameworkSource
     from regretriever.state import StateFile
 
-from .base import (
-    USER_AGENT,
-    DownloadResult,
-    FetchError,
-    download_file,
-    fetch_text,
-    launch_browser,
-    require_playwright,
-    sanitize_filename,
-)
-
-BASE_URL = "https://www.cisa.gov"
-
-# URL path prefixes that cover ED detail pages and supplemental directions
-ED_PATH_PREFIXES = (
-    "/news-events/directives/ed-",
-    "/news-events/directives/supplemental-direction-ed-",
-)
-
-# ---------------------------------------------------------------------------
-# Curated fallback URL list
-# ---------------------------------------------------------------------------
-
-
 CATALOG_KEY = "cisa-ed"
+DIRECTIVE_PREFIX = "/news-events/directives/"
+_THIS_TYPE = re.compile(r"(^|-)ed-\d{2}-\d{2}")
 
 
-def _source() -> "FrameworkSource":
-    """This framework's entry in the source catalog (source page + known URLs)."""
-    return load_catalog().framework(CATALOG_KEY)
-
-
-def _source_url() -> str:
-    return _source().source_page
-
-
-def _known_verified() -> str:
-    return _source().verified or "unknown"
-
-
-# ---------------------------------------------------------------------------
-# Index page fetching
-# ---------------------------------------------------------------------------
-
-
-def _fetch_html_plain() -> Optional[str]:
-    """Fetch the index page over plain HTTP (with retries). Returns HTML or None."""
-    try:
-        return fetch_text(None, _source_url())
-    except FetchError:
-        return None
-
-
-def _fetch_html_playwright() -> Optional[str]:
-    """Fetch the index page via Playwright headless browser. Returns HTML or None."""
-    try:
-        require_playwright()
-        from playwright.sync_api import sync_playwright
-
-        with sync_playwright() as p:
-            browser = launch_browser(p)
-            page = browser.new_page(user_agent=USER_AGENT)
-            page.goto(_source_url(), wait_until="networkidle")
-            html = page.content()
-            browser.close()
-        return html
-    except Exception:  # noqa: BLE001
-        return None
-
-
-def _parse_ed_links(html: str) -> list[tuple[str, str]]:
-    """Return list of (filename, full_url) for all ED detail pages on the index."""
-    soup = BeautifulSoup(html, "html.parser")
-    seen: set[str] = set()
-    links: list[tuple[str, str]] = []
-
-    for anchor in soup.find_all("a", href=True):
-        href = anchor["href"].strip()
-        if not href:
-            continue
-        full_url = urljoin(BASE_URL, href)
-        path = urlparse(full_url).path
-        if not any(path.startswith(p) for p in ED_PATH_PREFIXES):
-            continue
-        if full_url in seen:
-            continue
-        seen.add(full_url)
-        slug = Path(path).name
-        filename = sanitize_filename(slug) + ".html"
-        links.append((filename, full_url))
-
-    return links
-
-
-def _links_from_known_urls() -> list[tuple[str, str]]:
-    """Convert the catalog's known URLs to (filename, url) format."""
-    return [(d.filename, d.url) for d in _source().documents]
-
-
-def _write_known_urls_file(dest: Path) -> None:
-    """Write a plain-text list of the catalog's known URLs to dest/_known-urls.txt."""
-    lines = [
-        f"# CISA ED known fallback URLs — last verified {_known_verified()}",
-        "# Used when the CISA WAF blocks automated scraping of the directives index.",
-        f"# Source page: {_source_url()}",
-        "",
-    ]
-    for doc in _source().documents:
-        lines.append(doc.url)
-    (dest / "_known-urls.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-
-def _try_scrape() -> Optional[list[tuple[str, str]]]:
-    """Try plain requests then Playwright to scrape the index. Returns links or None."""
-    html = _fetch_html_plain()
-    if html:
-        links = _parse_ed_links(html)
-        if links:
-            return links
-
-    html = _fetch_html_playwright()
-    if html:
-        links = _parse_ed_links(html)
-        if links:
-            return links
-
-    return None
-
-
-# ---------------------------------------------------------------------------
-# Page downloading (requests → Playwright fallback)
-# ---------------------------------------------------------------------------
-
-
-def _playwright_download_pages(
-    links: list[tuple[str, str]],
-    dest: Path,
-    force: bool,
-    state: Optional["StateFile"],
-) -> tuple[list[str], list[str], list[tuple[str, str]]]:
-    """Fetch ED HTML pages via Playwright. Returns (downloaded, skipped, errors)."""
-    downloaded: list[str] = []
-    skipped: list[str] = []
-    errors: list[tuple[str, str]] = []
-
-    try:
-        require_playwright()
-        from playwright.sync_api import sync_playwright
-
-        with sync_playwright() as p:
-            browser = launch_browser(p)
-            pg = browser.new_page(user_agent=USER_AGENT)
-            for filename, url in links:
-                target = dest / filename
-                if not force and target.exists() and target.stat().st_size > 0:
-                    skipped.append(filename)
-                    continue
-                try:
-                    pg.goto(url, wait_until="networkidle", timeout=30000)
-                    html = pg.content()
-                    target.write_text(html, encoding="utf-8")
-                    if state is not None:
-                        state.record(target, url)
-                    downloaded.append(filename)
-                except Exception as exc:  # noqa: BLE001
-                    errors.append((filename, f"playwright: {exc}"))
-            browser.close()
-    except Exception:  # noqa: BLE001
-        hint = "WAF blocked; install Playwright browser to enable auto-download"
-        for filename, _url in links:
-            errors.append((filename, hint))
-
-    return downloaded, skipped, errors
-
-
-def _download_pages(
-    links: list[tuple[str, str]],
-    dest: Path,
-    force: bool,
-    state: Optional["StateFile"] = None,
-) -> DownloadResult:
-    """Download ED HTML pages: plain requests first, Playwright fallback for failures."""
-    result = DownloadResult(framework="cisa-ed")
-    session = requests.Session()
-    needs_playwright: list[tuple[str, str]] = []
-
-    for filename, url in links:
-        target = dest / filename
-        ok, msg = download_file(
-            session, url, target, force=force, referer=_source_url(), state=state
-        )
-        if msg == "skipped":
-            result.skipped.append(filename)
-        elif ok:
-            result.downloaded.append(filename)
-        else:
-            needs_playwright.append((filename, url))
-
-    if needs_playwright:
-        pw_dl, pw_sk, pw_err = _playwright_download_pages(needs_playwright, dest, force, state)
-        result.downloaded.extend(pw_dl)
-        result.skipped.extend(pw_sk)
-        result.errors.extend(pw_err)
-
-    return result
-
-
-# ---------------------------------------------------------------------------
-# Entry point
-# ---------------------------------------------------------------------------
+def keep(url: str, _text: str) -> bool:
+    """A Emergency Directive page in CISA's active directives list."""
+    parts = urlparse(url)
+    if not parts.netloc.lower().endswith("cisa.gov"):
+        return False
+    path = parts.path.rstrip("/").lower()
+    if not path.startswith(DIRECTIVE_PREFIX):
+        return False
+    slug = path[len(DIRECTIVE_PREFIX) :]
+    return "/" not in slug and bool(_THIS_TYPE.search(slug))
 
 
 def run(
@@ -242,50 +45,6 @@ def run(
     force: bool = False,
     state: Optional["StateFile"] = None,
 ) -> DownloadResult:
-    dest = output_dir / "cisa-ed"
-    try:
-        _source()
-    except CatalogError as exc:
-        result = DownloadResult(framework="cisa-ed")
-        result.errors.append(("", str(exc)))
-        return result
-
-    links = _try_scrape()
-    used_known_urls = links is None
-    if links is None:
-        links = _links_from_known_urls()
-
-    if not links:
-        result = DownloadResult(framework="cisa-ed")
-        result.errors.append(
-            ("", f"Failed to fetch CISA emergency directives index: {_source_url()}")
-        )
-        return result
-
-    if dry_run:
-        result = DownloadResult(framework="cisa-ed")
-        for filename, _url in links:
-            target = dest / filename
-            if not force and target.exists() and target.stat().st_size > 0:
-                result.skipped.append(filename)
-            else:
-                result.downloaded.append(filename)
-        if used_known_urls:
-            result.notices.append(
-                f"Automated index scrape unavailable — CISA WAF blocked access. "
-                f"Used last-known-good URL list (last verified {_known_verified()}). "
-                f"See source-content/cisa-ed/_known-urls.txt for the full URL list."
-            )
-        return result
-
-    dest.mkdir(parents=True, exist_ok=True)
-    _write_known_urls_file(dest)
-    result = _download_pages(links, dest, force, state)
-    if used_known_urls:
-        result.notices.append(
-            f"Automated index scrape unavailable — CISA WAF blocked access. "
-            f"Used last-known-good URL list (last verified {_known_verified()}). "
-            f"See source-content/cisa-ed/_known-urls.txt for the full URL list."
-        )
-
-    return result
+    return run_page_capture(
+        CATALOG_KEY, output_dir, "cisa-ed", keep, dry_run=dry_run, force=force, state=state
+    )

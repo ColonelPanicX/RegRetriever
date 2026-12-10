@@ -22,6 +22,7 @@ RegRetriever keeps current documents; it does not archive withdrawn ones.
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 from pathlib import Path
 from typing import TYPE_CHECKING, Callable, Optional
 from urllib.parse import unquote, urldefrag, urljoin, urlparse
@@ -115,8 +116,12 @@ def find_links(html: str, page_url: str, keep: LinkFilter) -> list[tuple[str, st
 
 
 def filename_for(url: str) -> str:
-    """The local file name for a document URL (its last path segment, made safe)."""
-    return sanitize_filename(unquote(Path(urlparse(url).path).name))
+    """The local file name for a document URL: its last path segment, made safe.
+
+    A web page with no file extension (a directive published as a page) gets ``.html``.
+    """
+    name = sanitize_filename(unquote(Path(urlparse(url).path.rstrip("/")).name))
+    return name if Path(name).suffix else f"{name}.html"
 
 
 def _doc_from_link(key: str, url: str, text: str, mirrors: tuple[str, ...]) -> DocumentEntry:
@@ -157,7 +162,10 @@ def collect_documents(
             name = filename_for(url).lower()
             if name not in on_pages:
                 extra = mirrors_for(url) if mirrors_for else ()
-                on_pages[name] = _doc_from_link(key, url, text, extra)
+                doc = _doc_from_link(key, url, text, extra)
+                if any(d.id == doc.id for d in on_pages.values()):  # report.csv + report.json
+                    doc = replace(doc, id=f"{doc.id}-{Path(doc.filename).suffix.lstrip('.')}")
+                on_pages[name] = doc
 
     by_name = {d.filename.lower(): d for d in catalog_docs}
     documents: list[DocumentEntry] = []

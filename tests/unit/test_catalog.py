@@ -308,6 +308,7 @@ def test_run_catalog_documents_dry_run_lists_catalog_files(monkeypatch, tmp_path
     assert sorted(result.downloaded) == [
         "known_exploited_vulnerabilities.csv",
         "known_exploited_vulnerabilities.json",
+        "known_exploited_vulnerabilities_schema.json",
     ]
     assert not result.errors
 
