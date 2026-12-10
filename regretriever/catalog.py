@@ -78,6 +78,10 @@ class DocumentEntry:
     keywords: tuple[str, ...] = ()
     verified: Optional[str] = None  # ISO date the URL was last confirmed working
     section: Optional[str] = None  # optional grouping within a framework
+    # Why a document that is not currently published is still checked on every run
+    # (e.g. required by a regulation but taken down by its publisher). A watched
+    # document that is missing is reported as a notice, not as an error.
+    watch: Optional[str] = None
 
     @property
     def urls(self) -> tuple[str, ...]:
@@ -139,6 +143,9 @@ def _parse_document(raw: dict, where: str) -> DocumentEntry:
     filename = raw["filename"]
     if "/" in filename or "\\" in filename or filename in (".", ".."):
         raise CatalogError(f"{where}: filename must not contain a path, got {filename!r}")
+    watch = raw.get("watch")
+    if watch is not None and not isinstance(watch, str):
+        raise CatalogError(f"{where}: 'watch' must be a string explaining why, got {watch!r}")
     fetch = raw.get("fetch", "http")
     if fetch not in FETCH_METHODS:
         raise CatalogError(f"{where}: unknown fetch method {fetch!r}")
@@ -152,6 +159,7 @@ def _parse_document(raw: dict, where: str) -> DocumentEntry:
         keywords=tuple(str(k) for k in raw.get("keywords", [])),
         verified=raw.get("verified"),
         section=raw.get("section"),
+        watch=watch or None,
     )
 
 

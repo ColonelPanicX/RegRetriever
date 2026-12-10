@@ -14,7 +14,7 @@
     "cisa-kev":          { "total": 3, "automated": 3, "manual": 0 },
     "cmmc":              { "total": 15, "automated": 15, "manual": 0 },
     "disa":              { "total": 2, "automated": 2, "manual": 0 },
-    "dfars-far":         { "total": 5,   "automated": 5,   "manual": 0 },
+    "dfars-far":         { "total": 32,  "automated": 32,  "manual": 0 },
     "dod-zt":            { "total": 9,   "automated": 7,   "manual": 2 },
     "dod-devsecops":     { "total": 10,  "automated": 10,  "manual": 0 },
     "dod-icam":          { "total": 7,   "automated": 7,   "manual": 0 },

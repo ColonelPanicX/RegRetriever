@@ -235,6 +235,533 @@
             "cfr"
           ],
           "verified": "2026-12-10"
+        },
+        {
+          "id": "cmmc/scopingguidel3v2",
+          "title": "CMMC Scoping Guide, Level 3",
+          "filename": "ScopingGuideL3v2.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/CMMC/ScopingGuideL3v2.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/CMMC/ScopingGuideL3v2.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "scoping",
+            "level 3"
+          ],
+          "watch": "listed in 32 CFR 170 Appendix A; not on DoD's sites since about July 2026"
+        },
+        {
+          "id": "cmmc/assessmentguidel3v2",
+          "title": "CMMC Assessment Guide, Level 3",
+          "filename": "AssessmentGuideL3v2.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/CMMC/AssessmentGuideL3v2.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/CMMC/AssessmentGuideL3v2.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "assessment",
+            "level 3"
+          ],
+          "watch": "listed in 32 CFR 170 Appendix A; not on DoD's sites since about July 2026"
+        },
+        {
+          "id": "cmmc/hashingguide-v2.14",
+          "title": "CMMC Hashing Guide",
+          "filename": "HashingGuide_v2.14.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/CMMC/HashingGuide_v2.14.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/CMMC/HashingGuide_v2.14.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "hashing",
+            "artifacts"
+          ],
+          "watch": "listed in 32 CFR 170 Appendix A; not on DoD's sites since about July 2026"
+        }
+      ]
+    },
+    "dfars-far": {
+      "publisher": "Office of the Federal Register (eCFR), Title 48",
+      "source_page": "https://www.ecfr.gov/current/title-48",
+      "discovery": "none",
+      "documents": [
+        {
+          "id": "dfars-far/far-4.19",
+          "title": "FAR Subpart 4.19 Basic Safeguarding of Covered Contractor Information Systems",
+          "filename": "FAR-Subpart-4.19-Basic-Safeguarding-of-Covered-Contractor-Information-Systems.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=4&subpart=4.19",
+          "fetch": "http",
+          "keywords": [
+            "far",
+            "cui",
+            "safeguarding",
+            "policy"
+          ],
+          "verified": "2026-12-10",
+          "section": "FAR"
+        },
+        {
+          "id": "dfars-far/far-52.204-21",
+          "title": "FAR 52.204-21 Basic Safeguarding of Covered Contractor Information Systems",
+          "filename": "FAR-52.204-21-Basic-Safeguarding-of-Covered-Contractor-Information-Systems.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=52&section=52.204-21",
+          "fetch": "http",
+          "keywords": [
+            "far",
+            "clause",
+            "safeguarding",
+            "fci"
+          ],
+          "verified": "2026-12-10",
+          "section": "FAR"
+        },
+        {
+          "id": "dfars-far/far-4.21",
+          "title": "FAR Subpart 4.21 Prohibition on Contracting for Certain Telecommunications and Video Surveillance Services or Equipment",
+          "filename": "FAR-Subpart-4.21-Prohibition-on-Contracting-for-Certain-Telecommunications-and-Video.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=4&subpart=4.21",
+          "fetch": "http",
+          "keywords": [
+            "far",
+            "section 889",
+            "telecommunications",
+            "supply chain",
+            "policy"
+          ],
+          "verified": "2026-12-10",
+          "section": "FAR"
+        },
+        {
+          "id": "dfars-far/far-52.204-23",
+          "title": "FAR 52.204-23 Prohibition on Contracting for Hardware, Software, and Services Developed or Provided by Kaspersky Lab Covered Entities",
+          "filename": "FAR-52.204-23-Prohibition-on-Contracting-for-Hardware-Software-and-Services.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=52&section=52.204-23",
+          "fetch": "http",
+          "keywords": [
+            "far",
+            "clause",
+            "kaspersky",
+            "supply chain"
+          ],
+          "verified": "2026-12-10",
+          "section": "FAR"
+        },
+        {
+          "id": "dfars-far/far-52.204-24",
+          "title": "FAR 52.204-24 Representation Regarding Certain Telecommunications and Video Surveillance Services or Equipment",
+          "filename": "FAR-52.204-24-Representation-Regarding-Certain-Telecommunications-and-Video-Surveillance-Services.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=52&section=52.204-24",
+          "fetch": "http",
+          "keywords": [
+            "far",
+            "provision",
+            "section 889",
+            "telecommunications"
+          ],
+          "verified": "2026-12-10",
+          "section": "FAR"
+        },
+        {
+          "id": "dfars-far/far-52.204-25",
+          "title": "FAR 52.204-25 Prohibition on Contracting for Certain Telecommunications and Video Surveillance Services or Equipment",
+          "filename": "FAR-52.204-25-Prohibition-on-Contracting-for-Certain-Telecommunications-and-Video.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=52&section=52.204-25",
+          "fetch": "http",
+          "keywords": [
+            "far",
+            "clause",
+            "section 889",
+            "telecommunications"
+          ],
+          "verified": "2026-12-10",
+          "section": "FAR"
+        },
+        {
+          "id": "dfars-far/far-52.204-26",
+          "title": "FAR 52.204-26 Covered Telecommunications Equipment or Services—Representation",
+          "filename": "FAR-52.204-26-Covered-Telecommunications-Equipment-or-Services-Representation.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=52&section=52.204-26",
+          "fetch": "http",
+          "keywords": [
+            "far",
+            "provision",
+            "section 889",
+            "telecommunications"
+          ],
+          "verified": "2026-12-10",
+          "section": "FAR"
+        },
+        {
+          "id": "dfars-far/far-52.204-27",
+          "title": "FAR 52.204-27 Prohibition on a ByteDance Covered Application",
+          "filename": "FAR-52.204-27-Prohibition-on-a-ByteDance-Covered-Application.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=52&section=52.204-27",
+          "fetch": "http",
+          "keywords": [
+            "far",
+            "clause",
+            "bytedance",
+            "tiktok"
+          ],
+          "verified": "2026-12-10",
+          "section": "FAR"
+        },
+        {
+          "id": "dfars-far/far-4.23",
+          "title": "FAR Subpart 4.23 Federal Acquisition Security Council",
+          "filename": "FAR-Subpart-4.23-Federal-Acquisition-Security-Council.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=4&subpart=4.23",
+          "fetch": "http",
+          "keywords": [
+            "far",
+            "fasc",
+            "fascsa",
+            "supply chain",
+            "policy"
+          ],
+          "verified": "2026-12-10",
+          "section": "FAR"
+        },
+        {
+          "id": "dfars-far/far-52.204-28",
+          "title": "FAR 52.204-28 Federal Acquisition Supply Chain Security Act Orders—Federal Supply Schedules, Governmentwide Acquisition Contracts, and Multi-Agency Contracts",
+          "filename": "FAR-52.204-28-Federal-Acquisition-Supply-Chain-Security-Act-Orders-Federal.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=52&section=52.204-28",
+          "fetch": "http",
+          "keywords": [
+            "far",
+            "clause",
+            "fascsa",
+            "supply chain"
+          ],
+          "verified": "2026-12-10",
+          "section": "FAR"
+        },
+        {
+          "id": "dfars-far/far-52.204-29",
+          "title": "FAR 52.204-29 Federal Acquisition Supply Chain Security Act Orders—Representation and Disclosures",
+          "filename": "FAR-52.204-29-Federal-Acquisition-Supply-Chain-Security-Act-Orders-Representation.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=52&section=52.204-29",
+          "fetch": "http",
+          "keywords": [
+            "far",
+            "provision",
+            "fascsa",
+            "supply chain"
+          ],
+          "verified": "2026-12-10",
+          "section": "FAR"
+        },
+        {
+          "id": "dfars-far/far-52.204-30",
+          "title": "FAR 52.204-30 Federal Acquisition Supply Chain Security Act Orders—Prohibition",
+          "filename": "FAR-52.204-30-Federal-Acquisition-Supply-Chain-Security-Act-Orders-Prohibition.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=52&section=52.204-30",
+          "fetch": "http",
+          "keywords": [
+            "far",
+            "clause",
+            "fascsa",
+            "supply chain"
+          ],
+          "verified": "2026-12-10",
+          "section": "FAR"
+        },
+        {
+          "id": "dfars-far/far-52.239-1",
+          "title": "FAR 52.239-1 Privacy or Security Safeguards",
+          "filename": "FAR-52.239-1-Privacy-or-Security-Safeguards.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=52&section=52.239-1",
+          "fetch": "http",
+          "keywords": [
+            "far",
+            "clause",
+            "privacy",
+            "security"
+          ],
+          "verified": "2026-12-10",
+          "section": "FAR"
+        },
+        {
+          "id": "dfars-far/dfars-204.73",
+          "title": "DFARS Subpart 204.73 Safeguarding Covered Defense Information and Cyber Incident Reporting",
+          "filename": "DFARS-Subpart-204.73-Safeguarding-Covered-Defense-Information-and-Cyber-Incident-Reporting.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=204&subpart=204.73",
+          "fetch": "http",
+          "keywords": [
+            "dfars",
+            "cdi",
+            "cui",
+            "incident reporting",
+            "policy"
+          ],
+          "verified": "2026-12-10",
+          "section": "DFARS"
+        },
+        {
+          "id": "dfars-far/dfars-204.75",
+          "title": "DFARS Subpart 204.75 Cybersecurity Maturity Model Certification",
+          "filename": "DFARS-Subpart-204.75-Cybersecurity-Maturity-Model-Certification.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=204&subpart=204.75",
+          "fetch": "http",
+          "keywords": [
+            "dfars",
+            "cmmc",
+            "policy"
+          ],
+          "verified": "2026-12-10",
+          "section": "DFARS"
+        },
+        {
+          "id": "dfars-far/dfars-239.76",
+          "title": "DFARS Subpart 239.76 Cloud Computing",
+          "filename": "DFARS-Subpart-239.76-Cloud-Computing.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=239&subpart=239.76",
+          "fetch": "http",
+          "keywords": [
+            "dfars",
+            "cloud",
+            "policy"
+          ],
+          "verified": "2026-12-10",
+          "section": "DFARS"
+        },
+        {
+          "id": "dfars-far/dfars-252.204-7008",
+          "title": "DFARS 252.204-7008 Compliance with safeguarding covered defense information controls",
+          "filename": "DFARS-252.204-7008-Compliance-with-safeguarding-covered-defense-information-controls.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.204-7008",
+          "fetch": "http",
+          "keywords": [
+            "dfars",
+            "provision",
+            "cdi",
+            "nist 800-171"
+          ],
+          "verified": "2026-12-10",
+          "section": "DFARS"
+        },
+        {
+          "id": "dfars-far/dfars-252.204-7009",
+          "title": "DFARS 252.204-7009 Limitations on the Use or Disclosure of Third-Party Contractor Reported Cyber Incident Information",
+          "filename": "DFARS-252.204-7009-Limitations-on-the-Use-or-Disclosure-of-Third.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.204-7009",
+          "fetch": "http",
+          "keywords": [
+            "dfars",
+            "clause",
+            "incident reporting"
+          ],
+          "verified": "2026-12-10",
+          "section": "DFARS"
+        },
+        {
+          "id": "dfars-far/dfars-252.204-7012",
+          "title": "DFARS 252.204-7012 Safeguarding Covered Defense Information and Cyber Incident Reporting",
+          "filename": "DFARS-252.204-7012-Safeguarding-Covered-Defense-Information-and-Cyber-Incident-Reporting.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.204-7012",
+          "fetch": "http",
+          "keywords": [
+            "dfars",
+            "clause",
+            "cdi",
+            "nist 800-171",
+            "incident reporting"
+          ],
+          "verified": "2026-12-10",
+          "section": "DFARS"
+        },
+        {
+          "id": "dfars-far/dfars-252.204-7016",
+          "title": "DFARS 252.204-7016 Covered Defense Telecommunications Equipment or Services—Representation",
+          "filename": "DFARS-252.204-7016-Covered-Defense-Telecommunications-Equipment-or-Services-Representation.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.204-7016",
+          "fetch": "http",
+          "keywords": [
+            "dfars",
+            "provision",
+            "telecommunications",
+            "section 1656"
+          ],
+          "verified": "2026-12-10",
+          "section": "DFARS"
+        },
+        {
+          "id": "dfars-far/dfars-252.204-7017",
+          "title": "DFARS 252.204-7017 Prohibition on the Acquisition of Covered Defense Telecommunications Equipment or Services—Representation",
+          "filename": "DFARS-252.204-7017-Prohibition-on-the-Acquisition-of-Covered-Defense-Telecommunications.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.204-7017",
+          "fetch": "http",
+          "keywords": [
+            "dfars",
+            "provision",
+            "telecommunications",
+            "section 1656"
+          ],
+          "verified": "2026-12-10",
+          "section": "DFARS"
+        },
+        {
+          "id": "dfars-far/dfars-252.204-7018",
+          "title": "DFARS 252.204-7018 Prohibition on the Acquisition of Covered Defense Telecommunications Equipment or Services",
+          "filename": "DFARS-252.204-7018-Prohibition-on-the-Acquisition-of-Covered-Defense-Telecommunications.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.204-7018",
+          "fetch": "http",
+          "keywords": [
+            "dfars",
+            "clause",
+            "telecommunications",
+            "section 1656"
+          ],
+          "verified": "2026-12-10",
+          "section": "DFARS"
+        },
+        {
+          "id": "dfars-far/dfars-252.204-7019",
+          "title": "DFARS 252.204-7019 Notice of NIST SP 800-171 DoD Assessment Requirements",
+          "filename": "DFARS-252.204-7019-Notice-of-NIST-SP-800-171-DoD-Assessment.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.204-7019",
+          "fetch": "http",
+          "keywords": [
+            "dfars",
+            "provision",
+            "nist 800-171",
+            "sprs"
+          ],
+          "verified": "2026-12-10",
+          "section": "DFARS"
+        },
+        {
+          "id": "dfars-far/dfars-252.204-7020",
+          "title": "DFARS 252.204-7020 NIST SP 800-171 DoD Assessment Requirements",
+          "filename": "DFARS-252.204-7020-NIST-SP-800-171-DoD-Assessment-Requirements.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.204-7020",
+          "fetch": "http",
+          "keywords": [
+            "dfars",
+            "clause",
+            "nist 800-171",
+            "assessment"
+          ],
+          "verified": "2026-12-10",
+          "section": "DFARS"
+        },
+        {
+          "id": "dfars-far/dfars-252.204-7021",
+          "title": "DFARS 252.204-7021 Contractor Compliance With the Cybersecurity Maturity Model Certification Level Requirements",
+          "filename": "DFARS-252.204-7021-Contractor-Compliance-With-the-Cybersecurity-Maturity-Model-Certification.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.204-7021",
+          "fetch": "http",
+          "keywords": [
+            "dfars",
+            "clause",
+            "cmmc"
+          ],
+          "verified": "2026-12-10",
+          "section": "DFARS"
+        },
+        {
+          "id": "dfars-far/dfars-252.204-7024",
+          "title": "DFARS 252.204-7024 Notice on the Use of the Supplier Performance Risk System",
+          "filename": "DFARS-252.204-7024-Notice-on-the-Use-of-the-Supplier-Performance.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.204-7024",
+          "fetch": "http",
+          "keywords": [
+            "dfars",
+            "provision",
+            "sprs"
+          ],
+          "verified": "2026-12-10",
+          "section": "DFARS"
+        },
+        {
+          "id": "dfars-far/dfars-252.204-7025",
+          "title": "DFARS 252.204-7025 Notice of Cybersecurity Maturity Model Certification Level Requirements",
+          "filename": "DFARS-252.204-7025-Notice-of-Cybersecurity-Maturity-Model-Certification-Level-Requirements.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.204-7025",
+          "fetch": "http",
+          "keywords": [
+            "dfars",
+            "provision",
+            "cmmc"
+          ],
+          "verified": "2026-12-10",
+          "section": "DFARS"
+        },
+        {
+          "id": "dfars-far/dfars-252.239-7001",
+          "title": "DFARS 252.239-7001 Information Assurance Contractor Training and Certification",
+          "filename": "DFARS-252.239-7001-Information-Assurance-Contractor-Training-and-Certification.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.239-7001",
+          "fetch": "http",
+          "keywords": [
+            "dfars",
+            "clause",
+            "training",
+            "8140"
+          ],
+          "verified": "2026-12-10",
+          "section": "DFARS"
+        },
+        {
+          "id": "dfars-far/dfars-252.239-7009",
+          "title": "DFARS 252.239-7009 Representation of use of cloud computing",
+          "filename": "DFARS-252.239-7009-Representation-of-use-of-cloud-computing.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.239-7009",
+          "fetch": "http",
+          "keywords": [
+            "dfars",
+            "provision",
+            "cloud"
+          ],
+          "verified": "2026-12-10",
+          "section": "DFARS"
+        },
+        {
+          "id": "dfars-far/dfars-252.239-7010",
+          "title": "DFARS 252.239-7010 Cloud Computing Services",
+          "filename": "DFARS-252.239-7010-Cloud-Computing-Services.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.239-7010",
+          "fetch": "http",
+          "keywords": [
+            "dfars",
+            "clause",
+            "cloud",
+            "fedramp"
+          ],
+          "verified": "2026-12-10",
+          "section": "DFARS"
+        },
+        {
+          "id": "dfars-far/dfars-252.239-7017",
+          "title": "DFARS 252.239-7017 Notice of Supply Chain Risk",
+          "filename": "DFARS-252.239-7017-Notice-of-Supply-Chain-Risk.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.239-7017",
+          "fetch": "http",
+          "keywords": [
+            "dfars",
+            "provision",
+            "supply chain"
+          ],
+          "verified": "2026-12-10",
+          "section": "DFARS"
+        },
+        {
+          "id": "dfars-far/dfars-252.239-7018",
+          "title": "DFARS 252.239-7018 Supply Chain Risk",
+          "filename": "DFARS-252.239-7018-Supply-Chain-Risk.html",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.239-7018",
+          "fetch": "http",
+          "keywords": [
+            "dfars",
+            "clause",
+            "supply chain"
+          ],
+          "verified": "2026-12-10",
+          "section": "DFARS"
         }
       ]
     },
