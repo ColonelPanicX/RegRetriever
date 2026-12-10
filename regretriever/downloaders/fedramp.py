@@ -16,12 +16,12 @@ if TYPE_CHECKING:
     from regretriever.state import StateFile
 
 from .base import (
-    REQUEST_RETRIES,
-    REQUEST_TIMEOUT,
-    RETRY_DELAY,
     USER_AGENT,
     DownloadResult,
+    FetchError,
     download_file,
+    fetch_page,
+    launch_browser,
     sanitize_filename,
 )
 
@@ -31,19 +31,12 @@ CATALOG_KEY = "fedramp"  # source page comes from the source catalog
 DOWNLOAD_WORKERS = 4
 
 
-def _fetch_html(source_url: str) -> str:
-    """Fetch the FedRAMP page via requests; fall back to Playwright if blocked."""
-    headers = {"User-Agent": USER_AGENT}
-    for attempt in range(REQUEST_RETRIES):
-        try:
-            resp = requests.get(source_url, headers=headers, timeout=REQUEST_TIMEOUT)
-            if resp.status_code == 200:
-                return resp.text
-        except requests.RequestException:
-            pass
-        import time
-
-        time.sleep(RETRY_DELAY)
+def _fetch_html(source_url: str) -> tuple[str, str]:
+    """Fetch the FedRAMP page; fall back to a browser if refused. Returns (html, final_url)."""
+    try:
+        return fetch_page(None, source_url)
+    except FetchError:
+        pass
 
     # Playwright fallback
     from .base import require_playwright
@@ -52,12 +45,12 @@ def _fetch_html(source_url: str) -> str:
     from playwright.sync_api import sync_playwright
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
+        browser = launch_browser(p)
         page = browser.new_page(user_agent=USER_AGENT)
         page.goto(source_url, wait_until="networkidle")
-        html = page.content()
+        html, final_url = page.content(), page.url
         browser.close()
-    return html
+    return html, final_url
 
 
 def _parse_links(html: str, source_url: str) -> list[tuple[str, str]]:
@@ -95,8 +88,8 @@ def run(
         result.errors.append(("", str(exc)))
         return result
 
-    html = _fetch_html(source_url)
-    links = _parse_links(html, source_url)
+    html, page_url = _fetch_html(source_url)
+    links = _parse_links(html, page_url)
 
     if not links:
         result.errors.append(("", "No downloadable links found on FedRAMP page"))

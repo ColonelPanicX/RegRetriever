@@ -1,11 +1,12 @@
 """CMMC resources downloader.
 
 Fetch strategy (in order):
-1. Plain requests.get() on the resources page — works if DoD WAF allows the request
+1. Plain HTTP (shared fetch helper, with retries) on the resources page
 2. Playwright headless browser — fallback if plain request is access-denied
-3. Known URLs from the source catalog — used when the page itself cannot be scraped; the
-   individual PDF URLs are direct and publicly accessible even when the HTML
-   page is blocked
+3. Known URLs from the source catalog — used when the page itself cannot be scraped
+
+Every document is then tried over HTTP, then in a headless browser if the site refuses
+plain HTTP. Only documents that fail every attempt are marked manual.
 """
 
 from __future__ import annotations
@@ -23,10 +24,12 @@ if TYPE_CHECKING:
     from regretriever.state import StateFile
 
 from .base import (
-    REQUEST_TIMEOUT,
     USER_AGENT,
     DownloadResult,
+    FetchError,
     download_file,
+    fetch_text,
+    launch_browser,
     require_playwright,
     sanitize_filename,
 )
@@ -69,20 +72,10 @@ _ACCESS_DENIED_TITLE = "access denied"
 
 
 def _fetch_html_plain() -> Optional[str]:
-    """Fetch the resources page with plain requests.
-
-    Returns the response text on HTTP 200, or None on error / non-200.
-    """
+    """Fetch the resources page over plain HTTP (with retries). None if refused."""
     try:
-        resp = requests.get(
-            _source_url(),
-            headers={"User-Agent": USER_AGENT},
-            timeout=REQUEST_TIMEOUT,
-        )
-        if resp.status_code == 200:
-            return resp.text
-        return None
-    except requests.RequestException:
+        return fetch_text(None, _source_url())
+    except FetchError:
         return None
 
 
@@ -92,7 +85,7 @@ def _fetch_html_playwright() -> str:
     from playwright.sync_api import sync_playwright
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
+        browser = launch_browser(p)
         page = browser.new_page(user_agent=USER_AGENT)
         page.goto(_source_url(), wait_until="networkidle")
         html = page.content()
@@ -194,18 +187,17 @@ def _requests_download(
     force: bool,
     state: Optional["StateFile"] = None,
 ) -> DownloadResult:
-    """Download files via plain HTTP requests.
+    """Download every link, falling back to a browser where plain HTTP is refused.
 
-    dodcio.defense.gov is known to block server/cloud IPs at the network level —
-    those URLs are marked manual_required immediately without attempting a download.
+    Every link is tried. dodcio.defense.gov refuses many server and cloud networks,
+    but usually answers an ordinary home or office connection, so nothing is marked
+    manual until it has actually failed.
     """
     result = DownloadResult(framework="cmmc")
     session = requests.Session()
 
+    reasons: list[str] = []
     for _section, filename, url in links:
-        if "dodcio.defense.gov" in url:
-            result.manual_required.append((filename, url))
-            continue
         target = dest / filename
         ok, msg = download_file(
             session, url, target, force=force, referer=_source_url(), state=state
@@ -216,8 +208,26 @@ def _requests_download(
             result.downloaded.append(filename)
         else:
             result.manual_required.append((filename, url))
+            reasons.append(msg)
 
+    if result.manual_required:
+        result.notices.append(
+            f"{len(result.manual_required)} CMMC document(s) could not be downloaded from this "
+            f"network. The DoD sites often refuse server and cloud connections; running from "
+            f"an ordinary home or office connection usually works. Otherwise open the URLs in "
+            f"a browser and save the files into the cmmc folder under the exact filenames "
+            f"listed in source-content/cmmc/_known-urls.txt. "
+            f"Last error: {reasons[-1]}"
+        )
     return result
+
+
+def _known_urls_notice() -> str:
+    return (
+        f"The CMMC resources page could not be read, so the document list came from the "
+        f"source catalog (URLs last verified {_known_verified()}). Documents added to the "
+        f"page since then are not included."
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -256,24 +266,12 @@ def run(
             else:
                 result.downloaded.append(filename)
         if used_known_urls:
-            result.notices.append(
-                f"Automated download unavailable — dodcio.defense.gov blocks server/cloud IPs "
-                f"at the network level (HTTP 403 regardless of tool or headers). "
-                f"Download manually from a browser on a local machine. "
-                f"URLs last verified {_known_verified()}; "
-                f"see source-content/cmmc/_known-urls.txt for the full list."
-            )
+            result.notices.append(_known_urls_notice())
         return result
 
     dest.mkdir(parents=True, exist_ok=True)
     _write_known_urls_file(dest)
     result = _requests_download(links, dest, force, state)
     if used_known_urls:
-        result.notices.append(
-            f"Automated download unavailable — dodcio.defense.gov blocks server/cloud IPs "
-            f"at the network level (HTTP 403 regardless of tool or headers). "
-            f"Download manually from a browser on a local machine. "
-            f"URLs last verified {_known_verified()}; "
-            f"see source-content/cmmc/_known-urls.txt for the full list."
-        )
+        result.notices.append(_known_urls_notice())
     return result

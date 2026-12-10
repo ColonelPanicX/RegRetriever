@@ -19,8 +19,9 @@ are compliant.
 
 - Python 3.9 or later
 - [uv](https://docs.astral.sh/uv/) (recommended) or pip
-- About 150 MB for the Playwright Chromium browser, used for publishers that block plain
-  HTTP clients
+- Microsoft Edge or Google Chrome (optional), used for publishers that block plain HTTP
+  clients. Without either, `uv run playwright install chromium` downloads a browser
+  (about 150 MB).
 
 ## Install
 
@@ -28,7 +29,6 @@ are compliant.
 git clone https://github.com/ColonelPanicX/RegRetriever.git
 cd RegRetriever
 uv sync
-uv run playwright install chromium
 ```
 
 ## Run
@@ -139,14 +139,22 @@ see [Manual and user-supplied documents](#manual-and-user-supplied-documents).
 Each framework has its own downloader in `regretriever/downloaders/`. Downloaders try, in
 order:
 
-1. A plain HTTP request.
-2. A headless Chromium browser (Playwright) for publishers whose web application firewalls
-   reject non-browser clients. This fallback is a permanent part of the design: several
-   government sites serve public documents only to browser traffic.
+1. A plain HTTP request. Timeouts, rate limits (429) and server errors (5xx) are retried
+   with increasing waits; a refused request (403) is retried once with full browser
+   headers.
+2. A headless browser (Playwright), when the publisher still refuses plain HTTP. It uses
+   the Edge or Chrome already installed, or Playwright's own Chromium. This fallback is a
+   permanent part of the design: several government sites serve public documents only
+   to browser traffic.
 3. The known document URLs in the source catalog, used when a listing page cannot be
    read. Each catalog entry can list mirror URLs, tried in order if the primary fails. The
    TUI log says when this list was used and when it was last verified.
-4. Manual acquisition, when none of the above works.
+4. Manual acquisition, only when every step above has failed. The log gives the reason.
+
+Every file is checked before it is kept: a PDF must be a PDF, an Office file a valid
+archive, and a web page (an error, a bot check, a browser's PDF viewer) is never saved in
+place of a document. Downloads go to a temporary file first, so a failed download never
+replaces a good copy.
 
 RegRetriever does not bypass logins, paywalls, or other access controls.
 

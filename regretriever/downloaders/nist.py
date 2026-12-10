@@ -18,10 +18,11 @@ if TYPE_CHECKING:
     from regretriever.state import StateFile
 
 from .base import (
-    REQUEST_RETRIES,
-    REQUEST_TIMEOUT,
-    RETRY_DELAY,
     DownloadResult,
+    FetchError,
+    download_file,
+    fetch_text,
+    is_current,
     sanitize_filename,
 )
 
@@ -58,18 +59,10 @@ def _listing_urls(base: str) -> list[str]:
 
 def _fetch(session: requests.Session, url: str, delay: float) -> Optional[str]:
     time.sleep(delay)
-    for attempt in range(REQUEST_RETRIES):
-        try:
-            resp = session.get(url, headers=HEADERS, timeout=REQUEST_TIMEOUT)
-            if resp.status_code == 200:
-                return resp.text
-            if resp.status_code == 404:
-                return None
-        except requests.RequestException:
-            pass
-        if attempt < REQUEST_RETRIES - 1:
-            time.sleep(RETRY_DELAY)
-    return None
+    try:
+        return fetch_text(session, url, headers=HEADERS)
+    except FetchError:
+        return None
 
 
 def _parse_listing(html: str, origin: str, series_type: str) -> list[str]:
@@ -165,41 +158,12 @@ def _download_pub(
     filename = sanitize_filename(Path(urlparse(download_url).path).name or f"{ser}.pdf")
     target = base_dir / series / filename
 
-    if not force:
-        if state is not None:
-            if state.needs_adopt(target):
-                state.adopt(target, download_url)
-            if state.is_fresh(target, download_url):
-                return filename, True, "skipped"
-        elif target.exists() and target.stat().st_size > 0:
-            return filename, True, "skipped"
+    if is_current(target, download_url, force, state):
+        return filename, True, "skipped"
 
-    target.parent.mkdir(parents=True, exist_ok=True)
     time.sleep(DOWNLOAD_RATE_DELAY)
-
-    for attempt in range(REQUEST_RETRIES):
-        try:
-            with session.get(download_url, headers=HEADERS, timeout=120, stream=True) as resp:
-                if resp.status_code == 200:
-                    with target.open("wb") as fh:
-                        for chunk in resp.iter_content(chunk_size=8192):
-                            if chunk:
-                                fh.write(chunk)
-                    if target.stat().st_size == 0:
-                        target.unlink(missing_ok=True)
-                        raise OSError("Empty file")
-                    if state is not None:
-                        state.record(target, download_url)
-                    return filename, True, "downloaded"
-                if resp.status_code == 404:
-                    return filename, False, "not found (404)"
-        except requests.RequestException as exc:
-            if attempt < REQUEST_RETRIES - 1:
-                time.sleep(RETRY_DELAY)
-            else:
-                return filename, False, f"failed: {exc}"
-
-    return filename, False, "failed after retries"
+    ok, msg = download_file(session, download_url, target, force=True, state=state, headers=HEADERS)
+    return filename, ok, msg
 
 
 # ---------------------------------------------------------------------------
