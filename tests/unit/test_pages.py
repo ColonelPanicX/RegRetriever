@@ -257,3 +257,59 @@ def test_same_stem_different_types_get_distinct_ids(monkeypatch):
         "cisa-kev", ("https://www.cisa.gov/",), (), lambda u, t: True
     )
     assert [d.id for d in docs] == ["cisa-kev/kev", "cisa-kev/kev-json"]
+
+
+# --- DISA ---------------------------------------------------------------------
+
+
+@pytest.mark.unit
+def test_disa_newest_library_wins():
+    from regretriever.downloaders import disa
+
+    base = "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/"
+    urls = [
+        base + "U_SRG-STIG_Library_July_2026.zip",
+        base + "U_SRG-STIG_Library_October_2026.zip",
+        base + "U_SRG-STIG_Library_January_2026.zip",
+    ]
+    assert disa._newest(urls) == urls[1]
+    assert disa._newest([]) is None
+
+
+@pytest.mark.unit
+def test_disa_library_pattern_reads_page_data():
+    from regretriever.downloaders import disa
+
+    blob = (
+        '{"link":"https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/'
+        'U_SRG-STIG_Library_October_2026.zip","x":"https://dl.dod.cyber.mil/'
+        'wp-content/uploads/stigs/zip/U_Rev_4_SRG-STIG_Sunset_Compilation.zip"}'
+    )
+    assert disa._LIBRARY_URL.findall(blob) == [
+        "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_SRG-STIG_Library_October_2026.zip"
+    ]
+
+
+@pytest.mark.unit
+def test_disa_probe_walks_back_by_month(monkeypatch):
+    from regretriever.downloaders import disa
+
+    tried: list[str] = []
+
+    def fake_fetch(session, url, method="GET", **kw):
+        tried.append(url.rsplit("_", 2)[-2])
+        if "_October_" not in url:
+            raise FetchError(url, "HTTP 404", 404)
+
+        class R:
+            def close(self):
+                pass
+
+        return R()
+
+    monkeypatch.setattr(
+        disa.time, "gmtime", lambda: type("T", (), {"tm_year": 2026, "tm_mon": 12})()
+    )
+    monkeypatch.setattr(disa, "fetch", fake_fetch)
+    assert disa._probe_url("https://x.mil/").endswith("U_SRG-STIG_Library_October_2026.zip")
+    assert tried == ["December", "November", "October"]

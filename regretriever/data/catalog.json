@@ -1195,11 +1195,26 @@
       "documents": []
     },
     "disa": {
-      "publisher": "DISA",
-      "source_page": "https://www.cyber.mil/stigs/downloads",
+      "publisher": "DISA (DoD Cyber Exchange)",
+      "source_page": "https://www.cyber.mil/stigs/compilations/",
       "discovery": "probe",
       "probe_base": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/",
-      "documents": []
+      "documents": [
+        {
+          "id": "disa/srg-stig-library-readme",
+          "title": "DISA SRG/STIG Library Compilation READ ME",
+          "filename": "U_STIG_Library-zip_Readme_V2R2.pdf",
+          "url": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/pdf/U_STIG_Library-zip_Readme_V2R2.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "stig",
+            "srg",
+            "readme"
+          ],
+          "verified": "2026-12-10"
+        }
+      ]
     }
   }
 }
