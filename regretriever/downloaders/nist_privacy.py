@@ -1,13 +1,9 @@
-"""NIST Privacy Framework v1.0 downloader.
+"""NIST Privacy Framework, current version (1.1, CSWP 40).
 
-The NIST Privacy Framework: A Tool for Improving Privacy through Enterprise
-Risk Management (Version 1.0) is published at nist.gov/privacy-framework.
-
-It is a companion to the NIST Cybersecurity Framework and is not part of the
-SP 800-series — it is a CSWP publication hosted outside the CSRC catalog, so
-it is not captured by the NIST finals/drafts dynamic crawl.
-
-Source: https://www.nist.gov/privacy-framework
+Source (surveyed 12.10.2026): https://www.nist.gov/privacy-framework, which links both
+1.1 and the superseded 1.0; only the current version is collected. Version 1.1 is
+also in the CSRC final-publications list, so a NIST finals run collects it too; this
+entry lets the Privacy Framework be chosen on its own.
 
 URLs come from the source catalog (``regretriever/data/catalog.json``).
 """

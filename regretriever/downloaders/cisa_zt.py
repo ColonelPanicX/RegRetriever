@@ -1,23 +1,30 @@
-"""CISA Zero Trust Maturity Model downloader.
+"""CISA Zero Trust Maturity Model (ZTMM).
 
-Downloads the CISA Zero Trust Maturity Model (ZTMM) from cisa.gov.
-The site uses a WAF that blocks plain HTTP requests — documents are
-served via browser attachment download and require Playwright.
-
-Requires the ``playwright`` extra: pip install playwright && playwright install chromium
-
-URLs come from the source catalog (``regretriever/data/catalog.json``).
+Source (surveyed 12.10.2026): https://www.cisa.gov/zero-trust-maturity-model, which links
+the current downloadable version (v2.0, April 2023).
 """
 
 from __future__ import annotations
 
 from pathlib import Path
 from typing import TYPE_CHECKING, Optional
+from urllib.parse import urlparse
+
+from .base import DownloadResult
+from .pages import is_document_url, run_page_capture
 
 if TYPE_CHECKING:
     from regretriever.state import StateFile
 
-from .base import DownloadResult, run_catalog_documents
+CATALOG_KEY = "cisa-zt"
+
+
+def keep(url: str, _text: str) -> bool:
+    """The downloadable Zero Trust Maturity Model."""
+    parts = urlparse(url)
+    if not parts.netloc.lower().endswith("cisa.gov") or not is_document_url(url):
+        return False
+    return "zero_trust_maturity_model" in Path(parts.path).name.lower()
 
 
 def run(
@@ -26,6 +33,6 @@ def run(
     force: bool = False,
     state: Optional["StateFile"] = None,
 ) -> DownloadResult:
-    return run_catalog_documents(
-        "cisa-zt", output_dir, "cisa-zt", dry_run=dry_run, force=force, state=state
+    return run_page_capture(
+        CATALOG_KEY, output_dir, "cisa-zt", keep, dry_run=dry_run, force=force, state=state
     )

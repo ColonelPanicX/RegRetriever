@@ -91,7 +91,7 @@ SERVICES: list[ServiceDef] = [
     ServiceDef("nist-oscal", "NIST OSCAL Content", nist_oscal.run, "nist-oscal", "NIST"),
     ServiceDef(
         "nist-privacy",
-        "NIST Privacy Framework v1.0",
+        "NIST Privacy Framework",
         nist_privacy.run,
         "nist-privacy",
         "NIST",

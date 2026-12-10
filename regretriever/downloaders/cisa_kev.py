@@ -1,21 +1,31 @@
-"""CISA Known Exploited Vulnerabilities (KEV) downloader.
+"""CISA Known Exploited Vulnerabilities (KEV) catalog: the JSON and CSV feeds and the
+JSON schema.
 
-Downloads the CISA KEV catalog directly from cisa.gov. Both the JSON
-feed and the CSV export are fetched. These files are small and updated
-continuously — a natural candidate for quick-scan mode.
-
-URLs come from the source catalog (``regretriever/data/catalog.json``).
+Source (surveyed 12.10.2026): https://www.cisa.gov/known-exploited-vulnerabilities-catalog,
+which links the feeds. CISA updates them as vulnerabilities are added, often daily.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
 from typing import TYPE_CHECKING, Optional
+from urllib.parse import urlparse
+
+from .base import DownloadResult
+from .pages import is_document_url, run_page_capture
 
 if TYPE_CHECKING:
     from regretriever.state import StateFile
 
-from .base import DownloadResult, run_catalog_documents
+CATALOG_KEY = "cisa-kev"
+
+
+def keep(url: str, _text: str) -> bool:
+    """A KEV feed or its schema."""
+    parts = urlparse(url)
+    if not parts.netloc.lower().endswith("cisa.gov") or not is_document_url(url):
+        return False
+    return "known_exploited_vulnerabilities" in Path(parts.path).name.lower()
 
 
 def run(
@@ -24,6 +34,6 @@ def run(
     force: bool = False,
     state: Optional["StateFile"] = None,
 ) -> DownloadResult:
-    return run_catalog_documents(
-        "cisa-kev", output_dir, "cisa-kev", dry_run=dry_run, force=force, state=state
+    return run_page_capture(
+        CATALOG_KEY, output_dir, "cisa-kev", keep, dry_run=dry_run, force=force, state=state
     )

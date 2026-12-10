@@ -1,4 +1,19 @@
-"""DISA STIGs library downloader — probes for the current monthly ZIP."""
+"""DISA: the quarterly SRG/STIG Library Compilation and its READ ME.
+
+Source (surveyed 12.10.2026): DoD Cyber Exchange, https://www.cyber.mil/stigs/compilations/.
+The compilation is one ZIP holding every published SRG and STIG, updated quarterly and
+named for its month (U_SRG-STIG_Library_October_2026.zip, uploaded 10.26.2026).
+
+Finding the current file, in order:
+
+1. Probe: try the expected name for each recent month in the download folder the
+   catalog names (probe_base), newest first. Plain HTTP, no browser needed.
+2. The page: Cyber Exchange is a script-driven site whose document table loads from a
+   background data call, so plain HTTP sees an empty page. A browser renders it, and
+   the library's address is read from that data call.
+
+The READ ME and any other fixed documents come from the catalog list.
+"""
 
 from __future__ import annotations
 
@@ -7,58 +22,89 @@ import re
 import time
 from pathlib import Path
 from typing import TYPE_CHECKING, Optional
-from urllib.parse import urlparse
 
 import requests
 
-from regretriever.catalog import CatalogError, load_catalog
+from regretriever.catalog import CatalogError, DocumentEntry, load_catalog
+
+from .base import (
+    USER_AGENT,
+    DownloadResult,
+    FetchError,
+    download_document,
+    dry_run_status,
+    fetch,
+    launch_browser,
+    playwright_available,
+)
 
 if TYPE_CHECKING:
     from regretriever.state import StateFile
 
-from .base import (
-    DownloadResult,
-    FetchError,
-    download_file,
-    fetch,
-    sanitize_filename,
-)
-
-CATALOG_KEY = "disa"  # probe_base (library folder) and source_page (referer) come from the catalog
-PROBE_MONTHS_BACK = 24
+CATALOG_KEY = "disa"
+SUBDIR = "disa-stigs"
+PROBE_MONTHS_BACK = 15  # a quarterly release is never more than a few months old
+LIBRARY_NAME = "U_SRG-STIG_Library_{month}_{year}.zip"
+_LIBRARY_URL = re.compile(r"https://[^\s\"'<>\\]+/U_SRG-STIG_Library_[A-Za-z]+_\d{4}\.zip")
+PAGE_WAIT_MS = 20_000
 
 
-def _probe_url(library_base: str) -> str | None:
-    """Probe recent month/year combinations to find the current library ZIP."""
-    session = requests.Session()
+def _probe_url(library_base: str, session: Optional[requests.Session] = None) -> Optional[str]:
+    """The newest library ZIP found by trying each recent month's name, or None."""
     now = time.gmtime()
     year, month = now.tm_year, now.tm_mon
-
     for _ in range(PROBE_MONTHS_BACK):
-        month_name = calendar.month_name[month]
-        candidate = f"{library_base}U_SRG-STIG_Library_{month_name}_{year}.zip"
+        candidate = library_base + LIBRARY_NAME.format(month=calendar.month_name[month], year=year)
         try:
             fetch(session, candidate, method="HEAD").close()
             return candidate
         except FetchError:
             pass
-        month -= 1
-        if month == 0:
-            month = 12
-            year -= 1
-
+        month, year = (month - 1, year) if month > 1 else (12, year - 1)
     return None
 
 
-def _download_zip(
-    url: str,
-    dest: Path,
-    force: bool,
-    referer: str,
-    state: Optional["StateFile"] = None,
-) -> tuple[bool, str]:
-    """Stream-download the STIG library ZIP to dest."""
-    return download_file(None, url, dest, force=force, referer=referer, state=state, timeout=300)
+def _page_url(source_page: str) -> Optional[str]:
+    """The library ZIP's address as the Cyber Exchange page loads it, or None."""
+    if not playwright_available():
+        return None
+    from playwright.sync_api import sync_playwright
+
+    found: list[str] = []
+
+    def on_response(resp: object) -> None:
+        try:
+            if "json" in resp.headers.get("content-type", ""):  # type: ignore[attr-defined]
+                found.extend(_LIBRARY_URL.findall(resp.text()))  # type: ignore[attr-defined]
+        except Exception:  # noqa: BLE001 - a response we cannot read is not the one
+            pass
+
+    try:
+        with sync_playwright() as p:
+            browser = launch_browser(p)
+            try:
+                page = browser.new_page(user_agent=USER_AGENT)
+                page.on("response", on_response)
+                page.goto(source_page, timeout=60_000, wait_until="domcontentloaded")
+                deadline = time.monotonic() + PAGE_WAIT_MS / 1000
+                while not found and time.monotonic() < deadline:
+                    page.wait_for_timeout(500)
+            finally:
+                browser.close()
+    except Exception:  # noqa: BLE001 - no browser, or the page failed: report not found
+        return None
+    return _newest(found)
+
+
+def _newest(urls: list[str]) -> Optional[str]:
+    """The URL whose month and year are latest."""
+    months = {name: i for i, name in enumerate(calendar.month_name) if name}
+
+    def when(url: str) -> tuple[int, int]:
+        m = re.search(r"_([A-Za-z]+)_(\d{4})\.zip$", url)
+        return (int(m.group(2)), months.get(m.group(1).capitalize(), 0)) if m else (0, 0)
+
+    return max(urls, key=when) if urls else None
 
 
 def run(
@@ -67,41 +113,49 @@ def run(
     force: bool = False,
     state: Optional["StateFile"] = None,
 ) -> DownloadResult:
-    result = DownloadResult(framework="disa")
-    dest = output_dir / "disa-stigs"
+    result = DownloadResult(framework=CATALOG_KEY)
     try:
         source = load_catalog().framework(CATALOG_KEY)
     except CatalogError as exc:
         result.errors.append(("", str(exc)))
         return result
 
-    url = _probe_url(source.probe_base or "")
-    if not url:
+    session = requests.Session()
+    url = _probe_url(source.probe_base or "", session) or _page_url(source.source_page)
+    documents = list(source.documents)
+    if url:
+        name = url.rsplit("/", 1)[-1]
+        documents.insert(
+            0,
+            DocumentEntry(
+                id=f"{CATALOG_KEY}/srg-stig-library",
+                title=f"DISA SRG/STIG Library Compilation ({name[19:-4].replace('_', ' ')})",
+                filename=name,
+                url=url,
+            ),
+        )
+    else:
         result.errors.append(
             (
-                "U_SRG-STIG_Library.zip",
-                f"Archive not found within {PROBE_MONTHS_BACK} months — "
-                "check the DISA probe_base URL in the source catalog",
+                "SRG-STIG Library",
+                f"current library not found: no {LIBRARY_NAME} in the last "
+                f"{PROBE_MONTHS_BACK} months at {source.probe_base}, and the page "
+                f"{source.source_page} did not name one",
             )
         )
-        return result
 
-    filename = sanitize_filename(re.sub(r"[^a-zA-Z0-9._-]", "_", urlparse(url).path.split("/")[-1]))
-    target = dest / filename
-
-    if dry_run:
-        if not force and target.exists() and target.stat().st_size > 0:
-            result.skipped.append(filename)
+    dest_dir = output_dir / SUBDIR
+    for doc in documents:
+        dest = dest_dir / doc.filename
+        if dry_run:
+            status = dry_run_status(dest, doc.url, force, state)
+            (result.skipped if status == "skipped" else result.downloaded).append(doc.filename)
+            continue
+        ok, msg, used = download_document(
+            session, doc, dest, force=force, referer=source.source_page, state=state
+        )
+        if ok:
+            (result.skipped if msg == "skipped" else result.downloaded).append(doc.filename)
         else:
-            result.downloaded.append(filename)
-        return result
-
-    ok, msg = _download_zip(url, target, force, source.source_page, state)
-    if msg == "skipped":
-        result.skipped.append(filename)
-    elif ok:
-        result.downloaded.append(filename)
-    else:
-        result.errors.append((filename, msg))
-
+            result.errors.append((doc.filename, msg, used))
     return result
