@@ -33,6 +33,22 @@ uv sync
 
 ## Run
 
+### Desktop app (MVP)
+
+```bash
+uv sync --extra gui
+uv run regretriever-gui         # or: uv run python -m regretriever.gui
+```
+
+Pick frameworks (or single documents) in the Library and press Download. The app saves
+everything to one folder, `Documents\RegRetriever` by default (change it in Settings),
+shows progress with a Cancel button, and explains anything that needs a look on the
+Last results screen. It offers the frameworks rebuilt against the live sites so far:
+NIST, FedRAMP, CMMC, DFARS/FAR, DISA and CISA. Settings live in
+`%APPDATA%\RegRetriever\settings.json` (`~/.config/regretriever/settings.json` elsewhere).
+
+### Terminal
+
 ```bash
 uv run regretriever             # launch the TUI
 uv run regretriever --version

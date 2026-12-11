@@ -25,12 +25,14 @@ from typing import TYPE_CHECKING, Optional
 
 import requests
 
+from regretriever import progress
 from regretriever.catalog import CatalogError, DocumentEntry, load_catalog
 
 from .base import (
     USER_AGENT,
     DownloadResult,
     FetchError,
+    _outcome,
     download_document,
     dry_run_status,
     fetch,
@@ -118,6 +120,7 @@ def run(
         return result
 
     session = requests.Session()
+    progress.status("Finding the current STIG library")
     url = _probe_url(source.probe_base or "", session) or _page_url(source.source_page)
     documents = list(source.documents)
     if url:
@@ -142,15 +145,20 @@ def run(
         )
 
     dest_dir = output_dir / SUBDIR
+    documents = [d for d in documents if progress.wanted(d.filename)]
+    progress.set_total(len(documents))
     for doc in documents:
+        progress.check_cancel()
         dest = dest_dir / doc.filename
         if dry_run:
             status = dry_run_status(dest, doc.url, force, state)
             (result.skipped if status == "skipped" else result.downloaded).append(doc.filename)
             continue
+        progress.status(f"Downloading {doc.filename}")
         ok, msg, used = download_document(
             session, doc, dest, force=force, referer=source.source_page, state=state
         )
+        progress.file_done(doc.filename, _outcome(ok, msg))
         if ok:
             (result.skipped if msg == "skipped" else result.downloaded).append(doc.filename)
         else:

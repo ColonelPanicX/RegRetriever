@@ -26,6 +26,7 @@ from urllib.parse import parse_qs, urlparse
 
 import requests
 
+from regretriever import progress
 from regretriever.catalog import CatalogError, DocumentEntry, load_catalog
 
 if TYPE_CHECKING:
@@ -108,7 +109,10 @@ def run(
     removed: list[str] = []
     blocked: list[str] = []
 
-    for doc in source.documents:
+    documents = [d for d in source.documents if progress.wanted(d.filename)]
+    progress.set_total(len(documents))
+    for doc in documents:
+        progress.check_cancel()
         dest = dest_dir / doc.filename
         if dry_run:
             status = dry_run_status(dest, doc.url, force, state)
@@ -117,6 +121,7 @@ def run(
         try:
             resp = fetch(session, doc.url, referer=source.source_page)
         except FetchError as exc:
+            progress.file_done(doc.filename, "failed")
             if exc.status in (404, 410):
                 removed.append(doc.title)
             elif exc.blocked:
@@ -127,6 +132,8 @@ def run(
             continue
 
         problem = check_fragment(resp.text)
+        if problem:
+            progress.file_done(doc.filename, "failed")
         if problem == "reserved":
             removed.append(doc.title)
             continue
@@ -139,6 +146,7 @@ def run(
             result.downloaded.append(doc.filename)
         else:
             result.skipped.append(doc.filename)
+        progress.file_done(doc.filename, "downloaded" if changed or force else "skipped")
         if state is not None and (changed or state.needs_adopt(dest)):
             state.record(dest, doc.url)
 
