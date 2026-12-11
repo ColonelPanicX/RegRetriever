@@ -7,10 +7,12 @@ import importlib.util
 import os
 import random
 import re
+import threading
 import time
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Optional
+from typing import TYPE_CHECKING, Any, Iterator, Optional
 from urllib.parse import urljoin, urlsplit
 
 import requests
@@ -303,20 +305,12 @@ def download_file(
             return False, http_msg
         if not playwright_available():
             return False, f"{http_msg} (browser fallback not installed)"
-        tried = [f"http: {http_msg}"]
-        ok, msg = playwright_navigate_file(url, dest, force=True, referer=referer)
+        ok, msg = playwright_navigate_file(url, dest, force=True, referer=referer, state=state)
         if not ok and NO_BROWSER in msg:
             return False, f"{http_msg} ({NO_BROWSER} for the browser fallback)"
-        if not ok and msg.startswith("HTTP "):
-            # The browser got a real answer (404, 403...): waiting for a download is pointless.
-            tried.append(f"browser: {msg}")
-            return False, "; ".join(tried)
         if not ok:
-            tried.append(f"browser: {_first_line(msg)}")
-            ok, msg = playwright_download_file(url, dest, force=True)
-            if not ok:
-                tried.append(f"browser download: {_first_line(msg)}")
-                return False, "; ".join(tried)
+            return False, f"http: {http_msg}; browser: {_first_line(msg)}"
+        return True, "downloaded"
 
     if state is not None:
         state.record(dest, url)
@@ -376,6 +370,62 @@ def launch_browser(p: Any) -> Any:
     )
 
 
+# One browser per run: starting Edge or Chrome takes 3-12 seconds, so code that may need
+# the browser many times (a framework capture) wraps its work in browser_session(), and
+# every browser fallback inside it on the same thread reuses one browser. Playwright's
+# sync API is bound to the thread that started it, hence thread-local. Outside a session
+# each fallback starts and closes its own browser, as before.
+_local = threading.local()
+
+
+@contextmanager
+def browser_session() -> Iterator[None]:
+    """Within this block, browser fallbacks on this thread share one browser, started on
+    first use and closed at the end. Nested sessions join the outer one."""
+    if getattr(_local, "active", False):
+        yield
+        return
+    _local.active, _local.pw, _local.browser, _local.error = True, None, None, None
+    try:
+        yield
+    finally:
+        browser, pw = _local.browser, _local.pw
+        _local.active, _local.pw, _local.browser, _local.error = False, None, None, None
+        for close in (getattr(browser, "close", None), getattr(pw, "stop", None)):
+            if close is not None:
+                try:
+                    close()
+                except Exception:  # noqa: BLE001 - already gone is fine
+                    pass
+
+
+@contextmanager
+def open_browser() -> Iterator[Any]:
+    """Yield a running headless browser: the session's shared one, or a fresh one."""
+    require_playwright()
+    from playwright.sync_api import sync_playwright
+
+    if not getattr(_local, "active", False):
+        with sync_playwright() as p:
+            browser = launch_browser(p)
+            try:
+                yield browser
+            finally:
+                browser.close()
+        return
+    if _local.error is not None:
+        raise _local.error  # no browser on this machine: do not try again for every file
+    if _local.browser is None or not _local.browser.is_connected():
+        if _local.pw is None:
+            _local.pw = sync_playwright().start()
+        try:
+            _local.browser = launch_browser(_local.pw)
+        except BrowserUnavailable as exc:
+            _local.error = exc
+            raise
+    yield _local.browser
+
+
 def require_playwright() -> None:
     """Raise a clear error if Playwright is not installed."""
     try:
@@ -385,60 +435,6 @@ def require_playwright() -> None:
             "Playwright is required but not installed.\n"
             "Run: pip install playwright && playwright install chromium"
         ) from exc
-
-
-def playwright_download_file(
-    url: str,
-    dest: Path,
-    *,
-    force: bool = False,
-    state: Optional["StateFile"] = None,
-) -> tuple[bool, str]:
-    """Download a URL that the server serves as a browser attachment (not inline).
-
-    Some government sites (CISA, FBI) respond to plain HTTP requests with 403 but
-    serve the file correctly when a real browser navigates to it — the response
-    includes Content-Disposition: attachment, which triggers a browser download
-    rather than inline rendering. Playwright's accept_downloads mode catches that
-    event and saves the file.
-
-    Returns (success, message) with the same semantics as download_file().
-    """
-    if is_current(dest, url, force, state):
-        return True, "skipped"
-
-    require_playwright()
-    from playwright.sync_api import sync_playwright
-
-    try:
-        with sync_playwright() as p:
-            browser = launch_browser(p)
-            ctx = browser.new_context(user_agent=USER_AGENT, accept_downloads=True)
-            page = ctx.new_page()
-            with page.expect_download(timeout=60_000) as dl_info:
-                try:
-                    page.goto(url, timeout=10_000)
-                except Exception:
-                    pass  # Navigation "fails" because the server triggers a download — expected
-            dl = dl_info.value
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            part = dest.with_name(dest.name + ".part")
-            dl.save_as(str(part))
-            browser.close()
-
-        try:
-            _check_content(part, url, dest.name)
-        except FetchError as exc:
-            part.unlink(missing_ok=True)
-            return False, str(exc)
-        os.replace(part, dest)
-
-        if state is not None:
-            state.record(dest, url)
-        return True, "downloaded"
-
-    except Exception as exc:  # noqa: BLE001
-        return False, f"playwright download failed: {exc}"
 
 
 _IN_PAGE_FETCH = """async (url) => {
@@ -460,6 +456,51 @@ def _fetch_in_page(page: Any, url: str) -> bytes:
     return base64.b64decode(data)
 
 
+# After a navigation is cut short, how long to wait for the download it started.
+DOWNLOAD_GRACE_MS = 5_000
+
+
+def _browser_fetch(url: str, filename: str, referer: Optional[str]) -> bytes:
+    """Open *url* in the headless browser the way a person would; return the file's bytes.
+
+    Handles both ways sites send files: inline (the response body, or for a PDF the bytes
+    behind the browser's built-in viewer) and as a download (Content-Disposition:
+    attachment, which cuts the navigation short). Raises FetchError, with the status set
+    when the site answered with an error.
+    """
+    with open_browser() as browser:
+        ctx = browser.new_context(
+            user_agent=USER_AGENT,
+            accept_downloads=True,
+            extra_http_headers={"Referer": referer} if referer else {},
+        )
+        try:
+            page = ctx.new_page()
+            downloads: list[Any] = []
+            page.on("download", lambda dl: downloads.append(dl))  # a plain callable
+            try:
+                response = page.goto(url, timeout=60_000, wait_until="load")
+            except Exception as exc:  # noqa: BLE001 - a download start aborts the navigation
+                if not downloads:
+                    try:
+                        downloads.append(page.wait_for_event("download", timeout=DOWNLOAD_GRACE_MS))
+                    except Exception:  # noqa: BLE001 - no download came: report the navigation
+                        raise FetchError(url, _first_line(str(exc))) from exc
+                response = None
+            if downloads:
+                return Path(downloads[0].path()).read_bytes()
+            if response is None:
+                raise FetchError(url, "no response received")
+            if response.status != 200:
+                raise FetchError(url, f"HTTP {response.status}", status=response.status)
+            content = response.body()
+            if content_problem(content[:2048], filename):
+                content = _fetch_in_page(page, url)
+            return bytes(content)
+        finally:
+            ctx.close()
+
+
 def playwright_navigate_file(
     url: str,
     dest: Path,
@@ -468,60 +509,45 @@ def playwright_navigate_file(
     referer: Optional[str] = None,
     state: Optional["StateFile"] = None,
 ) -> tuple[bool, str]:
-    """Download a URL by navigating to it and capturing the response body directly.
+    """Download *url* to *dest* through the headless browser. Returns (success, message).
 
-    Use this for sites that serve files inline (not as Content-Disposition: attachment)
-    but block plain HTTP requests. Unlike playwright_download_file(), this does NOT
-    wait for a download event — it captures the raw response bytes from the navigation
-    itself. Suitable for direct CDN file URLs (e.g. media.defense.gov).
-
-    If referer is provided it is passed as an HTTP header on the request. Some CDNs
-    (e.g. media.defense.gov) require a matching Referer from the parent site.
-
-    Returns (success, message) with the same semantics as download_file().
+    For sites that refuse plain HTTP but serve a real browser, whether they send the file
+    inline or as a download. The message is "skipped" or "downloaded" on success, "HTTP
+    <status>" when the site answered with an error, and otherwise says what failed. The
+    file is written atomically and checked before it replaces *dest*.
     """
     if is_current(dest, url, force, state):
         return True, "skipped"
-
-    require_playwright()
-    from playwright.sync_api import sync_playwright
-
     try:
-        with sync_playwright() as p:
-            browser = launch_browser(p)
-            extra_headers = {"Referer": referer} if referer else {}
-            ctx = browser.new_context(user_agent=USER_AGENT, extra_http_headers=extra_headers)
-            page = ctx.new_page()
-            response = page.goto(url, timeout=60_000, wait_until="load")
-            if response is None:
-                browser.close()
-                return False, "no response received"
-            if response.status != 200:
-                browser.close()
-                return False, f"HTTP {response.status}"
-            content = response.body()
-            if content_problem(content[:2048], dest.name):
-                # Chrome and Edge show PDFs in a built-in viewer, so the page body is the
-                # viewer, not the file. Ask the browser itself for the bytes instead.
-                content = _fetch_in_page(page, url)
-            browser.close()
-
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        part = dest.with_name(dest.name + ".part")
-        part.write_bytes(content)
-        try:
-            _check_content(part, url, dest.name)
-        except FetchError as exc:
-            part.unlink(missing_ok=True)
-            return False, str(exc)
-        os.replace(part, dest)
-
-        if state is not None:
-            state.record(dest, url)
-        return True, "downloaded"
-
+        content = _browser_fetch(url, dest.name, referer)
+    except (FetchError, BrowserUnavailable) as exc:
+        return False, str(exc)
     except Exception as exc:  # noqa: BLE001
-        return False, f"playwright navigation failed: {exc}"
+        return False, f"browser failed: {_first_line(str(exc))}"
+
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    part = dest.with_name(dest.name + ".part")
+    part.write_bytes(content)
+    try:
+        _check_content(part, url, dest.name)
+    except FetchError as exc:
+        part.unlink(missing_ok=True)
+        return False, str(exc)
+    os.replace(part, dest)
+    if state is not None:
+        state.record(dest, url)
+    return True, "downloaded"
+
+
+def playwright_download_file(
+    url: str,
+    dest: Path,
+    *,
+    force: bool = False,
+    state: Optional["StateFile"] = None,
+) -> tuple[bool, str]:
+    """Same as playwright_navigate_file(), which handles downloads too. Kept for callers."""
+    return playwright_navigate_file(url, dest, force=force, state=state)
 
 
 def download_document(

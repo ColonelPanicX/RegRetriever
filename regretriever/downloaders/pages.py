@@ -35,10 +35,11 @@ from .base import (
     USER_AGENT,
     DownloadResult,
     FetchError,
+    browser_session,
     download_document,
     dry_run_status,
     fetch_page,
-    launch_browser,
+    open_browser,
     playwright_available,
     sanitize_filename,
 )
@@ -66,17 +67,14 @@ def is_document_url(url: str) -> bool:
 
 def browser_page(url: str) -> tuple[str, str]:
     """Open *url* in a headless browser and return ``(html, final_url)``."""
-    from playwright.sync_api import sync_playwright
-
-    with sync_playwright() as p:
-        browser = launch_browser(p)
+    with open_browser() as browser:
+        page = browser.new_page(user_agent=USER_AGENT)
         try:
-            page = browser.new_page(user_agent=USER_AGENT)
             page.goto(url, timeout=60_000, wait_until="domcontentloaded")
             page.wait_for_timeout(BROWSER_SETTLE_MS)
             return page.content(), page.url
         finally:
-            browser.close()
+            page.close()
 
 
 def read_page(url: str, session: Optional[requests.Session] = None) -> tuple[str, str]:
@@ -204,7 +202,34 @@ def run_page_capture(
     force: bool = False,
     state: Optional["StateFile"] = None,
 ) -> DownloadResult:
-    """Capture framework *key*: read its pages, merge with the catalog, download all."""
+    """Capture framework *key*: read its pages, merge with the catalog, download all.
+
+    Runs in one browser session, so every page or file that needs the browser shares one.
+    """
+    with browser_session():
+        return _capture(
+            key,
+            output_dir,
+            subdir,
+            keep,
+            mirrors_for=mirrors_for,
+            dry_run=dry_run,
+            force=force,
+            state=state,
+        )
+
+
+def _capture(
+    key: str,
+    output_dir: Path,
+    subdir: str,
+    keep: LinkFilter,
+    *,
+    mirrors_for: Optional[MirrorRule] = None,
+    dry_run: bool = False,
+    force: bool = False,
+    state: Optional["StateFile"] = None,
+) -> DownloadResult:
     result = DownloadResult(framework=key)
     try:
         source = load_catalog().framework(key)

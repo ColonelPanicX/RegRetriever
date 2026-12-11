@@ -34,7 +34,7 @@ from .base import (
     download_document,
     dry_run_status,
     fetch,
-    launch_browser,
+    open_browser,
     playwright_available,
 )
 
@@ -68,8 +68,6 @@ def _page_url(source_page: str) -> Optional[str]:
     """The library ZIP's address as the Cyber Exchange page loads it, or None."""
     if not playwright_available():
         return None
-    from playwright.sync_api import sync_playwright
-
     found: list[str] = []
 
     def on_response(resp: object) -> None:
@@ -80,17 +78,16 @@ def _page_url(source_page: str) -> Optional[str]:
             pass
 
     try:
-        with sync_playwright() as p:
-            browser = launch_browser(p)
+        with open_browser() as browser:
+            page = browser.new_page(user_agent=USER_AGENT)
             try:
-                page = browser.new_page(user_agent=USER_AGENT)
                 page.on("response", on_response)
                 page.goto(source_page, timeout=60_000, wait_until="domcontentloaded")
                 deadline = time.monotonic() + PAGE_WAIT_MS / 1000
                 while not found and time.monotonic() < deadline:
                     page.wait_for_timeout(500)
             finally:
-                browser.close()
+                page.close()
     except Exception:  # noqa: BLE001 - no browser, or the page failed: report not found
         return None
     return _newest(found)

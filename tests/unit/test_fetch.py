@@ -263,12 +263,14 @@ def test_browser_fallback_reports_every_attempt(monkeypatch, tmp_path):
     monkeypatch.setattr(
         base_mod, "playwright_navigate_file", lambda *a, **k: (False, "navigation failed")
     )
-    monkeypatch.setattr(base_mod, "playwright_download_file", lambda *a, **k: (False, "timeout"))
+    monkeypatch.setattr(
+        base_mod, "playwright_download_file", lambda *a, **k: pytest.fail("second browser try")
+    )
     ok, msg = base_mod.download_file(
         FakeSession(FakeResp(403), FakeResp(403)), URL, tmp_path / "g.pdf"
     )
     assert not ok
-    assert msg == "http: HTTP 403; browser: navigation failed; browser download: timeout"
+    assert msg == "http: HTTP 403; browser: navigation failed"
 
 
 @pytest.mark.unit
@@ -335,3 +337,183 @@ def test_browser_404_skips_download_wait(monkeypatch, tmp_path):
         FakeSession(FakeResp(403), FakeResp(403)), URL, tmp_path / "g.pdf"
     )
     assert (ok, msg) == (False, "http: HTTP 403; browser: HTTP 404")
+
+
+# --- shared browser and browser fetch -----------------------------------------------
+
+
+class FakeDownload:
+    def __init__(self, path):
+        self._path = path
+
+    def path(self):
+        return str(self._path)
+
+
+class FakeBrowserResponse:
+    def __init__(self, status, body=b""):
+        self.status = status
+        self._body = body
+
+    def body(self):
+        return self._body
+
+
+class FakePage:
+    def __init__(self, script):
+        self.script = script  # {"goto": response | Exception, "download": FakeDownload|None}
+        self.handlers = []
+
+    def on(self, event, handler):
+        self.handlers.append(handler)
+
+    def goto(self, url, **kw):
+        if self.script.get("download_during_goto"):
+            for h in self.handlers:
+                h(self.script["download_during_goto"])
+        result = self.script["goto"]
+        if isinstance(result, Exception):
+            raise result
+        return result
+
+    def wait_for_event(self, event, timeout):
+        if self.script.get("download_after"):
+            return self.script["download_after"]
+        raise TimeoutError("Timeout waiting for download")
+
+
+class FakeBrowser:
+    def __init__(self, script=None):
+        self.script = script or {}
+        self.closed = False
+        self.contexts_closed = 0
+
+    def new_context(self, **kw):
+        browser = self
+
+        class Ctx:
+            def new_page(self):
+                return FakePage(browser.script)
+
+            def close(self):
+                browser.contexts_closed += 1
+
+        return Ctx()
+
+    def is_connected(self):
+        return not self.closed
+
+    def close(self):
+        self.closed = True
+
+
+@pytest.fixture
+def fake_playwright(monkeypatch):
+    """Replace Playwright start-up; returns a record of launches and stops."""
+    import playwright.sync_api as sync_api
+
+    record = {"launches": 0, "stops": 0, "browsers": [], "script": {}, "fail": False}
+
+    class PW:
+        def start(self):
+            return self
+
+        def stop(self):
+            record["stops"] += 1
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            self.stop()
+
+    def fake_launch(p):
+        if record["fail"]:
+            raise base_mod.BrowserUnavailable(f"{base_mod.NO_BROWSER}: install Edge")
+        record["launches"] += 1
+        browser = FakeBrowser(record["script"])
+        record["browsers"].append(browser)
+        return browser
+
+    monkeypatch.setattr(sync_api, "sync_playwright", lambda: PW())
+    monkeypatch.setattr(base_mod, "launch_browser", fake_launch)
+    return record
+
+
+@pytest.mark.unit
+def test_browser_session_shares_one_browser(fake_playwright):
+    with base_mod.browser_session():
+        with base_mod.open_browser() as first:
+            pass
+        with base_mod.open_browser() as second:
+            pass
+        assert first is second and not first.closed
+    assert fake_playwright["launches"] == 1
+    assert first.closed and fake_playwright["stops"] == 1
+
+
+@pytest.mark.unit
+def test_without_session_each_use_gets_its_own_browser(fake_playwright):
+    for _ in range(2):
+        with base_mod.open_browser() as browser:
+            pass
+        assert browser.closed
+    assert fake_playwright["launches"] == 2
+
+
+@pytest.mark.unit
+def test_session_remembers_no_browser(fake_playwright, monkeypatch):
+    fake_playwright["fail"] = True
+    with base_mod.browser_session():
+        with pytest.raises(base_mod.BrowserUnavailable):
+            with base_mod.open_browser():
+                pass
+        fake_playwright["fail"] = False  # a second try would now "succeed": it must not happen
+        with pytest.raises(base_mod.BrowserUnavailable):
+            with base_mod.open_browser():
+                pass
+    assert fake_playwright["launches"] == 0
+
+
+@pytest.mark.unit
+def test_browser_fetch_inline_pdf(fake_playwright):
+    fake_playwright["script"].update(goto=FakeBrowserResponse(200, b"%PDF-1.7 inline"))
+    assert base_mod._browser_fetch(URL, "g.pdf", None) == b"%PDF-1.7 inline"
+    assert fake_playwright["browsers"][0].contexts_closed == 1
+
+
+@pytest.mark.unit
+def test_browser_fetch_error_status(fake_playwright):
+    fake_playwright["script"].update(goto=FakeBrowserResponse(404))
+    with pytest.raises(base_mod.FetchError) as info:
+        base_mod._browser_fetch(URL, "g.pdf", None)
+    assert info.value.status == 404 and str(info.value) == "HTTP 404"
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("when", ["download_during_goto", "download_after"])
+def test_browser_fetch_attachment_download(fake_playwright, tmp_path, when):
+    saved = tmp_path / "tmpdl"
+    saved.write_bytes(b"%PDF-1.4 attachment")
+    fake_playwright["script"].update(
+        {"goto": RuntimeError("net::ERR_ABORTED Download is starting"), when: FakeDownload(saved)}
+    )
+    assert base_mod._browser_fetch(URL, "g.pdf", None) == b"%PDF-1.4 attachment"
+
+
+@pytest.mark.unit
+def test_browser_fetch_failed_navigation_without_download(fake_playwright):
+    fake_playwright["script"].update(goto=RuntimeError("net::ERR_TIMED_OUT\ncall log ..."))
+    with pytest.raises(base_mod.FetchError, match="^net::ERR_TIMED_OUT$"):
+        base_mod._browser_fetch(URL, "g.pdf", None)
+
+
+@pytest.mark.unit
+def test_navigate_file_saves_checked_file(fake_playwright, tmp_path):
+    fake_playwright["script"].update(goto=FakeBrowserResponse(200, b"%PDF-1.7 ok"))
+    dest = tmp_path / "g.pdf"
+    assert base_mod.playwright_navigate_file(URL, dest) == (True, "downloaded")
+    assert dest.read_bytes() == b"%PDF-1.7 ok"
+    fake_playwright["script"].update(goto=FakeBrowserResponse(200, b"<html>blocked</html>"))
+    ok, msg = base_mod.playwright_navigate_file(URL, dest, force=True)
+    assert not ok and dest.read_bytes() == b"%PDF-1.7 ok"
