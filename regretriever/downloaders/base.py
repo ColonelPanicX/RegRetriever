@@ -17,6 +17,8 @@ from urllib.parse import urljoin, urlsplit
 
 import requests
 
+from regretriever import progress
+
 if TYPE_CHECKING:
     from regretriever.catalog import DocumentEntry
     from regretriever.state import StateFile
@@ -322,9 +324,18 @@ def _first_line(message: str) -> str:
     return message.strip().splitlines()[0] if message.strip() else message
 
 
+_browser_allowed = True
+
+
+def set_browser_fallback(enabled: bool) -> None:
+    """Turn the browser fallback on or off for this process (a user setting)."""
+    global _browser_allowed
+    _browser_allowed = enabled
+
+
 def playwright_available() -> bool:
-    """True when the optional browser support (Playwright) is installed."""
-    return importlib.util.find_spec("playwright") is not None
+    """True when the browser fallback is allowed and Playwright is installed."""
+    return _browser_allowed and importlib.util.find_spec("playwright") is not None
 
 
 @dataclass
@@ -335,6 +346,7 @@ class DownloadResult:
     errors: list[tuple] = field(default_factory=list)  # (name, msg) or (name, msg, url)
     manual_required: list[tuple[str, str]] = field(default_factory=list)
     notices: list[str] = field(default_factory=list)
+    watched: list[str] = field(default_factory=list)  # "name: why", not published now
 
     @property
     def total(self) -> int:
@@ -614,7 +626,10 @@ def run_catalog_documents(
 
     dest_dir = output_dir / subdir
     session = requests.Session()
-    for doc in source.documents:
+    documents = [d for d in source.documents if progress.wanted(d.filename)]
+    progress.set_total(len(documents))
+    for doc in documents:
+        progress.check_cancel()
         dest = dest_dir / doc.filename
         if dry_run:
             if dry_run_status(dest, doc.url, force, state) == "skipped":
@@ -631,4 +646,10 @@ def run_catalog_documents(
             result.downloaded.append(doc.filename)
         else:
             result.errors.append((doc.filename, msg, url))
+        progress.file_done(doc.filename, _outcome(ok, msg))
     return result
+
+
+def _outcome(ok: bool, msg: str) -> str:
+    """The progress outcome for a download_document() result."""
+    return ("skipped" if msg == "skipped" else "downloaded") if ok else "failed"

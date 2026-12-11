@@ -162,6 +162,7 @@ def test_watched_document_missing_is_a_watch_notice(capture, tmp_path, msg):
         for n in result.notices
     )
     assert not any("No longer published" in n for n in result.notices)
+    assert result.watched == ["ScopingGuideL3v2.pdf: listed in 32 CFR 170"]
 
 
 @pytest.mark.unit

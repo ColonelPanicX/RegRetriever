@@ -29,12 +29,14 @@ from urllib.parse import unquote, urldefrag, urljoin, urlparse
 
 import requests
 
+from regretriever import progress
 from regretriever.catalog import CatalogError, DocumentEntry, load_catalog
 
 from .base import (
     USER_AGENT,
     DownloadResult,
     FetchError,
+    _outcome,
     browser_session,
     download_document,
     dry_run_status,
@@ -239,6 +241,7 @@ def _capture(
 
     session = requests.Session()
     pages = (source.source_page, *source.extra_pages)
+    progress.status(f"Reading {len(pages)} source page(s)")
     documents, listed_only, page_errors, pages_read = collect_documents(
         key, pages, source.documents, keep, mirrors_for, session
     )
@@ -255,11 +258,14 @@ def _capture(
         result.errors.append(("", f"No documents found for {key}"))
         return result
 
+    documents = [d for d in documents if progress.wanted(d.filename)]
+    progress.set_total(len(documents))
     dest_dir = output_dir / subdir
     withdrawn: list[str] = []
     watched: list[str] = []
     blocked: list[str] = []
     for doc in documents:
+        progress.check_cancel()
         dest = dest_dir / doc.filename
         if dry_run:
             status = dry_run_status(dest, doc.url, force, state)
@@ -268,10 +274,12 @@ def _capture(
         ok, msg, url = download_document(
             session, doc, dest, force=force, referer=source.source_page, state=state
         )
+        progress.file_done(doc.filename, "watched" if doc.watch and not ok else _outcome(ok, msg))
         if ok:
             (result.skipped if msg == "skipped" else result.downloaded).append(doc.filename)
         elif doc.watch:
             watched.append(f"{doc.filename} ({doc.watch})")
+            result.watched.append(f"{doc.filename}: {doc.watch}")
         elif pages_read and doc.filename.lower() in listed_only and _GONE.search(msg):
             withdrawn.append(doc.filename)
         elif _GONE.search(msg):

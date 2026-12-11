@@ -20,6 +20,12 @@ dependencies = [
 
 [project.scripts]
 regretriever = "regretriever.cli:main"
+regretriever-gui = "regretriever.gui:main"
+
+[project.optional-dependencies]
+gui = [
+    "customtkinter>=6.0.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["."]
@@ -45,7 +51,7 @@ warn_return_any = true
 warn_unused_configs = true
 
 [[tool.mypy.overrides]]
-module = ["fitz", "playwright.*", "bs4"]
+module = ["fitz", "playwright.*", "bs4", "customtkinter"]
 ignore_missing_imports = true
 
 # Downloaders have pre-existing bs4 AttributeValueList type issues — Phase 2 scope

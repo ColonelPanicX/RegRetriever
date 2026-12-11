@@ -12,6 +12,7 @@ from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
+from regretriever import progress
 from regretriever.catalog import CatalogError, load_catalog
 
 if TYPE_CHECKING:
@@ -20,6 +21,7 @@ if TYPE_CHECKING:
 from .base import (
     DownloadResult,
     FetchError,
+    _outcome,
     download_file,
     fetch_text,
     is_current,
@@ -161,6 +163,12 @@ def _legacy_guess(detail_url: str) -> Optional[str]:
 # ---------------------------------------------------------------------------
 
 
+def _pub_filename(detail_url: str, download_url: str, series_type: str) -> str:
+    """The file name a publication is saved under."""
+    ser, _num = _extract_series_number(detail_url, series_type)
+    return sanitize_filename(Path(urlparse(download_url).path).name or f"{ser}.pdf")
+
+
 def _download_pub(
     session: requests.Session,
     detail_url: str,
@@ -173,8 +181,7 @@ def _download_pub(
     extra_mirrors: tuple[str, ...] = (),
 ) -> tuple[str, bool, str]:
     """Download one publication. Returns (filename, success, message)."""
-    ser, _num = _extract_series_number(detail_url, series_type)
-    filename = sanitize_filename(Path(urlparse(download_url).path).name or f"{ser}.pdf")
+    filename = _pub_filename(detail_url, download_url, series_type)
     target = base_dir / series / filename
 
     if is_current(target, download_url, force, state):
@@ -222,6 +229,7 @@ def _run(
 
     session = requests.Session()
 
+    progress.status(f"Reading the NIST {series_type} publication list")
     detail_urls = _crawl_listings(session, base_url, series_type)
     if not detail_urls:
         result.errors.append(("", "No publication pages found — CSRC listing may have changed"))
@@ -233,8 +241,13 @@ def _run(
     guessed: set[str] = set()  # old IRs: legacy-archive address tried, page linked nothing
     dois: dict[str, str] = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=DETAIL_WORKERS) as ex:
+        progress.status(f"Reading {len(detail_urls)} NIST publication pages")
         futures = {ex.submit(_fetch, session, url, DETAIL_RATE_DELAY): url for url in detail_urls}
         for future in concurrent.futures.as_completed(futures):
+            if progress.is_cancelled():
+                for pending in futures:
+                    pending.cancel()
+                progress.check_cancel()
             url = futures[future]
             html = future.result()
             if html is None:
@@ -261,7 +274,12 @@ def _run(
         if doi and pub_map[url]:
             dois[url] = doi
 
-    downloadable = [(durl, purl) for durl, purl in pub_map.items() if purl]
+    downloadable = [
+        (durl, purl)
+        for durl, purl in pub_map.items()
+        if purl and progress.wanted(_pub_filename(durl, purl, series_type))
+    ]
+    progress.set_total(len(downloadable))
     for durl, purl in pub_map.items():
         if purl is None and durl in unreadable:
             result.errors.append((durl.split("/pubs/", 1)[-1], "publication page unreadable", durl))
@@ -291,6 +309,7 @@ def _run(
 
     def _dl(item: tuple[str, str]) -> tuple[str, bool, str, str]:
         detail_url, download_url = item
+        progress.check_cancel()
         ser, _num = _extract_series_number(detail_url, series_type)
         filename, ok, msg = _download_pub(
             session,
@@ -303,6 +322,7 @@ def _run(
             state,
             extra_mirrors=(dois[detail_url],) if detail_url in dois else (),
         )
+        progress.file_done(filename, _outcome(ok, msg))
         return filename, ok, msg, detail_url
 
     not_archived: list[str] = []
