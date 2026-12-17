@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "regretriever"
 version = "0.3.4-beta"
-description = "Compliance document aggregator — download, sync, and normalize framework docs"
+description = "Download cybersecurity compliance documents from their publishers and keep them current"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
