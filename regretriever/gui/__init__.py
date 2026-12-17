@@ -68,6 +68,12 @@ def self_test(report_path: str) -> int:
             raise RuntimeError(msg)
         return f"{dest.stat().st_size:,} bytes"
 
+    def app_version() -> str:
+        from importlib.metadata import version
+
+        return version("regretriever")  # fails if the build left out the package metadata
+
+    check("version", app_version)
     check("window", window)
     check("http download", http_download)
     check("browser download", browser_download)

@@ -9,6 +9,7 @@ $python = ".\.venv\Scripts\python.exe"
     --name RegRetriever `
     --collect-data customtkinter `
     --collect-data regretriever `
+    --copy-metadata regretriever `
     --collect-all playwright `
     packaging\launcher.py
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed" }
