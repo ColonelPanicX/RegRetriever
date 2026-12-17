@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "regretriever"
-version = "0.3.4-beta"
+version = "0.4.0-alpha.1"
 description = "Download cybersecurity compliance documents from their publishers and keep them current"
 readme = "README.md"
 license = "Apache-2.0"
