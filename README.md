@@ -4,8 +4,9 @@ RegRetriever downloads cybersecurity compliance documents straight from the orga
 that publish them (NIST, FedRAMP, CISA, DoD and others) into one folder on your computer,
 and keeps that folder current.
 
-> **Status: early development.** There are no releases yet. Features, file layout and the
-> list of supported frameworks are all still changing. Expect rough edges.
+> **Status: early development.** There is no current release. The v0.3.x releases on
+> GitHub predate the rename from CompliGator and the rebuild described here, and are out of
+> date. Features, file layout and the list of supported frameworks are all still changing.
 
 **The publisher is the authority.** RegRetriever ships the means of retrieving documents,
 not the documents. Everything it collects comes from the original publisher into your own
@@ -115,7 +116,7 @@ uv run regretriever-gui
 
 ### Windows app
 
-There is no download yet. To build the Windows app yourself, run this on Windows from the
+There is no Windows download yet. To build the Windows app yourself, run this on Windows from the
 repository root after `uv sync --extra gui`:
 
 ```powershell
