@@ -1,280 +1,193 @@
-# CompliGator 🐊
+# RegRetriever 🐕
 
-A self-contained Python tool for downloading, syncing, and normalizing compliance framework documentation from official sources. Tracks what you already have and only pulls what's new — no manual bookmarking, no hunting for PDFs.
+RegRetriever downloads cybersecurity compliance documents straight from the organizations
+that publish them (NIST, FedRAMP, CISA, DoD and others) into one folder on your computer,
+and keeps that folder current.
 
-> **What's in a name?** CompliGator = **Compli**ance Aggre**gator**. It snaps up compliance docs so you don't have to.
+> **Status: early development.** There are no releases yet. Features, file layout and the
+> list of supported frameworks are all still changing. Expect rough edges.
 
-## Supported Frameworks
+**The publisher is the authority.** RegRetriever ships the means of retrieving documents,
+not the documents. Everything it collects comes from the original publisher into your own
+environment, and each publisher's terms of use still apply.
 
-38 frameworks across 8 groups:
+RegRetriever is not a compliance platform, scanner, assessment tool or dashboard. It gets
+you the source material and tells you where it came from. It does not judge compliance.
 
-**NIST**
-| Framework | Source |
-|---|---|
-| NIST Final Publications | csrc.nist.gov |
-| NIST Draft Publications | csrc.nist.gov |
-| NIST OSCAL Content | github.com/usnistgov/oscal-content |
-| NIST Privacy Framework v1.0 | nist.gov/privacy-framework |
+## What it does today
 
-**FedRAMP**
-| Framework | Source |
-|---|---|
-| FedRAMP Rev 5 | fedramp.gov |
-| FedRAMP Automation (GitHub) | github.com/GSA/fedramp-automation |
-| GovRAMP | govrampsecurity.com |
+- **Desktop app** (Windows; also runs from source on Linux). Tick whole
+  frameworks or single documents, press Download, and everything lands in one folder:
+  `Documents\RegRetriever` by default. Shows progress with a Cancel button, explains every
+  failure in plain English, and saves a report of each run.
+- **Eleven frameworks**, each rebuilt and checked against the live publisher sites in
+  December 2026 (see the table below). A full run is roughly 900 files and 3 GB, most of
+  it the DISA STIG library.
+- **Reliable downloads.** Retries with backoff on rate limits and server errors, a headless
+  browser fallback for sites that block plain HTTP clients, and a file check before
+  anything is kept. A web page (an error, a bot check) is never saved as a document, and a
+  failed download never replaces a good copy.
+- **A source catalog.** Known document URLs live in one data file, not in code, so a
+  broken link can be fixed without a new version of the app (see
+  [The source catalog](#the-source-catalog)).
+- **A record per file.** Each downloaded file is logged with its source URL, SHA-256 hash,
+  size and download time.
 
-**CISA**
-| Framework | Source |
-|---|---|
-| CISA Binding Operational Directives | cisa.gov |
-| CISA Emergency Directives | cisa.gov |
-| CISA Zero Trust Maturity Model | cisa.gov |
-| CISA Known Exploited Vulnerabilities | cisa.gov |
+### Supported frameworks
 
-**DoD / Defense**
-| Framework | Source |
-|---|---|
-| CMMC | dodcio.defense.gov |
-| DISA STIGs | dl.dod.cyber.mil |
-| DFARS / FAR Cybersecurity Clauses | acquisition.gov / ecfr.gov |
-| DoD Zero Trust & Directives | dowcio.war.gov |
-| DoD DevSecOps & cATO | dowcio.war.gov |
-| DoD ICAM | dowcio.war.gov |
-| DoD 8140 Cyberspace Workforce | dowcio.war.gov |
-| DoD Cloud Security | dowcio.war.gov |
-| NSA Cybersecurity Advisories | nsa.gov (manual — WAF protected) |
-| DCSA NISPOM (32 CFR Part 117) | ecfr.gov |
-| CNSS Instructions & Policies | cnss.gov |
+| Group | Framework | Source |
+|---|---|---|
+| NIST | NIST Final Publications (SP, FIPS, IR, CSWP) | csrc.nist.gov |
+| NIST | NIST Draft Publications | csrc.nist.gov |
+| NIST | NIST Privacy Framework 1.1 | nist.gov |
+| FedRAMP | FedRAMP 20x rules and Rev. 5 templates | fedramp.gov |
+| DoD / Defense | CMMC program documents and 32 CFR Part 170 | dowcio.war.gov, cyberab.org, govinfo.gov |
+| DoD / Defense | DFARS / FAR cybersecurity, CUI, cloud and supply-chain clauses (32 sections) | ecfr.gov (eCFR API) |
+| DoD / Defense | DISA SRG/STIG Library Compilation | cyber.mil |
+| CISA | Binding Operational Directives (active) | cisa.gov |
+| CISA | Emergency Directives (active) | cisa.gov |
+| CISA | Known Exploited Vulnerabilities catalog | cisa.gov |
+| CISA | Zero Trust Maturity Model | cisa.gov |
 
-**Threat Intel**
-| Framework | Source |
-|---|---|
-| MITRE ATT&CK (STIX 2.1) | github.com/mitre-attack/attack-stix-data |
+Notes:
 
-**Frameworks**
-| Framework | Source |
-|---|---|
-| OWASP ASVS | github.com/OWASP/ASVS |
-| CSA Cloud Controls Matrix v4.1 | cloudsecurityalliance.org |
-| CIS Controls v8 (Structured Data) | github.com/CISecurity/ControlsAssessmentSpecification |
-| PCI DSS v4.0.1 | pcisecuritystandards.org |
-| SOC 2 / AICPA Trust Services Criteria | aicpa-cima.com |
-| CIS Benchmarks | workbench.cisecurity.org (free account required) |
+- **DFARS / FAR** sections are fetched again on every run, because regulations are amended
+  in place. The saved copy is replaced only when the text has changed.
+- **CMMC:** the Level 3 Scoping Guide, Level 3 Assessment Guide and Hashing Guide are
+  listed in 32 CFR Part 170 but are no longer published by DoD. RegRetriever keeps
+  checking for them and downloads them if they come back.
+- **DISA:** the STIG library is one ZIP of about 350 MB.
 
-**Policy / Regulatory**
-| Framework | Source |
-|---|---|
-| HIPAA Security Rule | govinfo.gov |
-| CJIS Security Policy | fbi.gov |
-| OMB Cybersecurity Memoranda | whitehouse.gov |
-| Executive Orders (Cybersecurity) | federalregister.gov |
-| FTC Safeguards Rule (16 CFR Part 314) | ecfr.gov |
+## Roadmap
 
-**International Standards**
-| Framework | Source |
-|---|---|
-| ISO/IEC 27000 Series | iso.org (publicly available standards) |
-| IEC 62443 (IACS Security) | iec.ch (publicly available standards) |
-| Common Criteria (ISO/IEC 15408) | commoncriteriaportal.org |
-| GDPR (Regulation EU 2016/679) | eur-lex.europa.eu |
+Nothing below is promised or dated. The full list of frameworks in scope is still being
+decided.
+
+### More frameworks
+
+The code base still contains older downloaders for 26 more frameworks. Each one will
+be re-checked against its live site and moved to the source catalog before the app offers
+it. Planned order:
+
+1. **DoD:** Cloud Computing SRG, Zero Trust, DevSecOps and cATO, ICAM, DoD 8140 workforce.
+2. **Regulations from eCFR:** NISPOM (32 CFR Part 117), HIPAA Security Rule, FTC
+   Safeguards Rule (16 CFR Part 314).
+3. **Open data on GitHub:** MITRE ATT&CK, NIST OSCAL content, OWASP ASVS.
+4. **Other public sources:** OMB cybersecurity memoranda, cybersecurity executive orders,
+   CJIS Security Policy, CNSS issuances, NSA cybersecurity advisories, GovRAMP, CIS
+   Controls, CSA Cloud Controls Matrix, GDPR, Common Criteria.
+5. **Documents you supply:** standards behind a paywall or login (ISO/IEC 27000 series, IEC
+   62443, PCI DSS, SOC 2, CIS Benchmarks). RegRetriever will never bypass a paywall or
+   login. Instead it will recognize these files when you add them to the folder and track
+   them alongside everything else.
+
+### Features
+
+- **Fuller provenance:** publisher, document ID and revision recorded with each file, and
+  documents you supply marked as such.
+- **Check for updates:** pick up new and revised documents at the same URL while keeping
+  the previous copy; a notice when a newer RegRetriever is out.
+- **Command line:** a plain command-line front end on the same engine as the desktop app,
+  replacing the current text interface.
+- **Search** the catalog by title or keyword before downloading.
+- **Weekly link check:** an automated check of every catalog URL that opens an issue when
+  one breaks.
+- **Signed Windows app**, so it runs on locked-down PCs without SmartScreen warnings.
+- **Later:** optional conversion of downloaded documents to Markdown, control-level lookup
+  and a read-only MCP server for AI tools. Downloading will never depend on any of these.
 
 ## Requirements
 
-Python 3.9 or later. That's it — CompliGator handles everything else itself.
+- Python 3.9 or later and [uv](https://docs.astral.sh/uv/)
+- Microsoft Edge or Google Chrome (optional), used for publishers that block plain HTTP
+  clients. Without either, `uv run playwright install chromium` downloads a browser
+  (about 150 MB). The browser fallback can be turned off in Settings; those few sites then
+  fail and every other source still works.
 
-## Quick Start
+## Install and run
 
 ```bash
-python3 compligator.py
+git clone https://github.com/ColonelPanicX/RegRetriever.git
+cd RegRetriever
+uv sync --extra gui
+uv run regretriever-gui
 ```
 
-On first run, the tool will:
+### Windows app
 
-1. Create a local virtual environment (`.compligator-venv/`) next to the script
-2. Install its own dependencies into that environment
-3. Offer a one-time prompt to install the Playwright browser (~150 MB, needed for WAF-protected sites)
-4. Launch the menu
+There is no download yet. To build the Windows app yourself, run this on Windows from the
+repository root after `uv sync --extra gui`:
 
-Every run after that goes straight to the menu — no activation, no setup.
-
-> **Debian/Ubuntu note:** If you see a message about `ensurepip`, run:
-> ```bash
-> sudo apt install python3.12-venv   # adjust version to match your Python
-> ```
-> Then run `python3 compligator.py` again.
-
-## Usage
-
-```
-╔════════════════════════════════════════════════════════════════════╗
-║                          COMPLIGATOR                               ║
-╚════════════════════════════════════════════════════════════════════╝
-──────────────────────────────────────────────────────────────────────
-MAIN MENU
-──────────────────────────────────────────────────────────────────────
-  [0]    Configure
-  [1]    NIST                     4 frameworks  last synced 2026-03-03
-  [2]    FedRAMP                  3 frameworks  last synced 2026-03-03
-  [3]    CISA                     4 frameworks  last synced 2026-03-02
-  [4]    DoD / Defense           11 frameworks  last synced 2026-03-03
-  [5]    Threat Intel             1 framework   last synced 2026-03-03
-  [6]    Frameworks               6 frameworks  last synced 2026-03-03
-  [7]    Policy / Regulatory      5 frameworks  last synced 2026-03-03
-  [8]    International Standards  4 frameworks  last synced 2026-03-03
-
-──────────────────────────────────────────────────────────────────────
-  s = sync all  |  n = normalize all  |  c = check for updates  |  q = quit
-──────────────────────────────────────────────────────────────────────
+```powershell
+.\packaging\build-windows.ps1
 ```
 
-Select a group number to open it, then choose a framework to sync individually or press `s` to sync the whole group. From the main menu:
+It produces `dist\RegRetriever\RegRetriever.exe` (one folder, about 50 MB zipped). Copy the
+whole `RegRetriever` folder, not just the `.exe`. It needs no installation or admin rights.
+The app is not signed yet, so Windows SmartScreen will warn the first time it runs.
 
-- **`s`** — sync all 38 frameworks
-- **`n`** — normalize all downloaded documents
-- **`c`** — quick scan: check for updates without downloading (see below)
-- **`q`** — quit
+### Text interface (legacy)
 
-### Quick Scan
+`uv run regretriever` opens the older terminal interface. It still lists all 37
+frameworks, including the ones not yet re-checked, which may fail. It will be replaced by
+the command-line front end on the roadmap.
 
-Press `c` from the main menu to run a read-only update check against 4 high-churn targets without downloading anything:
-
-```
-Quick scan — checking for updates...
-
-  CISA Known Exploited Vulnerabilities     up to date  (2 files)  last synced 2026-03-02
-  FedRAMP Automation (GitHub)              up to date  (21 files)  last synced 2026-03-02
-  NSA Cybersecurity Advisories             7 docs require manual download  never synced
-  OWASP ASVS                               up to date  (4 files)  last synced 2026-03-02
-
-  Note: NIST Drafts excluded from quick scan (requires full crawl — use Sync to update).
-```
-
-No files are written and the state file is unchanged after a scan.
-
-## Sync Reports
-
-After every sync — whether a single group or all frameworks — CompliGator prints a compact summary to the console and saves a full report to `reports/`:
+## Where files go
 
 ```
-  Sync report:
-
-  FedRAMP                      36/36
-  FedRAMP Automation (GitHub)  21/21
-  GovRAMP                      34/34
-
-  Report saved: reports/fedramp-sync-report-03.05.2026.md
+Documents\RegRetriever\            (change it in Settings)
+  <framework>\                     downloaded files, one folder per framework
+  .regretriever-state.json         source URL, SHA-256, size and time per file
+  Reports\                         a report for each run
 ```
 
-Each report is a Markdown file named `<group>-sync-report-MM.DD.YYYY.md` (e.g. `complete-sync-report-03.05.2026.md` for a full sync). It contains:
+App settings live in `%APPDATA%\RegRetriever\settings.json` on Windows
+(`~/.config/regretriever/settings.json` elsewhere), never in the data folder.
 
-- **Section 1 — Summary:** table of all synced frameworks with file counts and manual-download flags
-- **Section 2+ — Per-framework detail:** per-file status table (Available / Missing) for every framework
-- **Appendix A — Missing Documents:** error details and manual download URLs for anything that couldn't be retrieved automatically
+## The source catalog
 
-The `reports/` directory is created automatically on first use.
+Source pages and known document URLs are kept in
+[`regretriever/data/catalog.json`](regretriever/data/catalog.json). The copy bundled with
+RegRetriever works offline. When online, RegRetriever also checks the copy on this
+repository's `main` branch (at most once a day) and uses whichever is newer, so a fixed URL
+reaches every user without a new release. Set `REGRETRIEVER_OFFLINE=1` to use the bundled
+copy only.
 
-## Normalization
+Large, changing lists (NIST publications, CISA directives) are read from the publisher's
+own listing pages on each run; the catalog holds the source page and any fixed documents.
 
-The **Normalize** option converts downloaded documents into machine-readable formats suitable for AI pipelines, RAG systems, and MCP servers:
+**To fix a broken link:** edit that document's `url` (or add a `mirrors` entry) in
+`catalog.json`, update its `verified` date and the file's top-level `updated` date, and
+open a pull request.
 
-- **PDF files** — text extracted page-by-page via [pymupdf](https://pymupdf.readthedocs.io/)
-- **HTML files** — main content extracted and structured by heading via BeautifulSoup
-- **OSCAL JSON files** — catalog controls (statement + guidance prose) and profiles (control family listings) extracted as structured sections
+## Known limitations
 
-Each source file produces two output files in `normalized-content/`:
+- **Updated documents:** apart from DFARS / FAR, a file already on disk is not downloaded
+  again when the publisher replaces it at the same URL. This is next on the roadmap.
+- **Documents you supply** are not yet recognized; they can still show as missing.
+- **Some DoD sites** (`media.defense.gov`, parts of `dodcio.defense.gov`) refuse automated
+  access from some networks. RegRetriever reports these clearly rather than saving a bad
+  file.
+- **Normalization:** the legacy text interface can convert PDFs, HTML and OSCAL JSON to
+  Markdown and JSON. The desktop app does not, and that converter will be replaced (see
+  the roadmap).
 
-| File | Purpose |
-|---|---|
-| `<stem>.md` | Human-readable Markdown with YAML frontmatter |
-| `<stem>.json` | Machine-readable JSON with sections, full text, and metadata |
+## Development
 
-**JSON schema:**
-```json
-{
-  "source_file": "NIST_SP-800-53_rev5_catalog.json",
-  "framework": "nist-oscal",
-  "extracted_at": "2026-02-28T14:30:00",
-  "sections": [
-    { "heading": "AC-1: Policy and Procedures", "level": 2, "content": "**Statement**\n..." }
-  ],
-  "full_text": "Complete concatenated text..."
-}
+```bash
+uv sync --extra gui
+uv run ruff check regretriever/ scripts/
+uv run black --check regretriever/ scripts/
+uv run mypy regretriever/
+uv run pytest -m "not slow"
 ```
 
-> **Note:** DISA STIGs are excluded from normalization — their XCCDF XML structure requires a dedicated parser (planned for v2).
+Branches: feature branches merge into `dev` by pull request; `main` follows `dev` once
+changes have been tested.
 
-## How It Works
+## License
 
-- **State tracking:** A `.compligator-state.json` file in `source-content/` records the hash and metadata of every downloaded file. On each sync, files are compared by hash — unchanged files are skipped.
-- **Normalization:** Already-normalized files are skipped on re-runs. Run normalize again after syncing new documents to catch additions.
-- **WAF fallback:** Several sources use WAF protection that blocks automated scrapers. CompliGator uses a three-tier strategy: plain HTTP → Playwright headless browser → curated fallback URL list. A notice is printed when the fallback list is used, along with the date it was last verified.
-- **GitHub sources:** FedRAMP Automation, NIST OSCAL, MITRE ATT&CK, OWASP ASVS, and CIS Controls are discovered via the GitHub API. Set `GITHUB_TOKEN` in your environment to raise the unauthenticated rate limit from 60 to 5,000 requests/hour if needed.
-- **DISA STIGs:** Downloads the full SRG/STIG archive ZIP from the DoD Cyber Exchange (~350 MB).
+Apache License 2.0. See [LICENSE](LICENSE).
 
-## Output Structure
-
-```
-reports/
-├── complete-sync-report-MM.DD.YYYY.md
-└── fedramp-sync-report-MM.DD.YYYY.md
-
-source-content/
-├── .compligator-state.json
-├── nist/
-│   ├── final-pubs/
-│   └── draft-pubs/
-├── nist-oscal/
-│   ├── SP800-53/rev5/
-│   ├── SP800-171/rev3/
-│   ├── SP800-218/ver1/
-│   └── CSF/v2.0/
-├── nist-privacy/
-├── fedramp/
-├── fedramp-github/
-│   ├── baselines/
-│   ├── resources/
-│   ├── templates/
-│   └── guides/
-├── govramp/
-├── cisa-bod/
-├── cisa-ed/
-├── cisa-zt/
-├── cisa-kev/
-├── cmmc/
-├── disa-stigs/
-├── dfars-far/
-├── dod-zt/
-├── dod-devsecops/
-├── dod-icam/
-├── dod-8140/
-├── dod-cloud/
-├── nsa/
-├── nispom/
-├── cnss/
-├── mitre-attack/
-├── owasp-asvs/
-├── csa-ccm/
-├── cis-controls/
-├── pci-dss/
-├── soc2/
-├── cis-benchmarks/
-├── hipaa/
-├── cjis/
-├── omb/
-├── executive-orders/
-├── ftc-safeguards/
-├── iso27k/
-├── iec62443/
-├── common-criteria/
-└── gdpr/
-```
-
-## Known Limitations
-
-- **NSA Cybersecurity Advisories:** media.defense.gov blocks all automated download approaches. Files must be downloaded manually and dropped into `source-content/nsa/`. Quick scan reports the count of available advisories.
-- **DISA STIGs:** The probe logic searches recent months for the current archive filename. If DISA changes their naming convention, the downloader may need an update.
-- **CMMC:** If live scraping and Playwright both fail, a fallback URL list is used. The tool prints a notice with the date the list was last verified.
-- **CISA BOD:** A small number of known BOD pages return 403 even via Playwright and remain in the known-URLs list for manual reference.
-- **NIST:** A small number of publications have no direct download link on CSRC and will be skipped.
-- **Normalization — scanned PDFs:** Image-only PDFs (no text layer) produce empty or minimal output. OCR is not included in v1.
-- **OSCAL:** FedRAMP extension and template JSON files are not OSCAL catalogs or profiles and are intentionally skipped during normalization.
+The license covers RegRetriever's code only. Documents retrieved with RegRetriever remain
+under their publishers' terms.
