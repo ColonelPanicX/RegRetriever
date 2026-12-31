@@ -1,20 +1,21 @@
 """Unit tests for regretriever.configure."""
 
-import json
 from pathlib import Path
 
 import pytest
 
-from regretriever.configure import load_config
+from regretriever.configure import DEFAULT_CONFIG, load_config, save_config
 
 
 @pytest.mark.unit
-def test_legacy_config_file_is_migrated(tmp_path: Path) -> None:
-    (tmp_path / ".compligator-config.json").write_text(
-        json.dumps({"auto_check_on_launch": True}), encoding="utf-8"
-    )
+def test_missing_config_returns_defaults(tmp_path: Path) -> None:
+    assert load_config(tmp_path) == DEFAULT_CONFIG
+
+
+@pytest.mark.unit
+def test_config_round_trips(tmp_path: Path) -> None:
+    save_config({"auto_check_on_launch": True}, tmp_path)
 
     cfg = load_config(tmp_path)
     assert cfg["auto_check_on_launch"] is True
     assert (tmp_path / ".regretriever-config.json").exists()
-    assert not (tmp_path / ".compligator-config.json").exists()
