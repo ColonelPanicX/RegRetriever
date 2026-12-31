@@ -7,7 +7,6 @@ and edited through the TUI settings screen.
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
 from typing import Optional
 
@@ -16,7 +15,6 @@ from typing import Optional
 # ---------------------------------------------------------------------------
 
 CONFIG_FILENAME = ".regretriever-config.json"
-LEGACY_CONFIG_FILENAME = ".compligator-config.json"  # pre-rename name, migrated on load
 
 DEFAULT_CONFIG: dict = {
     "auto_check_on_launch": False,
@@ -32,9 +30,6 @@ def get_config_path(cwd: Optional[Path] = None) -> Path:
 def load_config(cwd: Optional[Path] = None) -> dict:
     """Load config from disk, merging with defaults for any missing keys."""
     path = get_config_path(cwd)
-    legacy = (cwd or Path.cwd()) / LEGACY_CONFIG_FILENAME
-    if not path.exists() and legacy.exists():
-        os.replace(legacy, path)
     if path.exists():
         try:
             with open(path, encoding="utf-8") as f:

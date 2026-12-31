@@ -10,7 +10,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 STATE_FILENAME = ".regretriever-state.json"
-LEGACY_STATE_FILENAME = ".compligator-state.json"  # pre-rename name, migrated on load
 _SCHEMA_VERSION = 1
 
 
@@ -24,9 +23,6 @@ class StateFile:
     def __init__(self, output_dir: Path) -> None:
         self._output_dir = output_dir
         self._path = output_dir / STATE_FILENAME
-        legacy = output_dir / LEGACY_STATE_FILENAME
-        if not self._path.exists() and legacy.exists():
-            os.replace(legacy, self._path)
         self._lock = threading.Lock()
         self._entries: dict[str, dict] = {}
         self._service_totals: dict[str, int] = {}
