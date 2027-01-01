@@ -11091,6 +11091,269 @@
           "verified": "2026-12-10"
         }
       ]
+    },
+    "dod-cloud": {
+      "publisher": "DISA (DoD Cyber Exchange) and DoD CIO",
+      "source_page": "https://dowcio.war.gov/Library/",
+      "discovery": "scrape",
+      "documents": [
+        {
+          "id": "dod-cloud/file-0246",
+          "title": "DoD Cloud Computing Security Requirements Guide (Cloud Computing SRG)",
+          "filename": "DoD-Cloud-Computing-SRG.zip",
+          "url": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Cloud_Computing_Y26M06_SRG.zip",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "srg",
+            "cc srg",
+            "impact level",
+            "csp",
+            "mission owner"
+          ],
+          "verified": "2027-01-01",
+          "section": "DISA"
+        },
+        {
+          "id": "dod-cloud/file-0378",
+          "title": "DoD Cloud Connection Process Guide",
+          "filename": "DoD-Cloud-Connection-Process-Guide.pdf",
+          "url": "https://dl.dod.cyber.mil/wp-content/uploads/cloud/pdf/DoD%20Cloud%20CPG%20Final%2019%20Dec%202025.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "ccpg",
+            "connection approval",
+            "bcap"
+          ],
+          "verified": "2027-01-01",
+          "section": "DISA"
+        },
+        {
+          "id": "dod-cloud/file-1983",
+          "title": "DoD SRG Control Crosswalk (FedRAMP to DoD baselines)",
+          "filename": "DoD-SRG-Control-Crosswalk.xlsx",
+          "url": "https://dl.dod.cyber.mil/wp-content/uploads/cloud/xls/DoD%20SRG%20Control%20Crosswalk_v1.0.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "controls",
+            "baseline",
+            "fedramp"
+          ],
+          "verified": "2027-01-01",
+          "section": "DISA"
+        },
+        {
+          "id": "dod-cloud/file-0628",
+          "title": "DoD Rev. 5 SSP Addendum Controls (IL4, IL5, IL6)",
+          "filename": "DoD-Rev5-SSP-Addendum-Controls.xlsx",
+          "url": "https://dl.dod.cyber.mil/wp-content/uploads/cloud/xls/rev5_ssp_addendum_controls.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "ssp",
+            "controls",
+            "impact level"
+          ],
+          "verified": "2027-01-01",
+          "section": "DISA"
+        },
+        {
+          "id": "dod-cloud/file-1982",
+          "title": "DoD / DISA CSP Architecture Briefing Preparation Guide",
+          "filename": "DoD-DISA-CSP-Architecture-Briefing-Preparation-Guide.pptx",
+          "url": "https://dl.dod.cyber.mil/wp-content/uploads/cloud/ppt/DoD_DISA_CSP_Architecture_Briefing_Preparation_Guide_03132026.pptx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "csp",
+            "architecture"
+          ],
+          "verified": "2027-01-01",
+          "section": "DISA"
+        },
+        {
+          "id": "dod-cloud/file-1988",
+          "title": "Submitting eMASS Controls for Validation (CSP process guide)",
+          "filename": "CSP-Submitting-eMASS-Controls-for-Validation.pdf",
+          "url": "https://dl.dod.cyber.mil/wp-content/uploads/cloud/pdf/SOP%20for%20CSP%20Submitting%20eMASS%20Controls%20for%20Validation_20260306.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "emass",
+            "3pao"
+          ],
+          "verified": "2027-01-01",
+          "section": "DISA"
+        },
+        {
+          "id": "dod-cloud/file-1985",
+          "title": "Cloud CSP Onboarding Questionnaire, IL4 / IL5",
+          "filename": "Cloud-CSP-Onboarding-Questionnaire-IL4-IL5.docx",
+          "url": "https://dl.dod.cyber.mil/wp-content/uploads/cloud/doc/Cloud%20CSP%20Onboarding%20Questionnaire%20IL4_IL5%208-11-2026.docx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "csp",
+            "impact level"
+          ],
+          "verified": "2027-01-01",
+          "section": "DISA"
+        },
+        {
+          "id": "dod-cloud/file-1984",
+          "title": "Cloud CSP Onboarding Questionnaire, IL6",
+          "filename": "Cloud-CSP-Onboarding-Questionnaire-IL6.docx",
+          "url": "https://dl.dod.cyber.mil/wp-content/uploads/cloud/doc/Cloud%20CSP%20Onboarding%20Questionnaire_IL6%20_7-30-2026.docx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "csp",
+            "impact level"
+          ],
+          "verified": "2027-01-01",
+          "section": "DISA"
+        },
+        {
+          "id": "dod-cloud/file-1942",
+          "title": "DoD X.509 Certificate Policy",
+          "filename": "DoD-X.509-Certificate-Policy.pdf",
+          "url": "https://dl.dod.cyber.mil/wp-content/uploads/pki-pke/pdf/DoD%20CP%20V11%20(20251215).pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "pki",
+            "certificate"
+          ],
+          "verified": "2027-01-01",
+          "section": "DISA"
+        },
+        {
+          "id": "dod-cloud/cloudsecurityplaybookoverview",
+          "title": "DoD Cloud Security Playbook: Overview",
+          "filename": "CloudSecurityPlaybookOverview.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/CloudSecurityPlaybookOverview.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/CloudSecurityPlaybookOverview.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "playbook"
+          ],
+          "verified": "2027-01-01",
+          "section": "DoD CIO"
+        },
+        {
+          "id": "dod-cloud/cloudsecurityplaybookvol1",
+          "title": "DoD Cloud Security Playbook: Volume 1",
+          "filename": "CloudSecurityPlaybookVol1.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/CloudSecurityPlaybookVol1.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/CloudSecurityPlaybookVol1.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "playbook"
+          ],
+          "verified": "2027-01-01",
+          "section": "DoD CIO"
+        },
+        {
+          "id": "dod-cloud/cloudsecurityplaybookvol2",
+          "title": "DoD Cloud Security Playbook: Volume 2",
+          "filename": "CloudSecurityPlaybookVol2.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/CloudSecurityPlaybookVol2.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/CloudSecurityPlaybookVol2.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "playbook"
+          ],
+          "verified": "2027-01-01",
+          "section": "DoD CIO"
+        },
+        {
+          "id": "dod-cloud/cnap_refdesign_v1.0",
+          "title": "DoD Cloud Native Access Point (CNAP) Reference Design",
+          "filename": "CNAP_RefDesign_v1.0.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/CNAP_RefDesign_v1.0.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/CNAP_RefDesign_v1.0.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "cnap",
+            "zero trust"
+          ],
+          "verified": "2027-01-01",
+          "section": "DoD CIO"
+        },
+        {
+          "id": "dod-cloud/dod_cio_signed_memo_-_dod_cybersecurity_activities_performed_for_cloud_s.._",
+          "title": "DoD Cybersecurity Activities Performed for Cloud Service Offerings (Memo)",
+          "filename": "DoD_CIO_Signed_Memo_-_DoD_Cybersecurity_Activities_Performed_for_Cloud_S.._.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Cyber/DoD%20CIO%20Signed%20Memo%20-%20DoD%20Cybersecurity%20Activities%20Performed%20for%20Cloud%20S.._.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Cyber/DoD%20CIO%20Signed%20Memo%20-%20DoD%20Cybersecurity%20Activities%20Performed%20for%20Cloud%20S.._.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "memo"
+          ],
+          "verified": "2027-01-01",
+          "section": "DoD CIO"
+        },
+        {
+          "id": "dod-cloud/nextsteprationalizeclouduse",
+          "title": "JWCC and Next Steps to Rationalize Cloud Use Across the DoD (Memo)",
+          "filename": "NextStepRationalizeCloudUse.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/NextStepRationalizeCloudUse.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/NextStepRationalizeCloudUse.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "memo",
+            "jwcc"
+          ],
+          "verified": "2027-01-01",
+          "section": "DoD CIO"
+        },
+        {
+          "id": "dod-cloud/dodcloudfinopsstrategy",
+          "title": "DoD Cloud FinOps Strategy",
+          "filename": "DoDCloudFinOpsStrategy.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/DoDCloudFinOpsStrategy.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/DoDCloudFinOpsStrategy.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "strategy",
+            "finops"
+          ],
+          "verified": "2027-01-01",
+          "section": "DoD CIO"
+        },
+        {
+          "id": "dod-cloud/dod-oconuscloudstrategy",
+          "title": "DoD OCONUS Cloud Strategy",
+          "filename": "DoD-OCONUSCloudStrategy.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/DoD-OCONUSCloudStrategy.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/DoD-OCONUSCloudStrategy.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "strategy",
+            "oconus"
+          ],
+          "verified": "2027-01-01",
+          "section": "DoD CIO"
+        }
+      ]
     }
   }
 }

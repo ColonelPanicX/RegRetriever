@@ -29,16 +29,14 @@ from regretriever import progress
 from regretriever.catalog import CatalogError, DocumentEntry, load_catalog
 
 from .base import (
-    USER_AGENT,
     DownloadResult,
     FetchError,
     _outcome,
     download_document,
     dry_run_status,
     fetch,
-    open_browser,
-    playwright_available,
 )
+from .pages import page_data
 
 if TYPE_CHECKING:
     from regretriever.state import StateFile
@@ -48,7 +46,6 @@ SUBDIR = "disa-stigs"
 PROBE_MONTHS_BACK = 15  # a quarterly release is never more than a few months old
 LIBRARY_NAME = "U_SRG-STIG_Library_{month}_{year}.zip"
 _LIBRARY_URL = re.compile(r"https://[^\s\"'<>\\]+/U_SRG-STIG_Library_[A-Za-z]+_\d{4}\.zip")
-PAGE_WAIT_MS = 20_000
 
 
 def _probe_url(library_base: str, session: Optional[requests.Session] = None) -> Optional[str]:
@@ -68,31 +65,7 @@ def _probe_url(library_base: str, session: Optional[requests.Session] = None) ->
 
 def _page_url(source_page: str) -> Optional[str]:
     """The library ZIP's address as the Cyber Exchange page loads it, or None."""
-    if not playwright_available():
-        return None
-    found: list[str] = []
-
-    def on_response(resp: object) -> None:
-        try:
-            if "json" in resp.headers.get("content-type", ""):  # type: ignore[attr-defined]
-                found.extend(_LIBRARY_URL.findall(resp.text()))  # type: ignore[attr-defined]
-        except Exception:  # noqa: BLE001 - a response we cannot read is not the one
-            pass
-
-    try:
-        with open_browser() as browser:
-            page = browser.new_page(user_agent=USER_AGENT)
-            try:
-                page.on("response", on_response)
-                page.goto(source_page, timeout=60_000, wait_until="domcontentloaded")
-                deadline = time.monotonic() + PAGE_WAIT_MS / 1000
-                while not found and time.monotonic() < deadline:
-                    page.wait_for_timeout(500)
-            finally:
-                page.close()
-    except Exception:  # noqa: BLE001 - no browser, or the page failed: report not found
-        return None
-    return _newest(found)
+    return _newest(page_data(source_page, _LIBRARY_URL.findall))
 
 
 def _newest(urls: list[str]) -> Optional[str]:

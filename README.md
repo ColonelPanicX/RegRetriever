@@ -28,7 +28,7 @@ you the source material and tells you where it came from. It does not judge comp
   the results straight away, with an Open folder button for each framework; failures are
   explained in plain English and stay ticked for a one-click retry. Dark, light or system
   appearance, and full keyboard and screen reader support.
-- **Eleven frameworks**, each rebuilt and checked against the live publisher sites in
+- **Twelve frameworks**, each rebuilt and checked against the live publisher sites since
   December 2026 (see the table below). A full run is roughly 900 files and 3 GB, most of
   it the DISA STIG library.
 - **Reliable downloads.** Retries with backoff on rate limits and server errors, a headless
@@ -52,6 +52,7 @@ you the source material and tells you where it came from. It does not judge comp
 | DoD / Defense | CMMC program documents and 32 CFR Part 170 | dowcio.war.gov, cyberab.org, govinfo.gov |
 | DoD / Defense | DFARS / FAR cybersecurity, CUI, cloud and supply-chain clauses (32 sections) | ecfr.gov (eCFR API) |
 | DoD / Defense | DISA SRG/STIG Library Compilation | cyber.mil |
+| DoD / Defense | DoD Cloud Computing SRG, cloud authorization guides, playbooks and strategies | cyber.mil, dowcio.war.gov |
 | CISA | Binding Operational Directives (active) | cisa.gov |
 | CISA | Emergency Directives (active) | cisa.gov |
 | CISA | Known Exploited Vulnerabilities catalog | cisa.gov |
@@ -65,6 +66,9 @@ Notes:
   listed in 32 CFR Part 170 but are no longer published by DoD. RegRetriever keeps
   checking for them and downloads them if they come back.
 - **DISA:** the STIG library is one ZIP of about 350 MB.
+- **DoD Cloud Computing SRG:** one ZIP, as DISA publishes it, with the Cloud Service
+  Provider SRG, the Mission Owner overview and STIGs, and the revision history. A new
+  release replaces the old one. DISA's blank request forms are left out.
 
 ## Roadmap
 
@@ -73,11 +77,11 @@ decided.
 
 ### More frameworks
 
-The code base still contains older downloaders for 26 more frameworks. Each one will
+The code base still contains older downloaders for 25 more frameworks. Each one will
 be re-checked against its live site and moved to the source catalog before the app offers
 it. Planned order:
 
-1. **DoD:** Cloud Computing SRG, Zero Trust, DevSecOps and cATO, ICAM, DoD 8140 workforce.
+1. **DoD:** Zero Trust, DevSecOps and cATO, ICAM, DoD 8140 workforce.
 2. **Regulations from eCFR:** NISPOM (32 CFR Part 117), HIPAA Security Rule, FTC
    Safeguards Rule (16 CFR Part 314).
 3. **Open data on GitHub:** MITRE ATT&CK, NIST OSCAL content, OWASP ASVS.

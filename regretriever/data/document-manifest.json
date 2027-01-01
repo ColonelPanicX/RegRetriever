@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "frameworks": {
     "nist-finals":       { "total": 689, "automated": 689, "manual": 0 },
     "nist-drafts":       { "total": 95, "automated": 95, "manual": 0 },
@@ -19,7 +19,7 @@
     "dod-devsecops":     { "total": 10,  "automated": 10,  "manual": 0 },
     "dod-icam":          { "total": 7,   "automated": 7,   "manual": 0 },
     "dod-8140":          { "total": 3,   "automated": 3,   "manual": 0 },
-    "dod-cloud":         { "total": 5,   "automated": 5,   "manual": 0 },
+    "dod-cloud":         { "total": 17,  "automated": 17,  "manual": 0 },
     "nsa":               { "total": 7,   "automated": 0,   "manual": 7 },
     "nispom":            { "total": 2,   "automated": 1,   "manual": 1 },
     "cnss":              { "total": 2,   "automated": 2,   "manual": 0 },

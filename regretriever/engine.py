@@ -39,6 +39,7 @@ CORE: list[tuple[str, str, str]] = [
     ("DoD / Defense", "cmmc", "CMMC program documents"),
     ("DoD / Defense", "dfars-far", "DFARS / FAR cybersecurity clauses"),
     ("DoD / Defense", "disa", "DISA STIG Library"),
+    ("DoD / Defense", "dod-cloud", "DoD Cloud Computing SRG and cloud guidance"),
     ("CISA", "cisa-bod", "Binding Operational Directives"),
     ("CISA", "cisa-ed", "Emergency Directives"),
     ("CISA", "cisa-kev", "Known Exploited Vulnerabilities"),

@@ -157,7 +157,7 @@ SERVICES: list[ServiceDef] = [
     ),
     ServiceDef(
         "dod-cloud",
-        "DoD Cloud Security",
+        "DoD Cloud Computing SRG and cloud guidance",
         dod_cloud.run,
         "dod-cloud",
         "DoD / Defense",
