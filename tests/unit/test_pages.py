@@ -483,3 +483,37 @@ def test_nist_detail_prefers_pdf_over_web_version():
     url = "https://csrc.nist.gov/pubs/sp/800/171/r3/final"
     assert nist._parse_detail(html, url).endswith("NIST.SP.800-171r3.pdf")
     assert nist._parse_doi(html) == "https://doi.org/10.6028/NIST.SP.800-171r3"
+
+
+# --- machine-readable folder --------------------------------------------------
+
+
+@pytest.mark.unit
+def test_machine_readable_files_go_in_their_own_folder(tmp_path):
+    from regretriever.downloaders.base import destination
+
+    assert destination(tmp_path, "rules.json") == tmp_path / "machine-readable" / "rules.json"
+    assert destination(tmp_path, "catalog.XML") == tmp_path / "machine-readable" / "catalog.XML"
+    for name in ("guide.pdf", "kev.csv", "notes.md", "template.xlsx"):
+        assert destination(tmp_path, name) == tmp_path / name
+
+
+@pytest.mark.unit
+def test_machine_readable_file_saved_earlier_is_moved_with_its_record(tmp_path):
+    from regretriever.downloaders.base import destination
+    from regretriever.state import StateFile
+
+    state = StateFile(tmp_path)
+    old = tmp_path / "fedramp" / "rules.json"
+    old.parent.mkdir()
+    old.write_text("{}")
+    state.record(old, "https://example.gov/rules.json")
+
+    assert destination(tmp_path / "fedramp", "rules.json", state, move=False) != old
+    assert old.exists()  # a dry run moves nothing
+
+    new = destination(tmp_path / "fedramp", "rules.json", state)
+    assert new.read_text() == "{}" and not old.exists()
+    assert state.entry(old) is None
+    assert state.entry(new)["url"] == "https://example.gov/rules.json"
+    assert state.is_fresh(new, "https://example.gov/rules.json")

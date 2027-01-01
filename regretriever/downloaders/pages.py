@@ -38,6 +38,7 @@ from .base import (
     FetchError,
     _outcome,
     browser_session,
+    destination,
     download_document,
     dry_run_status,
     fetch_page,
@@ -268,7 +269,7 @@ def _capture(
     blocked: list[str] = []
     for doc in documents:
         progress.check_cancel()
-        dest = dest_dir / doc.filename
+        dest = destination(dest_dir, doc.filename, state, move=not dry_run)
         if dry_run:
             status = dry_run_status(dest, doc.url, force, state)
             (result.skipped if status == "skipped" else result.downloaded).append(doc.filename)
