@@ -33,6 +33,11 @@ $python = ".\.venv\Scripts\python.exe"
     packaging\launcher.py
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed" }
 
+# Not needed by a widgets-only, English-only app: Qt's software OpenGL fallback (20 MB)
+# and Qt's own translations (7 MB).
+Remove-Item -Force dist\RegRetriever\_internal\PySide6\opengl32sw.dll -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force dist\RegRetriever\_internal\PySide6\translations -ErrorAction SilentlyContinue
+
 # License notices for the bundled Qt libraries (LGPL-3.0), next to the .exe.
 $qt = & $python -c "import PySide6; print(PySide6.__version__)"
 Copy-Item LICENSE dist\RegRetriever\LICENSE.txt
