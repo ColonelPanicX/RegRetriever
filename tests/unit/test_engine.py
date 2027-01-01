@@ -195,3 +195,46 @@ def test_one_crash_does_not_end_the_job(monkeypatch, tmp_path, frozen_services):
 def test_job_is_a_background_thread(tmp_path):
     job = engine.Job(tmp_path, [], lambda *e: None)
     assert isinstance(job, threading.Thread) and job.daemon
+
+
+# --- signs of life during a download -----------------------------------------------
+
+
+@pytest.mark.unit
+def test_transfer_events_are_limited_but_the_last_one_always_arrives():
+    seen = []
+    with progress.job(lambda kind, args: seen.append((kind, *args))):
+        for done in range(100, 1000, 100):
+            progress.transfer("a.pdf", done, 1000)
+        progress.transfer("a.pdf", 1000, 1000, final=True)
+    assert seen[0] == ("transfer", "a.pdf", 100, 1000)
+    assert seen[-1] == ("transfer", "a.pdf", 1000, 1000)
+    assert len(seen) == 2
+
+
+@pytest.mark.unit
+def test_fetch_says_what_it_is_waiting_for(monkeypatch):
+    from regretriever.downloaders import base
+
+    class Reply:
+        headers: dict = {}
+
+        def __init__(self, status):
+            self.status_code = status
+
+        def close(self):
+            pass
+
+    class Site:
+        replies = [Reply(503), Reply(200)]
+
+        def request(self, *_args, **_kwargs):
+            return self.replies.pop(0)
+
+    monkeypatch.setattr(base.time, "sleep", lambda _s: None)
+    seen = []
+    with progress.job(lambda kind, args: seen.append((kind, *args))):
+        base.fetch(Site(), "https://example.gov/a.pdf")
+    assert [e[2] for e in seen] == [False, True, False]
+    assert seen[0][1] == "Connecting to example.gov"
+    assert "is busy (HTTP 503)" in seen[1][1] and "(try 2 of 4)" in seen[1][1]

@@ -278,6 +278,9 @@ def open_path(path: Path) -> None:
 # Events sent to the listener, always (kind, key, *args):
 #   ("start", key)                     a framework begins
 #   ("status", key, text)              what is happening before files are known
+#   ("reading", key, done, total)      pages read while the document list is built
+#   ("activity", key, text, notable)   the step under way; notable ones explain a wait
+#   ("transfer", key, name, done, total)  bytes of one file so far (total 0 = unknown)
 #   ("total", key, n)                  files this framework will handle
 #   ("file", key, name, outcome)       downloaded | skipped | failed | watched
 #   ("done", key, FrameworkResult)     a framework finished (or stopped)

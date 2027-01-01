@@ -251,3 +251,58 @@ def test_icon_and_logo_load(qt_app):
     assert {16, 24, 32, 48, 256} <= sizes
     sharp = theme.logo(36, 2.0)
     assert sharp.width() == 72 and sharp.devicePixelRatio() == 2.0
+
+
+@pytest.mark.unit
+def test_downloading_screen_shows_signs_of_life(qt_app, tmp_path, monkeypatch):
+    from regretriever.gui import run_view
+    from regretriever.gui.app import MainWindow
+    from regretriever.settings import Settings
+
+    win = MainWindow(Settings(data_folder=str(tmp_path / "data"), refresh_catalog_on_start=False))
+    monkeypatch.setattr(MainWindow, "job_running", property(lambda self: True))
+    view, fw = win.run_view, _fw()
+    view.begin([fw], {fw.key: 3}, "Downloading…")
+    row = view.rows[fw.key]
+
+    # Nothing to count yet: the bar keeps moving and the step says what is under way.
+    view.handle("start", fw.key)
+    view.handle("activity", fw.key, "Connecting to example.gov", False)
+    assert row.bar.maximum() == 0 and view.step.text() == "Connecting to example.gov"
+    assert "Connecting" not in view.log.toPlainText()
+    view.handle("activity", fw.key, "example.gov did not answer. Trying again in 4 s", True)
+    assert "did not answer" in view.log.toPlainText()
+
+    # A long silence is explained, not hidden.
+    view.last_news -= run_view.QUIET_SECONDS + 1
+    view.tick()
+    assert "still working" in view.pulse.text()
+
+    # Files: a real bar, bytes counted once, and a line in the log.
+    view.handle("total", fw.key, 2)
+    view.handle("transfer", fw.key, "a.pdf", 1_000_000, 4_000_000)
+    assert row.bar.maximum() == run_view.SCALE and "25%" in view.step.text()
+    view.handle("transfer", fw.key, "a.pdf", 4_000_000, 4_000_000)
+    view.handle("file", fw.key, "a.pdf", "downloaded")
+    assert view.received == 4_000_000
+    assert "Saved: a.pdf (4.0 MB)" in view.log.toPlainText()
+
+    # If the work dies without a word, the screen says so instead of ticking forever.
+    monkeypatch.setattr(MainWindow, "job_running", property(lambda self: False))
+    for _ in range(3):
+        view.tick()
+    assert "stopped unexpectedly" in view.now.text() and not view.ticker.isActive()
+    win.close()
+
+
+@pytest.mark.unit
+def test_sizes_and_times_read_naturally():
+    pytest.importorskip("PySide6.QtWidgets", exc_type=ImportError)
+    from regretriever.gui.run_view import clock_text, size_text
+
+    assert [size_text(n) for n in (640_000, 6_200_000, 1_400_000_000)] == [
+        "640 KB",
+        "6.2 MB",
+        "1.40 GB",
+    ]
+    assert [clock_text(s) for s in (7, 760, 3723)] == ["0:07", "12:40", "1:02:03"]

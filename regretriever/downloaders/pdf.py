@@ -18,6 +18,8 @@ from datetime import date
 from pathlib import Path
 from typing import TYPE_CHECKING, Optional
 
+from regretriever import progress
+
 from .base import USER_AGENT, FetchError, open_browser
 
 if TYPE_CHECKING:
@@ -88,6 +90,7 @@ def page_to_pdf(url: str, dest: Path) -> None:
     """Open the web page at *url* and save it as a PDF at *dest*. Raises FetchError."""
     try:
         with open_browser() as browser:
+            progress.activity(f"Saving the page as PDF: {dest.name}")
             page = browser.new_page(user_agent=USER_AGENT)
             try:
                 response = page.goto(url, timeout=PAGE_TIMEOUT_MS, wait_until="load")
@@ -113,6 +116,7 @@ def html_to_pdf(markup: str, dest: Path, source_url: str) -> None:
     """Save the HTML document *markup* as a PDF at *dest*. Raises FetchError."""
     try:
         with open_browser() as browser:
+            progress.activity(f"Saving as PDF: {dest.name}")
             page = browser.new_page()
             try:
                 page.set_content(markup, wait_until="load", timeout=PAGE_TIMEOUT_MS)

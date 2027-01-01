@@ -93,6 +93,7 @@ def browser_page(url: str) -> tuple[str, str]:
     and then load the real page.
     """
     with open_browser() as browser:
+        progress.activity(f"Opening {urlparse(url).netloc} in the browser")
         page = browser.new_page(user_agent=USER_AGENT)
         statuses: list[int] = []
 
@@ -131,6 +132,7 @@ def page_data(url: str, find: Callable[[str], list[Any]]) -> list[Any]:
 
     try:
         with open_browser() as browser:
+            progress.activity(f"Waiting for the document table from {urlparse(url).netloc}")
             page = browser.new_page(user_agent=USER_AGENT)
             try:
                 page.on("response", on_response)
@@ -171,6 +173,10 @@ def _read_page(url: str, session: Optional[requests.Session]) -> tuple[str, str]
     except FetchError as http_err:
         if not playwright_available():
             raise
+        host = urlparse(url).netloc
+        progress.activity(
+            f"{host} refused the direct request. Opening the page in your browser", notable=True
+        )
         try:
             return browser_page(url)
         except Exception as exc:  # noqa: BLE001 - report both attempts
@@ -241,7 +247,8 @@ def collect_documents(
     on_pages: dict[str, DocumentEntry] = {}
     page_errors: list[str] = []
     pages_read = 0
-    for page in pages:
+    for number, page in enumerate(pages):
+        progress.reading(number, len(pages))
         try:
             html, final_url = read_page(page, session)
         except FetchError as exc:
@@ -346,7 +353,8 @@ def _capture(
 
     session = requests.Session()
     pages = (source.source_page, *source.extra_pages)
-    progress.status(f"Reading {len(pages)} source page(s)")
+    which = "page" if len(pages) == 1 else f"{len(pages)} pages"
+    progress.status(f"Reading the publisher's {which} to find the documents")
     listing = read_listing(source.documents) if read_listing else None
     documents, listed_only, page_errors, pages_read = collect_documents(
         key,
