@@ -12,8 +12,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v4
-      - run: uv sync --dev
+      # Qt needs a few system libraries even off screen (the desktop app tests).
+      - run: sudo apt-get update && sudo apt-get install -y libegl1 libxkbcommon0 libfontconfig1
+      - run: uv sync --dev --extra gui
       - run: uv run ruff check regretriever/ scripts/
       - run: uv run black --check regretriever/ scripts/
       - run: uv run mypy regretriever/
       - run: uv run pytest -m "not slow"
+        env:
+          QT_QPA_PLATFORM: offscreen

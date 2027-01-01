@@ -1,376 +1,509 @@
-"""Library screen: pick frameworks or single documents, then download."""
+"""Library screen: tick whole frameworks, a series, or single documents, then download."""
 
 from __future__ import annotations
 
 from pathlib import Path
-from tkinter import filedialog
 from typing import TYPE_CHECKING, Optional
 
-import customtkinter as ctk
+from PySide6.QtCore import QModelIndex, QPersistentModelIndex, QRectF, Qt, QTimer
+from PySide6.QtGui import QColor, QFont, QPainter, QPen
+from PySide6.QtWidgets import (
+    QFileDialog,
+    QFrame,
+    QGridLayout,
+    QHBoxLayout,
+    QHeaderView,
+    QLabel,
+    QLineEdit,
+    QStyle,
+    QStyledItemDelegate,
+    QStyleOptionViewItem,
+    QTreeWidget,
+    QTreeWidgetItem,
+    QVBoxLayout,
+    QWidget,
+)
 
-from regretriever.engine import Document, Framework, documents_for, files_on_disk
-from regretriever.gui import theme as t
+from regretriever.engine import Document, documents_for, files_on_disk
+from regretriever.gui import theme
+from regretriever.gui.selection import Picks, PlanItem, names_on_disk, plan, plural
+from regretriever.gui.widgets import button, children, label, top_items
 
 if TYPE_CHECKING:
-    from regretriever.gui.app import App
+    from regretriever.gui.app import MainWindow, Work
 
-MAX_DOC_ROWS = 40  # single documents shown under one framework before "search to narrow"
+KIND = Qt.ItemDataRole.UserRole  # ("group",) | ("fw", key) | ("section", key) | ("doc", key, name)
+ON_PC = Qt.ItemDataRole.UserRole + 1  # True: everything in this row is on this PC
+CHECKABLE = Qt.ItemFlag.ItemIsUserCheckable | Qt.ItemFlag.ItemIsEnabled
+TRISTATE = CHECKABLE | Qt.ItemFlag.ItemIsAutoTristate
 
 
-class LibraryView(ctk.CTkFrame):
-    def __init__(self, app: "App") -> None:
-        super().__init__(app.body, fg_color="transparent")
-        self.app = app
-        self.chosen: dict[str, bool] = {}
-        self.unticked: dict[str, set[str]] = {}  # framework key -> lower-case filenames
-        self.opened: set[str] = set()
-        self.on_disk: dict[str, int] = {}
+class _RowDelegate(QStyledItemDelegate):
+    """Draws a green dash in the check box of rows already on this PC (until ticked)."""
+
+    def paint(
+        self,
+        painter: QPainter,
+        option: QStyleOptionViewItem,
+        index: QModelIndex | QPersistentModelIndex,
+    ) -> None:
+        super().paint(painter, option, index)
+        if index.column() != 0 or not index.data(ON_PC):
+            return
+        if Qt.CheckState(index.data(Qt.ItemDataRole.CheckStateRole)) != Qt.CheckState.Unchecked:
+            return
+        opt = QStyleOptionViewItem(option)
+        self.initStyleOption(opt, index)
+        style = option.widget.style()  # type: ignore[attr-defined]
+        where = QStyle.SubElement.SE_ItemViewItemCheckIndicator
+        box = QRectF(style.subElementRect(where, opt, option.widget))  # type: ignore[attr-defined]
+        painter.save()
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        pen = QPen(QColor(theme.current.good), 2)
+        pen.setCapStyle(Qt.PenCapStyle.RoundCap)
+        painter.setPen(pen)
+        painter.setBrush(QColor(theme.current.good_back))
+        painter.drawRoundedRect(box.adjusted(1, 1, -1, -1), 3, 3)
+        mid = box.center()
+        painter.drawLine(int(mid.x()) - 3, int(mid.y()), int(mid.x()) + 4, int(mid.y()))
+        painter.restore()
+
+
+class LibraryView(QWidget):
+    def __init__(self, win: "MainWindow") -> None:
+        super().__init__()
+        self.setObjectName("body")
+        self.win = win
+        self.picks: Picks = {}
         self.docs: dict[str, list[Document]] = {}
-        self._search_after: Optional[str] = None
+        self.on_disk: dict[str, set[str]] = {}
+        self.fw_items: dict[str, QTreeWidgetItem] = {}
+        self._collapsed: set[str] = set()  # groups the user has closed
+        self._building = False
+        self._filtering = False
+        self._search_opened: list[QTreeWidgetItem] = []
 
-        self.grid_columnconfigure(0, weight=1)
-        self.grid_rowconfigure(0, weight=1)
-        main = ctk.CTkFrame(self, fg_color="transparent")
-        main.grid(row=0, column=0, sticky="nsew", padx=(24, 12), pady=22)
-        main.grid_columnconfigure(0, weight=1)
-        main.grid_rowconfigure(2, weight=1)
+        row = QHBoxLayout(self)
+        row.setContentsMargins(0, 0, 0, 0)
+        row.setSpacing(0)
 
-        head = ctk.CTkFrame(main, fg_color="transparent")
-        head.grid(row=0, column=0, sticky="ew")
-        ctk.CTkLabel(head, text="Library", font=t.font(24, "bold"), text_color=t.TEXT).pack(
-            side="left"
+        main = QVBoxLayout()
+        main.setContentsMargins(28, 24, 16, 24)
+        main.addWidget(label("Library", "h1"))
+        main.addWidget(
+            label(
+                "Tick a framework to get all of it, or open it to pick single documents.", "muted"
+            )
         )
-        ctk.CTkLabel(
-            head,
-            text="Tick a framework to get all of it, or open it to pick single documents.",
-            font=t.font(13),
-            text_color=t.MUTED,
-        ).pack(side="right")
+        main.addSpacing(12)
+        self.search = QLineEdit()
+        self.search.setPlaceholderText("Search titles, e.g. 800-171 or incident reporting")
+        self.search.setClearButtonEnabled(True)
+        self.search.setAccessibleName("Search documents")
+        self._search_timer = QTimer(self, singleShot=True, interval=250)
+        self._search_timer.timeout.connect(self._filter)
+        self.search.textChanged.connect(lambda _t: self._search_timer.start())
+        main.addWidget(self.search)
+        main.addSpacing(10)
 
-        self.query = ctk.StringVar()
-        self.query.trace_add("write", lambda *_: self._search_soon())
-        ctk.CTkEntry(
-            main,
-            textvariable=self.query,
-            placeholder_text="Search titles, e.g. 800-171 or incident reporting",
-            height=40,
-            font=t.font(14),
-            fg_color=t.FIELD,
-            border_color=t.FIELD_BORDER,
-            text_color=t.TEXT,
-        ).grid(row=1, column=0, sticky="ew", pady=(14, 14))
-
-        self.list = ctk.CTkScrollableFrame(main, fg_color=t.PANEL, corner_radius=8)
-        self.list.grid(row=2, column=0, sticky="nsew")
-        self.list.grid_columnconfigure(0, weight=1)
-
-        self._build_side()
+        self.tree = QTreeWidget()
+        self.tree.setAccessibleName("Frameworks and documents")
+        self.tree.setColumnCount(3)
+        self.tree.setHeaderHidden(True)
+        self.tree.setIndentation(22)
+        self.tree.setItemDelegate(_RowDelegate(self.tree))
+        self.tree.itemClicked.connect(self._clicked)
+        self.tree.itemExpanded.connect(lambda it: self._group_toggled(it, True))
+        self.tree.itemCollapsed.connect(lambda it: self._group_toggled(it, False))
+        self.tree.setUniformRowHeights(True)
+        header = self.tree.header()
+        header.setStretchLastSection(False)
+        header.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        header.setSectionResizeMode(1, QHeaderView.ResizeMode.Fixed)
+        header.setSectionResizeMode(2, QHeaderView.ResizeMode.Fixed)
+        header.resizeSection(1, 130)
+        header.resizeSection(2, 150)
+        self.tree.itemChanged.connect(self._item_changed)
+        self._summary_timer = QTimer(self, singleShot=True, interval=30)
+        self._summary_timer.timeout.connect(self._update_summary)
+        main.addWidget(self.tree, 1)
+        self.empty = label("Nothing matches that search.", "muted")
+        self.empty.hide()
+        main.addWidget(self.empty)
+        row.addLayout(main, 1)
+        row.addWidget(self._build_side())
 
     # --- right-hand panel ------------------------------------------------------------
 
-    def _build_side(self) -> None:
-        side = ctk.CTkFrame(self, fg_color=t.PANEL, corner_radius=0, width=290)
-        side.grid(row=0, column=1, sticky="ns")
-        side.grid_propagate(False)
-        side.grid_columnconfigure(0, weight=1)
-        side.grid_rowconfigure(6, weight=1)
-        pad = {"padx": 20, "sticky": "ew"}
-
-        ctk.CTkLabel(
-            side, text="Your selection", font=t.font(17, "bold"), text_color=t.TEXT, anchor="w"
-        ).grid(row=0, column=0, pady=(22, 10), **pad)
-        stats = ctk.CTkFrame(side, fg_color="transparent")
-        stats.grid(row=1, column=0, **pad)
-        stats.grid_columnconfigure(0, weight=1)
-        self.stat_values: dict[str, ctk.CTkLabel] = {}
-        for i, (key, label) in enumerate(
-            (("fw", "Frameworks"), ("docs", "Documents"), ("have", "Already on this PC"))
+    def _build_side(self) -> QFrame:
+        side = QFrame()
+        side.setObjectName("side")
+        side.setFixedWidth(300)
+        s = QVBoxLayout(side)
+        s.setContentsMargins(22, 26, 22, 22)
+        self.stats: dict[str, QLabel] = {}
+        for heading, rows in (
+            ("On this PC", (("here_fw", "Frameworks"), ("here", "Documents"))),
+            (
+                "Your selection",
+                (
+                    ("fw", "Frameworks"),
+                    ("docs", "Documents"),
+                    ("missing", "To download"),
+                ),
+            ),
         ):
-            ctk.CTkLabel(stats, text=label, font=t.font(14), text_color=t.MUTED).grid(
-                row=i, column=0, sticky="w", pady=2
-            )
-            value = ctk.CTkLabel(stats, text="0", font=t.font(14), text_color=t.TEXT)
-            value.grid(row=i, column=1, sticky="e", pady=2)
-            self.stat_values[key] = value
+            if self.stats:
+                s.addSpacing(14)
+            s.addWidget(label(heading, "h2"))
+            s.addSpacing(8)
+            s.addWidget(self._stat_card(rows))
+        s.addSpacing(14)
+        s.addWidget(label("Save to", "small"))
+        self.folder_label = label("", "path")
+        self.folder_label.setWordWrap(True)
+        s.addWidget(self.folder_label)
+        change = button("Change folder…", "outline")
+        change.clicked.connect(self._change_folder)
+        s.addWidget(change)
+        s.addStretch()
+        self.download_btn = button("Download", "primary")
+        self.download_btn.clicked.connect(self._download)
+        s.addWidget(self.download_btn)
+        self.download_sub = label("", "small")
+        self.download_sub.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.download_sub.setWordWrap(True)
+        s.addWidget(self.download_sub)
+        s.addSpacing(8)
+        self.update_btn = button("Check for updates")
+        self.update_btn.clicked.connect(self._check_updates)
+        s.addWidget(self.update_btn)
+        note = label(
+            "Check for updates looks again at everything already on this PC. Files you "
+            "have are checked, not downloaded again.",
+            "small",
+        )
+        note.setWordWrap(True)
+        s.addWidget(note)
+        return side
 
-        ctk.CTkFrame(side, height=1, fg_color=t.LINE).grid(row=2, column=0, pady=14, **pad)
-        ctk.CTkLabel(side, text="Save to", font=t.font(13), text_color=t.MUTED, anchor="w").grid(
-            row=3, column=0, **pad
-        )
-        self.folder_label = ctk.CTkLabel(
-            side,
-            text="",
-            font=t.font(13),
-            text_color=t.TEXT,
-            fg_color=t.FIELD,
-            corner_radius=6,
-            anchor="w",
-            justify="left",
-            wraplength=236,
-        )
-        self.folder_label.grid(row=4, column=0, pady=(6, 8), ipady=8, ipadx=8, **pad)
-        ctk.CTkButton(
-            side,
-            text="Change folder…",
-            height=34,
-            font=t.font(14),
-            fg_color="transparent",
-            border_width=2,
-            border_color=t.FIELD_BORDER,
-            text_color=t.TEXT,
-            hover_color=t.HOVER,
-            command=self._change_folder,
-        ).grid(row=5, column=0, **pad)
-
-        self.download_btn = ctk.CTkButton(
-            side,
-            text="Download",
-            height=48,
-            font=t.font(16, "bold"),
-            fg_color=t.ACCENT,
-            hover_color=t.ACCENT_HOVER,
-            command=self._download,
-        )
-        self.download_btn.grid(row=7, column=0, pady=(0, 10), **pad)
-        self.update_btn = ctk.CTkButton(
-            side,
-            text="Check for updates",
-            height=38,
-            font=t.font(14),
-            fg_color=t.SECONDARY,
-            hover_color=t.SECONDARY_HOVER,
-            text_color=t.TEXT,
-            command=self._check_updates,
-        )
-        self.update_btn.grid(row=8, column=0, **pad)
-        ctk.CTkLabel(
-            side,
-            text="Check for updates looks again at everything already on this PC. "
-            "Files you have are checked, not downloaded again.",
-            font=t.font(12),
-            text_color=t.MUTED,
-            wraplength=250,
-            justify="left",
-            anchor="w",
-        ).grid(row=9, column=0, pady=(8, 20), **pad)
+    def _stat_card(self, rows: tuple[tuple[str, str], ...]) -> QFrame:
+        card = QFrame()
+        card.setObjectName("card")
+        grid = QGridLayout(card)
+        grid.setContentsMargins(14, 10, 14, 10)
+        for i, (key, text) in enumerate(rows):
+            grid.addWidget(label(text, "muted"), i, 0)
+            value = label("0", "h3")
+            value.setAlignment(Qt.AlignmentFlag.AlignRight)
+            grid.addWidget(value, i, 1)
+            self.stats[key] = value
+        return card
 
     # --- data ------------------------------------------------------------------------
 
     def refresh(self) -> None:
-        """Re-read what is on disk and redraw everything."""
-        folder = self.app.folder
-        self.folder_label.configure(text=str(folder))
-        for fw in self.app.frameworks:
-            self.on_disk[fw.key] = len(files_on_disk(folder, fw))
+        """Re-read what is on disk and rebuild the list, keeping the ticks."""
+        if not self._building and self.fw_items:
+            self.picks = self.read_picks()
+        folder = self.win.folder
+        self.folder_label.setText(str(folder))
+        for fw in self.win.frameworks:
             self.docs[fw.key] = documents_for(folder, fw)
-            self.chosen.setdefault(fw.key, False)
-        self._render()
+            self.on_disk[fw.key] = names_on_disk(files_on_disk(folder, fw))
+        self._build_tree()
+        self._filter()
 
-    def _count(self, fw: Framework) -> int:
-        off = self.unticked.get(fw.key)
-        if off:
-            return max(0, len(self.docs[fw.key]) - len(off))
-        return max(fw.expected, len(self.docs[fw.key]))
+    def set_picks(self, picks: Picks) -> None:
+        """Rebuild from disk with *picks* as the ticks."""
+        self.fw_items = {}
+        self.picks = dict(picks)
+        self.refresh()
 
-    def selection(self) -> tuple[list[Framework], dict[str, set[str]]]:
-        chosen = [fw for fw in self.app.frameworks if self.chosen.get(fw.key)]
-        wanted = {
-            fw.key: {d.filename for d in self.docs[fw.key] if d.filename.lower() not in off}
-            for fw in chosen
-            if (off := self.unticked.get(fw.key))
+    def plan(self) -> list[PlanItem]:
+        return plan(self.win.frameworks, self.docs, self.on_disk, self.read_picks())
+
+    # --- tree ------------------------------------------------------------------------
+
+    def _build_tree(self) -> None:
+        c = theme.current
+        muted, good, warn = QColor(c.muted), QColor(c.good), QColor(c.warn)
+        expanded = {
+            self._key_of(it)
+            for it in self._walk()
+            if it.isExpanded() and it.parent() and it not in self._search_opened
         }
-        return chosen, wanted
+        self._building = True
+        self.tree.clear()
+        self.fw_items = {}
+        self._search_opened = []
+        base = QFont(self.tree.font())
+        bold = QFont(base)
+        bold.setBold(True)
+        small_caps = QFont(base)
+        small_caps.setBold(True)
+        small_caps.setPointSizeF(max(base.pointSizeF() - 1.5, 7))
+        small_caps.setLetterSpacing(QFont.SpacingType.PercentageSpacing, 108)
 
-    def _update_summary(self) -> None:
-        chosen, _ = self.selection()
-        docs = sum(self._count(fw) for fw in chosen)
-        have = sum(min(self.on_disk.get(fw.key, 0), self._count(fw)) for fw in chosen)
-        self.stat_values["fw"].configure(text=str(len(chosen)))
-        self.stat_values["docs"].configure(text=f"{docs:,}")
-        self.stat_values["have"].configure(text=f"{have:,}")
-        self.download_btn.configure(
-            text=f"Download {_plural(docs, 'document')}" if docs else "Pick something to download",
-            state="normal" if docs else "disabled",
-        )
-        anything = any(self.on_disk.values())
-        self.update_btn.configure(state="normal" if anything else "disabled")
-
-    # --- list ------------------------------------------------------------------------
-
-    def _search_soon(self) -> None:
-        if self._search_after:
-            self.after_cancel(self._search_after)
-        self._search_after = self.after(250, self._render)
-
-    def _render(self) -> None:
-        self._search_after = None
-        for child in self.list.winfo_children():
-            child.destroy()
-        q = self.query.get().strip().lower()
-        row = 0
-        group = None
-        shown_any = False
-        for fw in self.app.frameworks:
+        here_fw = here_docs = 0
+        group_item: Optional[QTreeWidgetItem] = None
+        group_name = None
+        for fw in self.win.frameworks:
+            if fw.group != group_name:
+                group_name = fw.group
+                group_item = QTreeWidgetItem(self.tree, [fw.group.upper()])
+                group_item.setFlags(Qt.ItemFlag.ItemIsEnabled)
+                group_item.setFont(0, small_caps)
+                group_item.setForeground(0, muted)
+                group_item.setFirstColumnSpanned(True)
+                group_item.setData(0, KIND, ("group", fw.group))
+            assert group_item is not None
             docs = self.docs.get(fw.key, [])
-            name_hit = not q or q in fw.label.lower() or q in fw.group.lower()
-            doc_hits = [d for d in docs if q and q in (d.title + " " + d.filename).lower()]
-            if not (name_hit or doc_hits):
-                continue
-            shown_any = True
-            if fw.group != group:
-                group = fw.group
-                ctk.CTkLabel(
-                    self.list,
-                    text=group.upper(),
-                    font=t.font(12, "bold"),
-                    text_color=t.MUTED,
-                    anchor="w",
-                ).grid(row=row, column=0, sticky="ew", padx=16, pady=(12, 2))
-                row += 1
-            self._fw_row(fw, row, has_docs=bool(docs))
-            row += 1
-            if fw.key in self.opened or doc_hits:
-                listing = doc_hits or docs
-                for d in listing[:MAX_DOC_ROWS]:
-                    self._doc_row(fw, d, row)
-                    row += 1
-                extra = len(listing) - MAX_DOC_ROWS
-                if not docs:
-                    self._note_row("Single documents can be picked after the first download.", row)
-                    row += 1
-                elif extra > 0:
-                    self._note_row(f"+ {extra:,} more. Search to find a single document.", row)
-                    row += 1
-        if not shown_any:
-            self._note_row("Nothing matches that search.", row, indent=16)
+            here = self.on_disk.get(fw.key, set())
+            have = sum(1 for d in docs if d.filename.lower() in here) if docs else len(here)
+            here_docs += have
+            here_fw += 1 if have else 0
+            total = max(fw.expected, len([d for d in docs if not d.watched]))
+            item = QTreeWidgetItem(
+                group_item,
+                [fw.label, plural(total, "document"), self._have_text(have, total)],
+            )
+            item.setFlags(TRISTATE if docs else CHECKABLE)
+            item.setData(0, KIND, ("fw", fw.key))
+            item.setFont(0, bold)
+            item.setForeground(1, muted)
+            item.setForeground(2, good if have else muted)
+            if have and have >= total:
+                item.setForeground(0, good)
+                item.setData(0, ON_PC, True)
+            for col in (1, 2):
+                item.setTextAlignment(col, Qt.AlignmentFlag.AlignRight | _VCENTER)
+            item.setCheckState(0, Qt.CheckState.Unchecked)
+            self.fw_items[fw.key] = item
+            sections = {d.section for d in docs if d.section}
+            parents: dict[str, QTreeWidgetItem] = {}
+            for d in sorted(docs, key=lambda d: bool(d.section)):  # single documents first
+                parent = item
+                if len(sections) > 1 and d.section:
+                    name = d.section
+                    if name not in parents:
+                        sec = QTreeWidgetItem(item, [name, "", ""])
+                        sec.setFlags(TRISTATE)
+                        sec.setData(0, KIND, ("section", fw.key, name))
+                        sec.setForeground(1, muted)
+                        sec.setForeground(2, muted)
+                        for col in (1, 2):
+                            sec.setTextAlignment(col, Qt.AlignmentFlag.AlignRight | _VCENTER)
+                        sec.setCheckState(0, Qt.CheckState.Unchecked)
+                        parents[name] = sec
+                    parent = parents[name]
+                on_pc = d.filename.lower() in here
+                status = "On this PC" if on_pc else ("Not published" if d.watched else "")
+                leaf = QTreeWidgetItem(parent, [d.title, "", status])
+                leaf.setFlags(CHECKABLE | Qt.ItemFlag.ItemNeverHasChildren)
+                leaf.setData(0, KIND, ("doc", fw.key, d.filename.lower()))
+                leaf.setToolTip(
+                    0, d.filename if d.title == d.filename else f"{d.title}\n{d.filename}"
+                )
+                leaf.setForeground(2, good if on_pc else warn)
+                if on_pc:
+                    leaf.setForeground(0, good)
+                    leaf.setData(0, ON_PC, True)
+                leaf.setTextAlignment(2, Qt.AlignmentFlag.AlignRight | _VCENTER)
+                if not status:
+                    leaf.setFirstColumnSpanned(True)  # room for the whole title
+                leaf.setCheckState(0, Qt.CheckState.Unchecked)
+            for sec in parents.values():
+                n = sec.childCount()
+                got = sum(1 for c in children(sec) if c.text(2) == "On this PC")
+                sec.setText(1, plural(n, "document"))
+                sec.setText(2, f"{got:,} on this PC" if got else "")
+                sec.setForeground(2, good if got else muted)
+                if got == n:
+                    sec.setText(2, "All on this PC")
+                    sec.setForeground(0, good)
+                    sec.setData(0, ON_PC, True)
+        self.stats["here_fw"].setText(f"{here_fw:,}")
+        self.stats["here"].setText(f"{here_docs:,}")
+        self._apply_picks(self.picks)
+        for group in top_items(self.tree):
+            group.setExpanded(group.text(0) not in self._collapsed)
+        for it in self._walk():
+            if self._key_of(it) in expanded:
+                it.setExpanded(True)
+        for col in range(1, 3):
+            self.tree.resizeColumnToContents(col)
+        self._building = False
         self._update_summary()
 
-    def _fw_row(self, fw: Framework, row: int, has_docs: bool) -> None:
-        line = ctk.CTkFrame(self.list, fg_color="transparent", height=42)
-        line.grid(row=row, column=0, sticky="ew", padx=6)
-        line.grid_columnconfigure(2, weight=1)
-        opened = fw.key in self.opened
-        ctk.CTkButton(
-            line,
-            text="▾" if opened else "▸",
-            width=28,
-            height=28,
-            font=t.font(14),
-            fg_color="transparent",
-            hover_color=t.HOVER,
-            text_color=t.TEXT,
-            command=lambda k=fw.key: self._toggle_open(k),
-        ).grid(row=0, column=0, padx=(4, 4))
-        var = ctk.BooleanVar(value=bool(self.chosen.get(fw.key)))
-        ctk.CTkCheckBox(
-            line,
-            text=fw.label,
-            variable=var,
-            font=t.font(14),
-            text_color=t.TEXT,
-            fg_color=t.ACCENT,
-            hover_color=t.ACCENT_HOVER,
-            checkbox_width=20,
-            checkbox_height=20,
-            command=lambda k=fw.key, v=var: self._toggle_fw(k, v.get()),
-        ).grid(row=0, column=1, columnspan=2, sticky="w", pady=7)
-        off = self.unticked.get(fw.key)
-        count = (
-            f"{self._count(fw):,} of {len(self.docs[fw.key]):,}"
-            if off and self.chosen.get(fw.key)
-            else _plural(max(fw.expected, len(self.docs[fw.key])), "document")
-        )
-        ctk.CTkLabel(
-            line, text=count, font=t.font(13), text_color=t.MUTED, width=110, anchor="e"
-        ).grid(row=0, column=3, padx=8)
-        have = self.on_disk.get(fw.key, 0)
-        ctk.CTkLabel(
-            line,
-            text=f"{have:,} on this PC" if have else "Not downloaded",
-            font=t.font(12),
-            text_color=t.GOOD if have else t.MUTED,
-            width=130,
-            anchor="e",
-        ).grid(row=0, column=4, padx=(0, 12))
+    @staticmethod
+    def _have_text(have: int, total: int) -> str:
+        if not have:
+            return "Not downloaded"
+        return "All on this PC" if have >= total else f"{have:,} on this PC"
 
-    def _doc_row(self, fw: Framework, doc: Document, row: int) -> None:
-        line = ctk.CTkFrame(self.list, fg_color="transparent")
-        line.grid(row=row, column=0, sticky="ew", padx=(78, 12))
-        line.grid_columnconfigure(0, weight=1)
-        ticked = self.chosen.get(fw.key) and doc.filename.lower() not in self.unticked.get(
-            fw.key, set()
-        )
-        var = ctk.BooleanVar(value=bool(ticked))
-        ctk.CTkCheckBox(
-            line,
-            text=doc.title,
-            variable=var,
-            font=t.font(13),
-            text_color=t.TEXT,
-            fg_color=t.ACCENT,
-            hover_color=t.ACCENT_HOVER,
-            checkbox_width=18,
-            checkbox_height=18,
-            command=lambda: self._toggle_doc(fw, doc, var.get()),
-        ).grid(row=0, column=0, sticky="w", pady=4)
-        if doc.title != doc.filename:
-            ctk.CTkLabel(line, text=doc.filename, font=t.font(12), text_color=t.MUTED).grid(
-                row=0, column=1, sticky="e", padx=(8, 0)
-            )
+    def _apply_picks(self, picks: Picks) -> None:
+        for key, item in self.fw_items.items():
+            chosen = picks.get(key, frozenset()) if key in picks else frozenset()
+            if key in picks and chosen is None:
+                item.setCheckState(0, Qt.CheckState.Checked)
+                continue
+            if item.childCount() == 0:
+                item.setCheckState(0, Qt.CheckState.Unchecked)
+                continue
+            for leaf in _leaves(item):
+                _, _, name = leaf.data(0, KIND)
+                on = name in (chosen or ())
+                leaf.setCheckState(0, Qt.CheckState.Checked if on else Qt.CheckState.Unchecked)
 
-    def _note_row(self, text: str, row: int, indent: int = 112) -> None:
-        ctk.CTkLabel(self.list, text=text, font=t.font(12), text_color=t.MUTED, anchor="w").grid(
-            row=row, column=0, sticky="ew", padx=(indent, 12), pady=(2, 6)
-        )
+    def read_picks(self) -> Picks:
+        picks: Picks = {}
+        for key, item in self.fw_items.items():
+            state = item.checkState(0)
+            if state == Qt.CheckState.Checked:
+                picks[key] = None
+            elif state == Qt.CheckState.PartiallyChecked:
+                picks[key] = frozenset(
+                    leaf.data(0, KIND)[2]
+                    for leaf in _leaves(item)
+                    if leaf.checkState(0) == Qt.CheckState.Checked
+                )
+        return picks
+
+    def _walk(self) -> list[QTreeWidgetItem]:
+        out: list[QTreeWidgetItem] = []
+        stack = top_items(self.tree)
+        while stack:
+            it = stack.pop()
+            out.append(it)
+            stack.extend(children(it))
+        return out
+
+    @staticmethod
+    def _key_of(item: QTreeWidgetItem) -> tuple[str, ...]:
+        return tuple(item.data(0, KIND) or ())
+
+    def _clicked(self, item: QTreeWidgetItem, _column: int) -> None:
+        """A click anywhere on a group heading opens or closes it, not just on the arrow."""
+        if item.parent() is None:
+            item.setExpanded(not item.isExpanded())
+
+    def _group_toggled(self, item: QTreeWidgetItem, opened: bool) -> None:
+        if self._building or self._filtering or item.parent() is not None:
+            return
+        if opened:
+            self._collapsed.discard(item.text(0))
+        else:
+            self._collapsed.add(item.text(0))
+
+    def _item_changed(self, _item: QTreeWidgetItem, column: int) -> None:
+        if column == 0 and not self._building:
+            self._summary_timer.start()
+
+    # --- search ----------------------------------------------------------------------
+
+    def _filter(self) -> None:
+        q = self.search.text().strip().lower()
+        self._filtering = True  # opening groups for a search is not the user's choice
+        for it in self._search_opened:
+            it.setExpanded(False)
+        self._search_opened = []
+        shown_any = False
+        for group in top_items(self.tree):
+            group_hit = bool(q) and q in group.text(0).lower()
+            group_shown = False
+            for fw in children(group):
+                fw_hit = not q or group_hit or q in fw.text(0).lower()
+                doc_hit = False
+                for leaf in _leaves(fw):
+                    hit = bool(q) and (q in leaf.text(0).lower() or q in leaf.data(0, KIND)[2])
+                    leaf.setHidden(not (fw_hit or hit))
+                    doc_hit = doc_hit or hit
+                for sec in children(fw):
+                    inner = children(sec)
+                    if inner:
+                        visible = any(not c.isHidden() for c in inner)
+                        sec.setHidden(not visible)
+                        if q and not fw_hit and visible:
+                            self._open(sec)
+                fw.setHidden(not (fw_hit or doc_hit))
+                if q and doc_hit and not fw_hit:
+                    self._open(fw)
+                group_shown = group_shown or not fw.isHidden()
+            group.setHidden(not group_shown)
+            if q and group_shown:
+                self._open(group)
+            shown_any = shown_any or group_shown
+        self.empty.setVisible(not shown_any)
+        self._filtering = False
+
+    def _open(self, item: QTreeWidgetItem) -> None:
+        if not item.isExpanded():
+            item.setExpanded(True)
+            self._search_opened.append(item)
+
+    # --- summary ---------------------------------------------------------------------
+
+    def _update_summary(self) -> None:
+        items = self.plan()
+        missing = sum(p.missing for p in items)
+        have = sum(p.have for p in items)
+        gone = sum(p.not_published for p in items)
+        self.stats["fw"].setText(str(len(items)))
+        self.stats["docs"].setText(f"{missing + have + gone:,}")
+        self.stats["missing"].setText(f"{missing:,}")
+        if missing:
+            self.download_btn.setText(f"Download {plural(missing, 'document')}")
+            self.download_btn.setEnabled(not self.win.job_running)
+        elif items:
+            self.download_btn.setText("Everything ticked is here")
+            self.download_btn.setEnabled(False)
+        else:
+            self.download_btn.setText("Pick something to download")
+            self.download_btn.setEnabled(False)
+        notes = []
+        if have:
+            notes.append(f"{have:,} ticked, already on this PC")
+        if gone:
+            notes.append(f"{gone:,} not published right now")
+        if items and not missing and have:
+            notes.append("use Check for updates to look for newer versions")
+        self.download_sub.setText(" · ".join(notes))
+        self.update_btn.setEnabled(any(self.on_disk.values()) and not self.win.job_running)
 
     # --- actions ---------------------------------------------------------------------
 
-    def _toggle_open(self, key: str) -> None:
-        self.opened ^= {key}
-        self._render()
-
-    def _toggle_fw(self, key: str, on: bool) -> None:
-        self.chosen[key] = on
-        self.unticked.pop(key, None)
-        if key in self.opened or self.query.get().strip():
-            self._render()
-        else:
-            self._update_summary()
-
-    def _toggle_doc(self, fw: Framework, doc: Document, on: bool) -> None:
-        name = doc.filename.lower()
-        if on and not self.chosen.get(fw.key):
-            # Picking one document of an unticked framework: get just that one.
-            self.chosen[fw.key] = True
-            self.unticked[fw.key] = {d.filename.lower() for d in self.docs[fw.key]} - {name}
-        elif on:
-            self.unticked.setdefault(fw.key, set()).discard(name)
-        else:
-            self.unticked.setdefault(fw.key, set()).add(name)
-            if len(self.unticked[fw.key]) >= len(self.docs[fw.key]):
-                self.chosen[fw.key] = False
-                self.unticked.pop(fw.key)
-        if not self.unticked.get(fw.key):
-            self.unticked.pop(fw.key, None)
-        self._render()
-
     def _change_folder(self) -> None:
-        picked = filedialog.askdirectory(
-            initialdir=str(self.app.folder), title="Where should RegRetriever save documents?"
+        picked = QFileDialog.getExistingDirectory(
+            self, "Where should RegRetriever save documents?", str(self.win.folder)
         )
         if picked:
-            self.app.set_folder(Path(picked))
+            self.win.set_folder(Path(picked))
 
     def _download(self) -> None:
-        chosen, wanted = self.selection()
-        if chosen:
-            self.app.start_job(chosen, wanted)
+        work = [(p.framework, p.wanted) for p in self.plan() if p.missing]
+        if work:
+            self.picks = self.read_picks()
+            self.win.start_job(work)
 
     def _check_updates(self) -> None:
-        have = [fw for fw in self.app.frameworks if self.on_disk.get(fw.key)]
+        have: Work = [(fw, None) for fw in self.win.frameworks if self.on_disk.get(fw.key)]
         if have:
-            self.app.start_job(have, {})
+            self.picks = self.read_picks()
+            self.win.start_job(have, check_only=True)
 
 
-def _plural(n: int, word: str) -> str:
-    return f"{n:,} {word}{'' if n == 1 else 's'}"
+_VCENTER = Qt.AlignmentFlag.AlignVCenter
+
+
+def _leaves(item: QTreeWidgetItem) -> list[QTreeWidgetItem]:
+    out = []
+    stack = children(item)
+    while stack:
+        it = stack.pop()
+        kind = it.data(0, KIND)
+        if kind and kind[0] == "doc":
+            out.append(it)
+        else:
+            stack.extend(children(it))
+    return out

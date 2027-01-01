@@ -1,5 +1,9 @@
 # RegRetriever 🐕
 
+<p align="center">
+  <img src=".github/images/regretriever.png" width="320" alt="The RegRetriever mascot: a golden retriever with glasses and a red bandana, carrying compliance documents in its mouth">
+</p>
+
 RegRetriever downloads cybersecurity compliance documents straight from the organizations
 that publish them (NIST, FedRAMP, CISA, DoD and others) into one folder on your computer,
 and keeps that folder current.
@@ -17,10 +21,13 @@ you the source material and tells you where it came from. It does not judge comp
 
 ## What it does today
 
-- **Desktop app** (Windows; also runs from source on Linux). Tick whole
-  frameworks or single documents, press Download, and everything lands in one folder:
-  `Documents\RegRetriever` by default. Shows progress with a Cancel button, explains every
-  failure in plain English, and saves a report of each run.
+- **Desktop app** (Windows; also runs from source on Linux and macOS), built with Qt. Tick
+  whole frameworks, a series (NIST SP 800, FIPS and so on) or single documents, press
+  Download, and everything lands in one folder: `Documents\RegRetriever` by default. Only
+  documents not already on the PC are downloaded. Shows progress with a Cancel button, then
+  the results straight away, with an Open folder button for each framework; failures are
+  explained in plain English and stay ticked for a one-click retry. Dark, light or system
+  appearance, and full keyboard and screen reader support.
 - **Eleven frameworks**, each rebuilt and checked against the live publisher sites in
   December 2026 (see the table below). A full run is roughly 900 files and 3 GB, most of
   it the DISA STIG library.
@@ -93,7 +100,9 @@ it. Planned order:
 - **Search** the catalog by title or keyword before downloading.
 - **Weekly link check:** an automated check of every catalog URL that opens an issue when
   one breaks.
-- **Signed Windows app**, so it runs on locked-down PCs without SmartScreen warnings.
+- **Builds for Windows, macOS and Linux** made automatically for each release. The apps
+  will stay unsigned, so Windows SmartScreen and macOS Gatekeeper ask once before the
+  first run.
 - **Later:** optional conversion of downloaded documents to Markdown, control-level lookup
   and a read-only MCP server for AI tools. Downloading will never depend on any of these.
 
@@ -127,7 +136,7 @@ To build it yourself, run this on Windows from the repository root after
 .\packaging\build-windows.ps1
 ```
 
-It produces `dist\RegRetriever\RegRetriever.exe` (one folder, about 50 MB zipped). Copy the
+It produces `dist\RegRetriever\RegRetriever.exe` (one folder). Copy the
 whole `RegRetriever` folder, not just the `.exe`. It needs no installation or admin rights.
 The app is not signed yet, so Windows SmartScreen will warn the first time it runs.
 
@@ -207,6 +216,10 @@ changes have been tested.
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE).
+
+The desktop app uses Qt for Python (PySide6) under the GNU LGPL version 3. The Windows
+app ships Qt as separate library files, with the license texts and a notice
+(`THIRD-PARTY-NOTICES.txt`) next to `RegRetriever.exe`.
 
 The license covers RegRetriever's code only. Documents retrieved with RegRetriever remain
 under their publishers' terms.
