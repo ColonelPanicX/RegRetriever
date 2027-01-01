@@ -35,6 +35,7 @@ def _docs(key: str):
 @pytest.mark.parametrize("module", FRAMEWORKS[:4])
 def test_filter_keeps_every_library_document_in_the_catalog(module):
     docs = [d for d in _docs(module.CATALOG_KEY) if "cyberworkforce.mil" not in d.url]
+    docs = [d for d in docs if "/dtm/" not in d.url]  # catalog only
     assert len(docs) >= 5 and all(module.keep(d.url, "") for d in docs)
     assert len({d.filename.lower() for d in docs}) == len(docs)
 

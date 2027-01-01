@@ -3,6 +3,8 @@
 Source: the DoD CIO library (see dod_cio.py). Zero Trust strategy, reference architecture,
 capabilities, roadmap and operational technology activities; the Cybersecurity Reference
 Architecture; DoDI 8500.01 (Cybersecurity) and DoDI 8510.01 (Risk Management Framework).
+DTM 25-003 (implementing the strategy) is not linked there, so the catalog lists it: past
+its 07.17.2026 expiration date but still on the Directives Division's list on 01.01.2027.
 Left out: the program office newsletter.
 """
 

@@ -48,6 +48,7 @@ _SKIP_NAMES = (
     "dodi_8140.02",
     "unclass-dod8140qualmatrix",  # superseded matrix, and the bulletin about it
     "matrix2.0",
+    "cyber_enabler_memo",  # listed under "Archive - Do Not Use!"
 )
 _NOISE = re.compile(
     r"\(u\)|copy of|unclass-|final|signed"

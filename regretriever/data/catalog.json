@@ -11500,6 +11500,19 @@
           "section": "Zero Trust"
         },
         {
+          "id": "dod-zt/dtm-25-003",
+          "title": "DTM 25-003 Implementing the DoD Zero Trust Strategy",
+          "filename": "DTM-25-003-Implementing-the-DoD-Zero-Trust-Strategy.pdf",
+          "url": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dtm/DTM%2025-003.PDF",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "dtm",
+            "policy"
+          ],
+          "section": "Zero Trust"
+        },
+        {
           "id": "dod-zt/u-zt-ra-v2.0-u-sep22",
           "title": "DoD Zero Trust Reference Architecture v2.0",
           "filename": "U_ZT_RA_v2.0_U__Sep22.pdf",
@@ -12097,7 +12110,7 @@
         },
         {
           "id": "dod-8140/dod8140matrixsop",
-          "title": "DoD 8140 Matrix SOP",
+          "title": "DoD 8140 Matrix and Repository SOP",
           "filename": "DoD-8140-Matrix-SOP.pdf",
           "url": "https://www.cyberworkforce.mil/Portals/157/8140/QM/documents/unclass-dod-8140_matrix_sop.pdf",
           "mirrors": [],
@@ -12109,7 +12122,7 @@
         },
         {
           "id": "dod-8140/8140guidecwfmgt",
-          "title": "DoD 8140 Guide: Cyber Workforce Management",
+          "title": "DoD 8140 Supplemental Guidance for Cyber Workforce Management",
           "filename": "DoD-8140-Guide-Cyber-Workforce-Management.pdf",
           "url": "https://www.cyberworkforce.mil/Portals/157/8140/IP%20Resources/(U)%202026-09-01_8140GuideCWFMgt_V1.1.pdf?ver=3Ih8DP9ZrY2HiBH_QuzztA%3d%3d",
           "mirrors": [],
@@ -12161,7 +12174,7 @@
         },
         {
           "id": "dod-8140/dod8140eqp",
-          "title": "DoD 8140 EQP",
+          "title": "DoD 8140 Experience Qualification Process",
           "filename": "DoD-8140-EQP.pdf",
           "url": "https://www.cyberworkforce.mil/Portals/157/8140/IP%20Resources/(U)%202025-08-19_DoD8140%20EQP_V1.2.pdf?ver=WoaCDu-NufeG2ZDT-BMYig%3d%3d",
           "mirrors": [],
@@ -12173,7 +12186,7 @@
         },
         {
           "id": "dod-8140/cwqpapplicationsop",
-          "title": "CWQP Application SOP",
+          "title": "DoD 8140 Cyber Workforce Qualification Program: Approval Process for Certifications and Training",
           "filename": "CWQP-Application-SOP.pdf",
           "url": "https://www.cyberworkforce.mil/Portals/157/8140/QM/documents/unclass-cwqp_application_sop.pdf",
           "mirrors": [],
@@ -12185,7 +12198,7 @@
         },
         {
           "id": "dod-8140/dcwfworkforceidentificationandcodingguide",
-          "title": "DCWF Workforce Identification and Coding Guide",
+          "title": "DCWF Coding Guidance",
           "filename": "DCWF-Workforce-Identification-and-Coding-Guide.pdf",
           "url": "https://www.cyberworkforce.mil/Portals/157/8140/QM/documents/08192025%20DCWF%20Workforce%20Identification%20and%20Coding%20Guide%20V1.6.pdf",
           "mirrors": [],
@@ -12209,7 +12222,7 @@
         },
         {
           "id": "dod-8140/militarycybertrainingalignmentinstructions",
-          "title": "Military Cyber Training Alignment Instructions",
+          "title": "Cyber Military Training Alignment Instructions",
           "filename": "Military-Cyber-Training-Alignment-Instructions.pdf",
           "url": "https://www.cyberworkforce.mil/Portals/157/8140/IP%20Resources/(U)%202024-04-19_MilitaryCyberTrainingAlignmentInstructions.pdf?ver=Veaqf94Wmm6lTE9E1lzvNQ%3d%3d",
           "mirrors": [],
@@ -12221,7 +12234,7 @@
         },
         {
           "id": "dod-8140/cio000538268140suppguidelrningmods",
-          "title": "DoD 8140 Supplemental Guidance and Learning Modules (Memo)",
+          "title": "Guidance for Cyber Workforce Management (Memo)",
           "filename": "Memo-8140-Supplemental-Guidance-and-Learning-Modules.pdf",
           "url": "https://www.cyberworkforce.mil/Portals/157/8140/Memorandums/(U)%202026-07-28_CIO000538-26_8140SuppGuideLrningMods.pdf?ver=EQsL9YeNgxJdu4ncWF9_Nw%3d%3d",
           "mirrors": [],
@@ -12233,7 +12246,7 @@
         },
         {
           "id": "dod-8140/cio00040126901ecl",
-          "title": "DCWF 901 Executive Cyber Leader (Memo)",
+          "title": "DCWF 901 Executive Cyber Leader Guidance (Memo)",
           "filename": "Memo-DCWF-901-Executive-Cyber-Leader.pdf",
           "url": "https://www.cyberworkforce.mil/Portals/157/8140/Memorandums/(U)%202026-06-02_CIO000401-26_901ECL.pdf?ver=yq2QWw9I8LnQ5nzRKk7ASw%3d%3d",
           "mirrors": [],
@@ -12245,7 +12258,7 @@
         },
         {
           "id": "dod-8140/catmscio000059268140ctrmemo",
-          "title": "DoD 8140 Contractors (Memo)",
+          "title": "DoD 8140 Requirements for Contractors (Memo)",
           "filename": "Memo-8140-Contractors.pdf",
           "url": "https://www.cyberworkforce.mil/Portals/157/8140/Memorandums/(U)%202026-05-27_CATMSCIO000059-26_8140CtrMemo_FINAL.pdf?ver=OJ6HCKZ8djbdlTkl2YPqow%3d%3d",
           "mirrors": [],
@@ -12258,7 +12271,7 @@
         },
         {
           "id": "dod-8140/cio000204268140nduqual",
-          "title": "DoD 8140 Qualification: National Defense University (Memo)",
+          "title": "DoD 8140 Qualification Update: NDU CIC (Memo)",
           "filename": "Memo-8140-NDU-Qualification.pdf",
           "url": "https://www.cyberworkforce.mil/Portals/157/8140/Memorandums/(U)%202026-03-13_CIO000204-26_8140NDUQual.pdf?ver=BK-om-oXy7ALfBXcD9neXg%3d%3d",
           "mirrors": [],
@@ -12270,8 +12283,8 @@
         },
         {
           "id": "dod-8140/upr00218425hiringexemption",
-          "title": "Hiring Exemption (Memo)",
-          "filename": "Memo-Hiring-Exemption.pdf",
+          "title": "Hiring Freeze Exemption (Memo)",
+          "filename": "Memo-Hiring-Freeze-Exemption.pdf",
           "url": "https://www.cyberworkforce.mil/Portals/157/8140/Memorandums/UPR002184-25%20SIGNED_HiringExemption.pdf?ver=s8GdCAVXWDhpikfWtDdIwA%3d%3d",
           "mirrors": [],
           "fetch": "http",
@@ -12317,18 +12330,6 @@
           "section": "Memos"
         },
         {
-          "id": "dod-8140/dod8140cyberenablermemo",
-          "title": "DoD 8140 Cyber Enablers (Memo)",
-          "filename": "Memo-8140-Cyber-Enablers.pdf",
-          "url": "https://www.cyberworkforce.mil/Portals/157/8140/QM/documents/unclass-dod8140_cyber_enabler_memo.pdf",
-          "mirrors": [],
-          "fetch": "http",
-          "keywords": [
-            "memo"
-          ],
-          "section": "Memos"
-        },
-        {
           "id": "dod-8140/memowaiverforccna",
           "title": "Waiver for CCNA (Memo)",
           "filename": "Memo-Waiver-for-CCNA.pdf",
@@ -12343,7 +12344,7 @@
         },
         {
           "id": "dod-8140/dcwftool",
-          "title": "DCWF Work Role Tool",
+          "title": "DCWF Tool",
           "filename": "DCWF-Tool.xlsx",
           "url": "https://www.cyberworkforce.mil/Portals/157/Documents/dcwf/(U)%202026-09-25%20DCWF%20Tool%20v5.3.xlsx?ver=jAkjchYKoQE6f0uwkXdoJg%3d%3d",
           "mirrors": [],
