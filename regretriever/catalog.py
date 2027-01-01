@@ -84,6 +84,7 @@ class DocumentEntry:
     # (e.g. required by a regulation but taken down by its publisher). A watched
     # document that is missing is reported as a notice, not as an error.
     watch: Optional[str] = None
+    page: Optional[str] = None  # the publisher's own page for this document, if it has one
 
     @property
     def urls(self) -> tuple[str, ...]:
@@ -162,6 +163,7 @@ def _parse_document(raw: dict, where: str) -> DocumentEntry:
         verified=raw.get("verified"),
         section=raw.get("section"),
         watch=watch or None,
+        page=_check_url(raw["page"], f"{where} page") if raw.get("page") else None,
     )
 
 

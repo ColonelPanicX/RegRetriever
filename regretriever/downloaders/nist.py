@@ -123,6 +123,41 @@ def _extract_series_number(url: str, series_type: str = "") -> tuple[str, str]:
     return parts[1].lower(), "-".join(parts[2:-1]) or "unknown"
 
 
+# Series names people know, for grouping publications in the library.
+_SERIES_NAMES = {
+    "fips": "FIPS",
+    "ir": "NIST IR",
+    "cswp": "CSWP",
+    "ai": "NIST AI",
+    "pd": "Project descriptions",
+    "tn": "NIST TN",
+    "gcr": "NIST GCR",
+    "other": "Other",
+}
+_SP_GROUPS = ("800", "1800", "500")
+
+
+def series_label(detail_url: str) -> str:
+    """The series a publication belongs to, as people name it: "SP 800", "SP 1800",
+    "FIPS", "NIST IR", "CSWP"... Special Publications are split by their number range."""
+    series, number = _extract_series_number(detail_url)
+    if series == "sp":
+        head = number.split("-", 1)[0]
+        return f"SP {head}" if head in _SP_GROUPS else "SP (other)"
+    return _SERIES_NAMES.get(series, series.upper())
+
+
+def parse_title(html: str) -> Optional[str]:
+    """The publication's full title from its CSRC page, e.g. "SP 800-53 Rev. 5, Security
+    and Privacy Controls for Information Systems and Organizations"."""
+    match = re.search(r"<title>\s*(.*?)\s*</title>", html, re.S | re.I)
+    if not match:
+        return None
+    title = re.sub(r"\s+", " ", match.group(1))
+    title = re.sub(r"\s*\|\s*CSRC\s*$", "", title)
+    return BeautifulSoup(title, "html.parser").get_text() or None
+
+
 def _parse_detail(html: str, detail_url: str) -> Optional[str]:
     """Return the document's download URL from a detail page, or None.
 

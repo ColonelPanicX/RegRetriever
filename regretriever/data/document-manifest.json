@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-10",
+  "updated": "2026-12-31",
   "frameworks": {
-    "nist-finals":       { "total": 699, "automated": 699, "manual": 0 },
-    "nist-drafts":       { "total": 94, "automated": 94, "manual": 0 },
+    "nist-finals":       { "total": 689, "automated": 689, "manual": 0 },
+    "nist-drafts":       { "total": 95, "automated": 95, "manual": 0 },
     "nist-oscal":        { "total": 24,  "automated": 24,  "manual": 0 },
     "nist-privacy":      { "total": 1, "automated": 1, "manual": 0 },
     "fedramp":           { "total": 35, "automated": 35, "manual": 0 },

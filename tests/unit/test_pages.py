@@ -517,3 +517,45 @@ def test_machine_readable_file_saved_earlier_is_moved_with_its_record(tmp_path):
     assert state.entry(old) is None
     assert state.entry(new)["url"] == "https://example.gov/rules.json"
     assert state.is_fresh(new, "https://example.gov/rules.json")
+
+
+# --- NIST publication list -------------------------------------------------------
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "path,label",
+    [
+        ("sp/800/53/r5/upd1/final", "SP 800"),
+        ("sp/1800/35/final", "SP 1800"),
+        ("sp/500/268/v1/final", "SP 500"),
+        ("sp/250/ipd", "SP (other)"),
+        ("fips/140-3/final", "FIPS"),
+        ("ir/8286/r1/final", "NIST IR"),
+        ("cswp/29/final", "CSWP"),
+        ("pd/123/final", "Project descriptions"),
+        ("vts/200-1/final", "VTS"),
+    ],
+)
+def test_nist_series_label(path, label):
+    from regretriever.downloaders.nist import series_label
+
+    assert series_label(f"https://csrc.nist.gov/pubs/{path}") == label
+
+
+@pytest.mark.unit
+def test_nist_title_from_page():
+    from regretriever.downloaders.nist import parse_title
+
+    page = "<html><head><title>\n SP 800-53 Rev. 5, Security &amp; Privacy Controls | CSRC</title>"
+    assert parse_title(page) == "SP 800-53 Rev. 5, Security & Privacy Controls"
+    assert parse_title("<html></html>") is None
+
+
+@pytest.mark.unit
+def test_bundled_nist_lists_are_grouped_and_https():
+    cat = load_catalog()
+    for key in ("nist-finals", "nist-drafts"):
+        docs = cat.framework(key).documents
+        assert len(docs) > 50
+        assert all(d.section and d.page and d.url.startswith("https://") for d in docs)

@@ -50,6 +50,7 @@ CORE: list[tuple[str, str, str]] = [
 class Document:
     title: str
     filename: str
+    section: str = ""  # grouping within a framework, e.g. a NIST series ("SP 800")
 
 
 @dataclass
@@ -74,7 +75,10 @@ def frameworks(online: bool = False) -> list[Framework]:
     for group, key, label in CORE:
         svc = SERVICES_BY_KEY[key]
         try:
-            docs = [Document(d.title, d.filename) for d in catalog.framework(key).documents]
+            docs = [
+                Document(d.title, d.filename, d.section or "")
+                for d in catalog.framework(key).documents
+            ]
         except CatalogError:
             docs = []
         entry = manifest.frameworks.get(key)

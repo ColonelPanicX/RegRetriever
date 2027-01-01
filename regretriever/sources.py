@@ -94,9 +94,16 @@ def build_rows(
         docs: tuple[DocumentEntry, ...] = source.documents if source else ()
         listed: set[str] = set()
 
+        prefix = f"{PurePosixPath(fw.subdir).as_posix()}/"
+        # Where each file name is recorded in this framework's folder (some frameworks
+        # sort files into subfolders, e.g. NIST by series).
+        recorded = {
+            PurePosixPath(rel).name.lower(): rel for rel in entries if rel.startswith(prefix)
+        }
         for doc in docs:
-            path = destination(folder / fw.subdir, doc.filename, move=False)
-            rel = path.relative_to(folder).as_posix()
+            default = destination(folder / fw.subdir, doc.filename, move=False)
+            rel = recorded.get(doc.filename.lower()) or default.relative_to(folder).as_posix()
+            path = folder / rel
             listed.add(rel.lower())
             record = entries.get(rel) or {}
             present = path.is_file()
@@ -109,7 +116,7 @@ def build_rows(
                     "On this PC": "Yes" if present else "No",
                     "Downloaded": _day(record.get("recorded_at", "")) if present else "",
                     "Source URL": record.get("url") or _public_url(fw.key, doc.url),
-                    "Source page": source_page,
+                    "Source page": doc.page or source_page,
                     "Publisher": publisher,
                     "Converted": record.get("converted", "") if present else "",
                     "SHA-256": record.get("sha256", "") if present else "",
@@ -117,7 +124,6 @@ def build_rows(
                 }
             )
 
-        prefix = f"{PurePosixPath(fw.subdir).as_posix()}/"
         for rel, record in sorted(entries.items()):
             if not rel.startswith(prefix) or rel.lower() in listed:
                 continue
