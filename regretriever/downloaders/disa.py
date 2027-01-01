@@ -127,7 +127,6 @@ def run(
             status = dry_run_status(dest, doc.url, force, state)
             (result.skipped if status == "skipped" else result.downloaded).append(doc.filename)
             continue
-        progress.status(f"Downloading {doc.filename}")
         ok, msg, used = download_document(
             session, doc, dest, force=force, referer=source.source_page, state=state
         )

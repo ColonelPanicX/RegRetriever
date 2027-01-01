@@ -278,7 +278,8 @@ def _run(
     with concurrent.futures.ThreadPoolExecutor(max_workers=DETAIL_WORKERS) as ex:
         progress.status(f"Reading {len(detail_urls)} NIST publication pages")
         futures = {ex.submit(_fetch, session, url, DETAIL_RATE_DELAY): url for url in detail_urls}
-        for future in concurrent.futures.as_completed(futures):
+        for number, future in enumerate(concurrent.futures.as_completed(futures), 1):
+            progress.reading(number, len(detail_urls))
             if progress.is_cancelled():
                 for pending in futures:
                     pending.cancel()

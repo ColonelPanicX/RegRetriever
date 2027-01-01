@@ -69,6 +69,10 @@ def browser_headers(referer: Optional[str] = None) -> dict[str, str]:
     return headers
 
 
+def _host(url: str) -> str:
+    return urlsplit(url).netloc or url
+
+
 def _site_root(url: str) -> str:
     parts = urlsplit(url)
     return f"{parts.scheme}://{parts.netloc}/"
@@ -115,7 +119,16 @@ def fetch(
     last = "no attempt made"
     last_status: Optional[int] = None
 
+    def wait_to_retry(seconds: float, why: str) -> None:
+        progress.activity(
+            f"{_host(url)} {why}. Trying again in {seconds:.0f} s "
+            f"(try {attempt + 2} of {REQUEST_RETRIES})",
+            notable=True,
+        )
+        time.sleep(seconds)
+
     for attempt in range(REQUEST_RETRIES):
+        progress.activity(f"Connecting to {_host(url)}")
         try:
             resp = http.request(
                 method,
@@ -128,7 +141,7 @@ def fetch(
         except requests.RequestException as exc:
             last, last_status = f"{type(exc).__name__}: {exc}", None
             if attempt < REQUEST_RETRIES - 1:
-                time.sleep(_retry_wait(attempt))
+                wait_to_retry(_retry_wait(attempt), "did not answer")
             continue
 
         if 200 <= resp.status_code < 300:
@@ -144,7 +157,7 @@ def fetch(
         if resp.status_code not in RETRYABLE_STATUS:
             break
         if attempt < REQUEST_RETRIES - 1:
-            time.sleep(_retry_wait(attempt, resp))
+            wait_to_retry(_retry_wait(attempt, resp), f"is busy (HTTP {resp.status_code})")
 
     retried = last_status is None or last_status in RETRYABLE_STATUS
     attempts = f" after {REQUEST_RETRIES} attempts" if retried else ""
@@ -243,6 +256,13 @@ def is_current(dest: Path, url: str, force: bool, state: Optional["StateFile"]) 
     return dest.exists() and dest.stat().st_size > 0
 
 
+def _content_length(resp: requests.Response) -> int:
+    """The size the site announced, or 0. A compressed reply's size is not the file's."""
+    headers = getattr(resp, "headers", {})
+    length = headers.get("Content-Length", "")
+    return int(length) if length.isdigit() and not headers.get("Content-Encoding") else 0
+
+
 def _http_download(
     session: Optional[requests.Session],
     url: str,
@@ -263,10 +283,14 @@ def _http_download(
         with fetch(
             session, url, referer=referer, headers=headers, timeout=timeout, stream=True
         ) as resp:
+            size, received = _content_length(resp), 0
             with part.open("wb") as fh:
                 for chunk in resp.iter_content(chunk_size=65536):
                     if chunk:
                         fh.write(chunk)
+                        received += len(chunk)
+                        progress.transfer(dest.name, received, size)
+            progress.transfer(dest.name, received, received, final=True)
         _check_content(part, url, dest.name)
         os.replace(part, dest)
     except requests.RequestException as exc:
@@ -307,6 +331,10 @@ def download_file(
             return False, http_msg
         if not playwright_available():
             return False, f"{http_msg} (browser fallback not installed)"
+        progress.activity(
+            f"{_host(url)} refused the direct download. Trying through your browser",
+            notable=True,
+        )
         ok, msg = playwright_navigate_file(url, dest, force=True, referer=referer, state=state)
         if not ok and NO_BROWSER in msg:
             return False, f"{http_msg} ({NO_BROWSER} for the browser fallback)"
@@ -397,6 +425,7 @@ class BrowserUnavailable(RuntimeError):
 
 def launch_browser(p: Any) -> Any:
     """Start a headless browser from a Playwright handle, trying each of BROWSER_CHANNELS."""
+    progress.activity("Starting the browser in the background")
     for channel in BROWSER_CHANNELS:
         kwargs = {"channel": channel} if channel else {}
         try:
@@ -523,6 +552,7 @@ def _browser_fetch(url: str, filename: str, referer: Optional[str]) -> bytes:
             accept_downloads=True,
             extra_http_headers={"Referer": referer} if referer else {},
         )
+        progress.activity(f"Downloading {filename} through the browser from {_host(url)}")
         try:
             page = ctx.new_page()
             downloads: list[Any] = []
@@ -577,6 +607,7 @@ def playwright_navigate_file(
     dest.parent.mkdir(parents=True, exist_ok=True)
     part = dest.with_name(dest.name + ".part")
     part.write_bytes(content)
+    progress.transfer(dest.name, len(content), len(content), final=True)
     try:
         _check_content(part, url, dest.name)
     except FetchError as exc:

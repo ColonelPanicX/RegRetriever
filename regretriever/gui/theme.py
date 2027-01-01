@@ -139,6 +139,8 @@ QLabel#number {{ font-size: 28px; font-weight: 700; }}
 QLabel#brand {{ font-size: 18px; font-weight: 700; }}
 QLabel#path {{ background: {c.window}; border-radius: 6px; padding: 7px 8px; font-size: 12px; }}
 QLabel#now {{ background: {c.panel}; border-radius: 6px; padding: 8px 10px; font-size: 13px; }}
+QPlainTextEdit#log {{ background: {c.panel}; border: none; border-radius: 8px; padding: 6px;
+                      font-size: 12px; color: {c.muted}; }}
 QLabel#badge {{ border-radius: 22px; font-size: 22px; font-weight: 700; }}
 QListWidget#nav {{ background: transparent; border: none; outline: 0; font-size: 14px; }}
 QListWidget#nav::item {{ color: {c.muted}; padding: 9px 12px; margin: 2px 0;
