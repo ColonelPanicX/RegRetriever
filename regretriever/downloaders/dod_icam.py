@@ -1,7 +1,8 @@
-"""DoD Identity, Credential, and Access Management (ICAM) downloader.
+"""DoD identity, credential and access management (ICAM).
 
-All documents sourced from dowcio.war.gov — direct PDF links,
-no WAF restrictions, no CAC required.
+Source: the DoD CIO library (see dod_cio.py). ICAM strategy, reference design, guides and
+memos; the multi-factor authentication and mobile PKI memos; DoDI 8520.02 (PKI), 8520.03
+(identity authentication) and 8520.04 (access management).
 """
 
 from __future__ import annotations
@@ -9,50 +10,21 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING, Optional
 
-import requests
+from .base import DownloadResult
+from .dod_cio import capture, issuance_name, library_name
 
 if TYPE_CHECKING:
     from regretriever.state import StateFile
 
-from .base import DownloadResult, download_file
+CATALOG_KEY = "dod-icam"
+ISSUANCES = frozenset({"852002p.pdf", "852003p.pdf", "852004p.pdf"})
 
-SOURCE_URL = "https://dowcio.war.gov/Library/"
 
-# Date these URLs were last manually verified.
-KNOWN_DOCS_VERIFIED = "2026-03-31"
-
-BASE = "https://dowcio.war.gov"
-
-KNOWN_DOCS: list[tuple[str, str]] = [
-    (
-        "DoD-Enterprise-ICAM-Reference-Design.pdf",
-        BASE + "/Portals/0/Documents/Cyber/DoD_Enterprise_ICAM_Reference_Design.pdf",
-    ),
-    (
-        "DoD-CIO-ICAM-Placemat.pdf",
-        BASE + "/Portals/0/Documents/Cyber/DoD_CIO_ICAM_Placemat.pdf",
-    ),
-    (
-        "DoD-ICAM-Workflow-Implementation-Guide.pdf",
-        BASE + "/Portals/0/Documents/Library/ICAMWorkflowImplementationGuide.pdf",
-    ),
-    (
-        "DoD-ICAM-Federation-Framework.pdf",
-        BASE + "/Portals/0/Documents/Cyber/ICAM-FederationFramework.pdf",
-    ),
-    (
-        "DoD-ICAM-Strategy.pdf",
-        BASE + "/Portals/0/Documents/Cyber/ICAM_Strategy.pdf",
-    ),
-    (
-        "DoD-ICAM-Memo-Accelerating-Adoption.pdf",
-        BASE + "/Portals/0/Documents/Library/AcceleratingAdoptionICAM.pdf",
-    ),
-    (
-        "DoD-ICAM-Memo-SAAR-Workflows.pdf",
-        BASE + "/Portals/0/Documents/Library/CISOMemo-SAARICAMWorkflows.pdf",
-    ),
-]
+def keep(url: str, _text: str) -> bool:
+    if issuance_name(url) in ISSUANCES:
+        return True
+    name = library_name(url) or ""
+    return "icam" in name or "mobilepki" in name or name.startswith("mfa-")
 
 
 def run(
@@ -61,29 +33,4 @@ def run(
     force: bool = False,
     state: Optional["StateFile"] = None,
 ) -> DownloadResult:
-    dest = output_dir / "dod-icam"
-    result = DownloadResult(framework="dod-icam")
-
-    if dry_run:
-        for filename, _url in KNOWN_DOCS:
-            target = dest / filename
-            if not force and target.exists() and target.stat().st_size > 0:
-                result.skipped.append(filename)
-            else:
-                result.downloaded.append(filename)
-        return result
-
-    dest.mkdir(parents=True, exist_ok=True)
-    session = requests.Session()
-
-    for filename, url in KNOWN_DOCS:
-        target = dest / filename
-        ok, msg = download_file(session, url, target, force=force, state=state)
-        if msg == "skipped":
-            result.skipped.append(filename)
-        elif ok:
-            result.downloaded.append(filename)
-        else:
-            result.errors.append((filename, msg))
-
-    return result
+    return capture(CATALOG_KEY, keep, output_dir, dry_run=dry_run, force=force, state=state)

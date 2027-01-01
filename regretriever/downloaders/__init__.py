@@ -134,7 +134,7 @@ SERVICES: list[ServiceDef] = [
     ),
     ServiceDef(
         "dod-zt",
-        "DoD Zero Trust & Directives",
+        "DoD Zero Trust and core cybersecurity policy",
         dod_zt.run,
         "dod-zt",
         "DoD / Defense",
@@ -142,15 +142,21 @@ SERVICES: list[ServiceDef] = [
     ),
     ServiceDef(
         "dod-devsecops",
-        "DoD DevSecOps & cATO",
+        "DoD DevSecOps and continuous ATO",
         dod_devsecops.run,
         "dod-devsecops",
         "DoD / Defense",
     ),
-    ServiceDef("dod-icam", "DoD ICAM", dod_icam.run, "dod-icam", "DoD / Defense"),
+    ServiceDef(
+        "dod-icam",
+        "DoD Identity and access management (ICAM)",
+        dod_icam.run,
+        "dod-icam",
+        "DoD / Defense",
+    ),
     ServiceDef(
         "dod-8140",
-        "DoD 8140 Cyberspace Workforce",
+        "DoD 8140 cyber workforce",
         dod_8140.run,
         "dod-8140",
         "DoD / Defense",

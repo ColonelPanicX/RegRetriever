@@ -1,7 +1,8 @@
-"""DoD DevSecOps and Continuous ATO (cATO) downloader.
+"""DoD DevSecOps and continuous authorization to operate (cATO).
 
-All documents sourced from dowcio.war.gov/Library/ — direct PDF links,
-no WAF restrictions, no CAC required.
+Source: the DoD CIO library (see dod_cio.py). Fundamentals, guidebooks, playbook, reference
+designs (two are published as drafts) and the cATO memo, criteria and implementation guide.
+The library links the cATO memo twice; the signed and cleared copy is kept.
 """
 
 from __future__ import annotations
@@ -9,64 +10,29 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING, Optional
 
-import requests
+from .base import DownloadResult
+from .dod_cio import capture, library_name
 
 if TYPE_CHECKING:
     from regretriever.state import StateFile
 
-from .base import DownloadResult, download_file
+CATALOG_KEY = "dod-devsecops"
 
-SOURCE_URL = "https://dowcio.war.gov/Library/"
 
-# Date these URLs were last manually verified.
-KNOWN_DOCS_VERIFIED = "2026-03-31"
-
-BASE = "https://dowcio.war.gov"
-
-KNOWN_DOCS: list[tuple[str, str]] = [
-    (
-        "DoD-DevSecOps-Fundamentals-v2.5.pdf",
-        BASE + "/Portals/0/Documents/Library/DoD Enterprise DevSecOps Fundamentals v2.5.pdf",
-    ),
-    (
-        "DoD-DevSecOps-Activities-Tools-Guidebook.pdf",
-        BASE + "/Portals/0/Documents/Library/DevSecOpsActivitesToolsGuidebook.pdf",
-    ),
-    (
-        "DoD-DevSecOps-Playbook.pdf",
-        BASE + "/Portals/0/Documents/Library/DevSecOps Playbook_DoD-CIO_20211019.pdf",
-    ),
-    (
-        "DoD-State-of-DevSecOps-Report.pdf",
-        BASE + "/Portals/0/Documents/Library/DevSecOpsStateOf.pdf",
-    ),
-    (
-        "DoD-DevSecOps-Reference-Design-CNCF-Kubernetes.pdf",
-        BASE + "/Portals/0/Documents/Library/"
-        "DoD Enterprise DevSecOps Reference Design - CNCF Kubernetes w-DD1910_cleared_20211022.pdf",
-    ),
-    (
-        "DoD-DevSecOps-Reference-Design-CNCF-Multi-Cluster-Kubernetes.pdf",
-        BASE + "/Portals/0/Documents/Library/DoDReferenceDesign-CNCFMulti-ClusterKubernetes.pdf",
-    ),
-    (
-        "DoD-cATO-Memo-20220204.pdf",
-        BASE + "/Portals/0/Documents/Library/20220204-cATO-memo.PDF",
-    ),
-    (
-        "DoD-cATO-Memo-Signed-Cleared.pdf",
-        BASE + "/Portals/0/Documents/Library/20220204-cATO-memo-Signed-Cleared.pdf",
-    ),
-    (
-        "DoD-cATO-Evaluation-Criteria.pdf",
-        BASE + "/Portals/0/Documents/Library/cATO-EvaluationCriteria.pdf"
-        "?ver=A8tLIfPjmp3RpemU6JOhJw%3d%3d",
-    ),
-    (
-        "DoD-Continuous-Authorization-Implementation-Guide.pdf",
-        BASE + "/Portals/0/Documents/Library/DoDCIO-ContinuousAuthorizationImplementationGuide.pdf",
-    ),
-]
+def keep(url: str, _text: str) -> bool:
+    name = library_name(url) or ""
+    if name == "20220204-cato-memo.pdf":  # the same memo as ...-signed-cleared.pdf
+        return False
+    return any(
+        word in name
+        for word in (
+            "devsecops",
+            "cato",
+            "continuousauthorization",
+            "dodreferencedesign-cncf",
+            "dodrefdesigncloudgithub",
+        )
+    )
 
 
 def run(
@@ -75,29 +41,4 @@ def run(
     force: bool = False,
     state: Optional["StateFile"] = None,
 ) -> DownloadResult:
-    dest = output_dir / "dod-devsecops"
-    result = DownloadResult(framework="dod-devsecops")
-
-    if dry_run:
-        for filename, _url in KNOWN_DOCS:
-            target = dest / filename
-            if not force and target.exists() and target.stat().st_size > 0:
-                result.skipped.append(filename)
-            else:
-                result.downloaded.append(filename)
-        return result
-
-    dest.mkdir(parents=True, exist_ok=True)
-    session = requests.Session()
-
-    for filename, url in KNOWN_DOCS:
-        target = dest / filename
-        ok, msg = download_file(session, url, target, force=force, state=state)
-        if msg == "skipped":
-            result.skipped.append(filename)
-        elif ok:
-            result.downloaded.append(filename)
-        else:
-            result.errors.append((filename, msg))
-
-    return result
+    return capture(CATALOG_KEY, keep, output_dir, dry_run=dry_run, force=force, state=state)
