@@ -28,7 +28,7 @@ you the source material and tells you where it came from. It does not judge comp
   the results straight away, with an Open folder button for each framework; failures are
   explained in plain English and stay ticked for a one-click retry. Dark, light or system
   appearance, and full keyboard and screen reader support.
-- **Twelve frameworks**, each rebuilt and checked against the live publisher sites since
+- **Thirteen frameworks**, each rebuilt and checked against the live publisher sites since
   December 2026 (see the table below). A full run is roughly 900 files and 3 GB, most of
   it the DISA STIG library.
 - **Reliable downloads.** Retries with backoff on rate limits and server errors, a headless
@@ -57,6 +57,7 @@ you the source material and tells you where it came from. It does not judge comp
 | CISA | Emergency Directives (active) | cisa.gov |
 | CISA | Known Exploited Vulnerabilities catalog | cisa.gov |
 | CISA | Zero Trust Maturity Model | cisa.gov |
+| Threat Intel | MITRE ATT&CK: Enterprise, ICS and Mobile (STIX data and spreadsheets), philosophy papers | attack.mitre.org, github.com |
 
 Notes:
 
@@ -69,6 +70,9 @@ Notes:
 - **DoD Cloud Computing SRG:** one ZIP, as DISA publishes it, with the Cloud Service
   Provider SRG, the Mission Owner overview and STIGs, and the revision history. A new
   release replaces the old one. DISA's blank request forms are left out.
+- **MITRE ATT&CK:** about 75 MB, most of it the Enterprise STIX file. A new ATT&CK version
+  replaces the old one. © The MITRE Corporation, used under its
+  [terms of use](https://attack.mitre.org/resources/legal-and-branding/terms-of-use/).
 
 ## Roadmap
 
@@ -77,7 +81,7 @@ decided.
 
 ### More frameworks
 
-The code base still contains older downloaders for 25 more frameworks. Each one will
+The code base still contains older downloaders for 24 more frameworks. Each one will
 be re-checked against its live site and moved to the source catalog before the app offers
 it. Planned order:
 

@@ -182,7 +182,7 @@ SERVICES: list[ServiceDef] = [
     # ── Threat Intel ──────────────────────────────────────────────────────────
     ServiceDef(
         "mitre-attack",
-        "MITRE ATT&CK (STIX 2.1)",
+        "MITRE ATT&CK",
         mitre_attack.run,
         "mitre-attack",
         "Threat Intel",

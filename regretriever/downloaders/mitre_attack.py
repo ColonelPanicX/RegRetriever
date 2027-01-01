@@ -1,110 +1,124 @@
-"""MITRE ATT&CK downloader.
+"""MITRE ATT&CK: the Enterprise, ICS and Mobile knowledge bases and the philosophy papers.
 
-Downloads STIX 2.1 JSON for Enterprise ATT&CK, ICS ATT&CK, and Mobile ATT&CK
-from the mitre-attack/attack-stix-data GitHub repository releases.
+Sources (surveyed 01.01.2027, ATT&CK v20.2), all plain HTTP:
 
-Uses the GitHub Releases API to discover the latest tagged release and download
-its assets. Set the GITHUB_TOKEN environment variable to raise the
-unauthenticated API rate limit from 60 to 5,000 requests/hour.
+1. STIX 2.1 data: index.json in the mitre-attack/attack-stix-data repository names the
+   current version and file of each domain. Read straight from the repository, so GitHub's
+   API rate limit does not apply. The release asset of the same version is the mirror.
+2. Spreadsheets: the ATT&CK Data & Tools page links one full workbook per domain, built
+   by MITRE from the STIX data. Its one-topic workbooks (groups, software, ...) repeat
+   sheets of the full one and are skipped.
+3. Papers: the Resources page links the ATT&CK philosophy paper and its ICS extension.
 
-Note: ATT&CK STIX files are large (50–200 MB combined). State tracking is used
-to skip re-downloading files that have not changed since the last sync.
+Addresses name the version. Files are saved under fixed names, so a new ATT&CK version
+replaces the old one. MITRE's terms of use license ATT&CK royalty-free for research,
+development and commercial use, with its copyright notice kept.
 """
 
 from __future__ import annotations
 
-import os
+import json
+import re
+from dataclasses import replace
 from pathlib import Path
 from typing import TYPE_CHECKING, Optional
+from urllib.parse import urljoin, urlparse
 
-import requests
+from regretriever.catalog import DocumentEntry
+
+from .base import DownloadResult, FetchError, fetch_page, fetch_text
+from .pages import Listing, run_page_capture
 
 if TYPE_CHECKING:
     from regretriever.state import StateFile
 
-from .base import (
-    REQUEST_TIMEOUT,
-    USER_AGENT,
-    DownloadResult,
-    download_file,
+CATALOG_KEY = "mitre-attack"
+SUBDIR = "mitre-attack"
+STIX_INDEX = "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/index.json"
+STIX_RELEASES = "https://github.com/mitre-attack/attack-stix-data/releases/download"
+TOOLS_PAGE = "https://attack.mitre.org/resources/attack-data-and-tools/"
+DOMAINS = ("enterprise", "ics", "mobile")
+
+_STIX_FILE = re.compile(r"/(enterprise|ics|mobile)-attack-[\d.]+\.json$")
+_WORKBOOK = re.compile(
+    r"href=\"([^\"]+/(enterprise|ics|mobile)-attack-v(\d+(?:\.\d+)*)\.xlsx)\"", re.I
 )
 
-RELEASES_API_URL = "https://api.github.com/repos/mitre-attack/attack-stix-data/releases/latest"
-SOURCE_URL = "https://github.com/mitre-attack/attack-stix-data"
 
-# File extensions to download from release assets
-DOWNLOAD_EXTENSIONS = {".json"}
-
-# Date the KNOWN_DOCS list was last manually verified against the latest release
-KNOWN_DOCS_VERIFIED = "2026-03-02"
-
-# Curated fallback — used if the GitHub API is unavailable.
-# Pinned to v18.1 (November 2025). Update when a new ATT&CK version is released.
-# (filename, url)
-KNOWN_DOCS: list[tuple[str, str]] = [
-    (
-        "enterprise-attack.json",
-        "https://github.com/mitre-attack/attack-stix-data/releases/download/v18.1/enterprise-attack.json",
-    ),
-    (
-        "ics-attack.json",
-        "https://github.com/mitre-attack/attack-stix-data/releases/download/v18.1/ics-attack.json",
-    ),
-    (
-        "mobile-attack.json",
-        "https://github.com/mitre-attack/attack-stix-data/releases/download/v18.1/mobile-attack.json",
-    ),
-]
+def keep(url: str, _text: str) -> bool:
+    """The philosophy papers on the Resources page."""
+    parts = urlparse(url)
+    path = parts.path.lower()
+    return (
+        parts.netloc.lower() == "attack.mitre.org"
+        and path.endswith(".pdf")
+        and "philosophy" in path
+    )
 
 
-# ---------------------------------------------------------------------------
-# GitHub API helpers
-# ---------------------------------------------------------------------------
+def _version(text: str) -> tuple[int, ...]:
+    return tuple(int(n) for n in re.findall(r"\d+", text))
 
 
-def _api_headers() -> dict[str, str]:
-    headers = {"User-Agent": USER_AGENT, "Accept": "application/vnd.github+json"}
-    token = os.environ.get("GITHUB_TOKEN")
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-    return headers
+def stix_urls(index: str) -> dict[str, tuple[str, str]]:
+    """``{domain: (url, version)}`` for the newest version of each domain in index.json."""
+    found: dict[str, tuple[str, str]] = {}
+    for collection in json.loads(index)["collections"]:
+        newest = max(collection["versions"], key=lambda v: _version(v["version"]))
+        match = _STIX_FILE.search(newest["url"])
+        if match:
+            found[match[1]] = (newest["url"], newest["version"])
+    return found
 
 
-def _fetch_latest_assets() -> list[tuple[str, str]]:
-    """Return (filename, download_url) for all STIX JSON release assets.
+def workbook_urls(html: str) -> dict[str, str]:
+    """``{domain: url}`` for the newest full workbook of each domain on the tools page."""
+    found: dict[str, tuple[tuple[int, ...], str]] = {}
+    for href, domain, version in _WORKBOOK.findall(html):
+        candidate = (_version(version), urljoin(TOOLS_PAGE, href))
+        found[domain.lower()] = max(found.get(domain.lower(), candidate), candidate)
+    return {domain: url for domain, (_v, url) in found.items()}
 
-    Raises RuntimeError on API errors.
-    """
+
+def read_listing(catalog_docs: tuple[DocumentEntry, ...]) -> Listing:
+    """The current address of each data file, over the catalog's last known one."""
+    current: dict[str, tuple[str, tuple[str, ...]]] = {}  # file name -> (url, mirrors)
+    problems: list[str] = []
     try:
-        resp = requests.get(RELEASES_API_URL, headers=_api_headers(), timeout=REQUEST_TIMEOUT)
-    except requests.RequestException as exc:
-        raise RuntimeError(f"GitHub API request failed: {exc}") from exc
+        for domain, (url, version) in stix_urls(fetch_text(None, STIX_INDEX)).items():
+            name = f"{domain}-attack.json"
+            current[name] = (url, (f"{STIX_RELEASES}/v{version}/{name}",))
+    except (FetchError, ValueError, KeyError, TypeError) as exc:
+        problems.append(f"{STIX_INDEX}: {exc}")
+    try:
+        html, _final = fetch_page(None, TOOLS_PAGE)
+        for domain, url in workbook_urls(html).items():
+            current[f"{domain}-attack.xlsx"] = (url, ())
+    except FetchError as exc:
+        problems.append(f"{TOOLS_PAGE}: {exc}")
 
-    if resp.status_code == 403:
-        raise RuntimeError(
-            "GitHub API rate-limited. "
-            "Set GITHUB_TOKEN env var to increase the unauthenticated limit."
+    owned = frozenset(f"{d}-attack{ext}" for d in DOMAINS for ext in (".json", ".xlsx"))
+    missing = sorted(owned - set(current))
+    notice = ""
+    if missing:
+        why = f" ({'; '.join(problems)})" if problems else ""
+        notice = (
+            f"Could not find the current ATT&CK version of {', '.join(missing)}, so the "
+            f"source catalog's address was used. A newer version may exist.{why}"
         )
-    if resp.status_code != 200:
-        raise RuntimeError(
-            f"GitHub API returned {resp.status_code} for mitre-attack/attack-stix-data"
-        )
-
-    data = resp.json()
-    tag = data.get("tag_name", "unknown")
-    assets = [
-        (asset["name"], asset["browser_download_url"])
-        for asset in data.get("assets", [])
-        if Path(asset["name"]).suffix.lower() in DOWNLOAD_EXTENSIONS
-    ]
-    if not assets:
-        raise RuntimeError(f"No JSON assets found in release {tag}")
-    return assets
-
-
-# ---------------------------------------------------------------------------
-# Entry point
-# ---------------------------------------------------------------------------
+    return Listing(
+        documents=tuple(
+            (
+                replace(d, url=current[d.filename][0], mirrors=current[d.filename][1])
+                if d.filename in current
+                else d
+            )
+            for d in catalog_docs
+        ),
+        names=owned,
+        live=frozenset(current),
+        notice=notice,
+    )
 
 
 def run(
@@ -113,46 +127,13 @@ def run(
     force: bool = False,
     state: Optional["StateFile"] = None,
 ) -> DownloadResult:
-    dest = output_dir / "mitre-attack"
-    result = DownloadResult(framework="mitre-attack")
-
-    docs: list[tuple[str, str]]
-    used_known = False
-    try:
-        docs = _fetch_latest_assets()
-    except RuntimeError as exc:
-        result.notices.append(
-            f"GitHub API unavailable ({exc}) — using curated fallback list "
-            f"(last verified {KNOWN_DOCS_VERIFIED}, pinned to v18.1)."
-        )
-        docs = KNOWN_DOCS
-        used_known = True
-
-    if dry_run:
-        for filename, _url in docs:
-            target = dest / filename
-            if not force and target.exists() and target.stat().st_size > 0:
-                result.skipped.append(filename)
-            else:
-                result.downloaded.append(filename)
-        return result
-
-    dest.mkdir(parents=True, exist_ok=True)
-    print("  [i] ATT&CK STIX files are large (50–200 MB). Download may take several minutes.")
-    session = requests.Session()
-
-    for filename, url in docs:
-        target = dest / filename
-        # Large files: use a generous timeout via the session directly
-        ok, msg = download_file(session, url, target, force=force, state=state)
-        if msg == "skipped":
-            result.skipped.append(filename)
-        elif ok:
-            result.downloaded.append(filename)
-        else:
-            if used_known:
-                result.errors.append((filename, msg))
-            else:
-                result.errors.append((filename, f"{msg} ({url})"))
-
-    return result
+    return run_page_capture(
+        CATALOG_KEY,
+        output_dir,
+        SUBDIR,
+        keep,
+        read_listing=read_listing,
+        dry_run=dry_run,
+        force=force,
+        state=state,
+    )

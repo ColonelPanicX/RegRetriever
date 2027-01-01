@@ -11354,6 +11354,131 @@
           "section": "DoD CIO"
         }
       ]
+    },
+    "mitre-attack": {
+      "publisher": "The MITRE Corporation",
+      "source_page": "https://attack.mitre.org/resources/",
+      "discovery": "scrape",
+      "documents": [
+        {
+          "id": "mitre-attack/attack_design_and_philosophy_march_2020",
+          "title": "MITRE ATT&CK: Design and Philosophy",
+          "filename": "ATTACK_Design_and_Philosophy_March_2020.pdf",
+          "url": "https://attack.mitre.org/docs/ATTACK_Design_and_Philosophy_March_2020.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "methodology"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "mitre-attack/attack_for_ics_philosophy_march_2020",
+          "title": "MITRE ATT&CK for Industrial Control Systems: Design and Philosophy",
+          "filename": "ATTACK_for_ICS_Philosophy_March_2020.pdf",
+          "url": "https://attack.mitre.org/docs/ATTACK_for_ICS_Philosophy_March_2020.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "methodology",
+            "ics"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "mitre-attack/enterprise-xlsx",
+          "title": "Enterprise ATT&CK (Excel)",
+          "filename": "enterprise-attack.xlsx",
+          "url": "https://attack.mitre.org/docs/attack-excel-files/v20.2/enterprise-attack/enterprise-attack-v20.2.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "techniques",
+            "tactics",
+            "mitigations"
+          ],
+          "verified": "2027-01-01",
+          "section": "Spreadsheets"
+        },
+        {
+          "id": "mitre-attack/ics-xlsx",
+          "title": "ICS ATT&CK (Excel)",
+          "filename": "ics-attack.xlsx",
+          "url": "https://attack.mitre.org/docs/attack-excel-files/v20.2/ics-attack/ics-attack-v20.2.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "techniques",
+            "tactics",
+            "mitigations"
+          ],
+          "verified": "2027-01-01",
+          "section": "Spreadsheets"
+        },
+        {
+          "id": "mitre-attack/mobile-xlsx",
+          "title": "Mobile ATT&CK (Excel)",
+          "filename": "mobile-attack.xlsx",
+          "url": "https://attack.mitre.org/docs/attack-excel-files/v20.2/mobile-attack/mobile-attack-v20.2.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "techniques",
+            "tactics",
+            "mitigations"
+          ],
+          "verified": "2027-01-01",
+          "section": "Spreadsheets"
+        },
+        {
+          "id": "mitre-attack/enterprise-stix",
+          "title": "Enterprise ATT&CK (STIX 2.1 JSON)",
+          "filename": "enterprise-attack.json",
+          "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-20.2.json",
+          "mirrors": [
+            "https://github.com/mitre-attack/attack-stix-data/releases/download/v20.2/enterprise-attack.json"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "stix",
+            "techniques"
+          ],
+          "verified": "2027-01-01",
+          "section": "STIX data"
+        },
+        {
+          "id": "mitre-attack/ics-stix",
+          "title": "ICS ATT&CK (STIX 2.1 JSON)",
+          "filename": "ics-attack.json",
+          "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/ics-attack/ics-attack-20.2.json",
+          "mirrors": [
+            "https://github.com/mitre-attack/attack-stix-data/releases/download/v20.2/ics-attack.json"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "stix",
+            "techniques"
+          ],
+          "verified": "2027-01-01",
+          "section": "STIX data"
+        },
+        {
+          "id": "mitre-attack/mobile-stix",
+          "title": "Mobile ATT&CK (STIX 2.1 JSON)",
+          "filename": "mobile-attack.json",
+          "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/mobile-attack/mobile-attack-20.2.json",
+          "mirrors": [
+            "https://github.com/mitre-attack/attack-stix-data/releases/download/v20.2/mobile-attack.json"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "stix",
+            "techniques"
+          ],
+          "verified": "2027-01-01",
+          "section": "STIX data"
+        }
+      ]
     }
   }
 }

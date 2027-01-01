@@ -44,6 +44,7 @@ CORE: list[tuple[str, str, str]] = [
     ("CISA", "cisa-ed", "Emergency Directives"),
     ("CISA", "cisa-kev", "Known Exploited Vulnerabilities"),
     ("CISA", "cisa-zt", "Zero Trust Maturity Model"),
+    ("Threat Intel", "mitre-attack", "MITRE ATT&CK"),
 ]
 
 
