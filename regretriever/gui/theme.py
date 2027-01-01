@@ -11,7 +11,7 @@ from PySide6.QtGui import QColor, QFont, QGuiApplication, QPalette, QPixmap
 from PySide6.QtWidgets import QApplication
 
 ASSETS = Path(__file__).resolve().parent / "assets"
-ICON = ASSETS / "regretriever.ico"  # the dog: a simple drawing up to 40 px, detailed from 48
+ICON = ASSETS / "regretriever.ico"  # the dog, 16 to 256 px
 
 
 @dataclass(frozen=True)
