@@ -1,0 +1,19 @@
+RegRetriever is licensed under the Apache License 2.0 (see LICENSE).
+
+The desktop app bundles the following third-party software.
+
+Qt for Python (PySide6 and Shiboken6)
+  Copyright (C) The Qt Company Ltd.
+  Used under the GNU Lesser General Public License version 3 (LGPL-3.0);
+  the license texts are in the licenses folder next to this file
+  (LGPL-3.0.txt, and GPL-3.0.txt, which it builds on).
+  Version: see the PySide6 version in the "Qt version" line below.
+  Source code: https://code.qt.io/cgit/pyside/pyside-setup.git/ and
+  https://download.qt.io/official_releases/QtForPython/
+  The Qt libraries are shipped as separate files in the app folder (_internal\PySide6).
+  You may replace them with your own build of the same Qt version.
+
+Playwright for Python - Apache License 2.0 - https://github.com/microsoft/playwright-python
+Requests - Apache License 2.0 - https://github.com/psf/requests
+Beautiful Soup - MIT License - https://www.crummy.com/software/BeautifulSoup/
+Python - Python Software Foundation License - https://www.python.org/

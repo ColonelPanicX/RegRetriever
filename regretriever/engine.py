@@ -51,6 +51,7 @@ class Document:
     title: str
     filename: str
     section: str = ""  # grouping within a framework, e.g. a NIST series ("SP 800")
+    watched: bool = False  # listed by a regulation but not published right now
 
 
 @dataclass
@@ -76,7 +77,7 @@ def frameworks(online: bool = False) -> list[Framework]:
         svc = SERVICES_BY_KEY[key]
         try:
             docs = [
-                Document(d.title, d.filename, d.section or "")
+                Document(d.title, d.filename, d.section or "", bool(d.watch))
                 for d in catalog.framework(key).documents
             ]
         except CatalogError:

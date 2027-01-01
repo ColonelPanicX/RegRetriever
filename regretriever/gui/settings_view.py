@@ -4,18 +4,31 @@ from __future__ import annotations
 
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
-from tkinter import filedialog
 from typing import TYPE_CHECKING
 
-import customtkinter as ctk
+from PySide6.QtWidgets import (
+    QButtonGroup,
+    QCheckBox,
+    QFileDialog,
+    QFrame,
+    QHBoxLayout,
+    QVBoxLayout,
+    QWidget,
+)
 
 from regretriever.engine import open_path
-from regretriever.gui import theme as t
+from regretriever.gui.widgets import button, frame, label
 
 if TYPE_CHECKING:
-    from regretriever.gui.app import App
+    from regretriever.gui.app import MainWindow
 
 SWITCHES = (
+    (
+        "open_folder_after_download",
+        "Open the folder when a download finishes",
+        "Opens the framework's own folder when you downloaded one framework, or the main "
+        "folder when you downloaded several.",
+    ),
     (
         "refresh_catalog_on_start",
         "Update the document list when the app opens",
@@ -24,12 +37,13 @@ SWITCHES = (
     ),
     (
         "browser_fallback",
-        "Use Microsoft Edge when a website blocks a download",
-        "Some government sites refuse plain downloads. RegRetriever can ask Edge (or Chrome), "
-        "already on your PC, to fetch the file instead. The browser stays hidden.",
+        "Use your web browser when a website blocks a download",
+        "Some government sites refuse plain downloads. RegRetriever can ask Microsoft Edge "
+        "or Google Chrome, already on your PC, to fetch the file instead. The browser stays "
+        "hidden. Web pages are always saved as PDF with the browser.",
     ),
 )
-APPEARANCE = {"Dark": "dark", "Light": "light", "System": "system"}
+APPEARANCE = (("Dark", "dark"), ("Light", "light"), ("System", "system"))
 
 
 def app_version() -> str:
@@ -39,120 +53,85 @@ def app_version() -> str:
         return "(development copy)"
 
 
-class SettingsView(ctk.CTkFrame):
-    def __init__(self, app: "App") -> None:
-        super().__init__(app.body, fg_color="transparent")
-        self.app = app
-        self.grid_columnconfigure(0, weight=1)
-        pad = {"padx": 40, "sticky": "ew"}
+class SettingsView(QWidget):
+    def __init__(self, win: "MainWindow") -> None:
+        super().__init__()
+        self.setObjectName("body")
+        self.win = win
+        v = QVBoxLayout(self)
+        v.setContentsMargins(40, 24, 40, 24)
+        v.addWidget(label("Settings", "h1"))
+        v.addSpacing(14)
 
-        ctk.CTkLabel(
-            self, text="Settings", font=t.font(24, "bold"), text_color=t.TEXT, anchor="w"
-        ).grid(row=0, column=0, pady=(24, 16), **pad)
-
-        box = self._section(1)
-        ctk.CTkLabel(
-            box,
-            text="Where documents are saved",
-            font=t.font(16, "bold"),
-            text_color=t.TEXT,
-            anchor="w",
-        ).grid(row=0, column=0, columnspan=3, sticky="ew", padx=22, pady=(18, 10))
-        self.folder = ctk.CTkLabel(
-            box,
-            text="",
-            font=t.font(14),
-            text_color=t.TEXT,
-            fg_color=t.FIELD,
-            corner_radius=6,
-            anchor="w",
+        box = self._section(v)
+        box.addWidget(label("Where documents are saved", "h3"))
+        row = QHBoxLayout()
+        self.folder = label("", "path")
+        row.addWidget(self.folder, 1)
+        browse = button("Browse…")
+        browse.clicked.connect(self._browse)
+        row.addWidget(browse)
+        opener = button("Open")
+        opener.setAccessibleName("Open the documents folder")
+        opener.clicked.connect(lambda: open_path(self.win.folder))
+        row.addWidget(opener)
+        box.addLayout(row)
+        note = label(
+            "Each framework gets its own folder inside. RegRetriever Sources.csv in this "
+            "folder lists every document and where it came from.",
+            "muted",
         )
-        self.folder.grid(row=1, column=0, sticky="ew", padx=(22, 10), ipady=8, ipadx=10)
-        for col, (text, cmd) in enumerate(
-            (("Browse…", self._browse), ("Open", lambda: open_path(self.app.folder))), start=1
-        ):
-            ctk.CTkButton(
-                box,
-                text=text,
-                width=110,
-                height=40,
-                font=t.font(14),
-                fg_color=t.SECONDARY,
-                hover_color=t.SECONDARY_HOVER,
-                text_color=t.TEXT,
-                command=cmd,
-            ).grid(row=1, column=col, padx=(0, 22 if col == 2 else 10))
-        ctk.CTkLabel(
-            box,
-            text="Each framework gets its own folder inside, plus a record of where and when "
-            "every file came from.",
-            font=t.font(13),
-            text_color=t.MUTED,
-            anchor="w",
-        ).grid(row=2, column=0, columnspan=3, sticky="ew", padx=22, pady=(8, 18))
+        note.setWordWrap(True)
+        box.addWidget(note)
 
-        box = self._section(2)
-        self.vars: dict[str, ctk.BooleanVar] = {}
-        for i, (key, label, help_text) in enumerate(SWITCHES):
-            var = ctk.BooleanVar(value=bool(getattr(app.settings, key)))
-            self.vars[key] = var
-            ctk.CTkLabel(
-                box, text=label, font=t.font(14, "bold"), text_color=t.TEXT, anchor="w"
-            ).grid(row=i * 2, column=0, sticky="ew", padx=22, pady=(16, 2))
-            ctk.CTkLabel(
-                box,
-                text=help_text,
-                font=t.font(13),
-                text_color=t.MUTED,
-                anchor="w",
-                justify="left",
-                wraplength=720,
-            ).grid(row=i * 2 + 1, column=0, sticky="ew", padx=22, pady=(0, 16))
-            ctk.CTkSwitch(
-                box,
-                text="",
-                variable=var,
-                width=48,
-                progress_color=t.ACCENT,
-                command=lambda k=key, v=var: self.app.change_setting(k, v.get()),
-            ).grid(row=i * 2, column=1, rowspan=2, padx=22)
+        box = self._section(v)
+        self.checks: dict[str, QCheckBox] = {}
+        for i, (key, text, help_text) in enumerate(SWITCHES):
+            if i:
+                box.addSpacing(8)
+            check = QCheckBox(text)
+            check.setChecked(bool(getattr(win.settings, key)))
+            check.toggled.connect(lambda on, k=key: self.win.change_setting(k, on))
+            box.addWidget(check)
+            helper = label(help_text, "muted")
+            helper.setWordWrap(True)
+            helper.setContentsMargins(30, 0, 0, 0)
+            box.addWidget(helper)
+            self.checks[key] = check
 
-        box = self._section(3)
-        ctk.CTkLabel(box, text="Appearance", font=t.font(16, "bold"), text_color=t.TEXT).grid(
-            row=0, column=0, sticky="w", padx=22, pady=18
-        )
-        current = next(k for k, v in APPEARANCE.items() if v == app.settings.appearance)
-        mode = ctk.StringVar(value=current)
-        ctk.CTkSegmentedButton(
-            box,
-            values=list(APPEARANCE),
-            variable=mode,
-            font=t.font(13),
-            selected_color=t.ACCENT,
-            selected_hover_color=t.ACCENT_HOVER,
-            command=lambda v: self.app.change_setting("appearance", APPEARANCE[v]),
-        ).grid(row=0, column=1, sticky="e", padx=22, pady=18)
+        box = self._section(v)
+        row = QHBoxLayout()
+        row.addWidget(label("Appearance", "h3"))
+        row.addStretch()
+        self.modes = QButtonGroup(self)
+        for text, mode in APPEARANCE:
+            seg = button(text, "seg")
+            seg.setCheckable(True)
+            seg.setChecked(win.settings.appearance == mode)
+            seg.clicked.connect(lambda _c=False, m=mode: self.win.change_setting("appearance", m))
+            self.modes.addButton(seg)
+            row.addWidget(seg)
+        box.addLayout(row)
 
-        ctk.CTkLabel(
-            self,
-            text=f"RegRetriever {app_version()}",
-            font=t.font(13),
-            text_color=t.MUTED,
-            anchor="w",
-        ).grid(row=4, column=0, pady=(16, 0), **pad)
+        v.addSpacing(6)
+        v.addWidget(label(f"RegRetriever {app_version()}", "muted"))
+        v.addStretch()
 
-    def _section(self, row: int) -> ctk.CTkFrame:
-        box = ctk.CTkFrame(self, fg_color=t.PANEL, corner_radius=8)
-        box.grid(row=row, column=0, padx=40, pady=(0, 14), sticky="ew")
-        box.grid_columnconfigure(0, weight=1)
-        return box
+    def _section(self, parent: QVBoxLayout) -> QVBoxLayout:
+        box: QFrame = frame("panel")
+        inner = QVBoxLayout(box)
+        inner.setContentsMargins(22, 18, 22, 18)
+        inner.setSpacing(8)
+        parent.addWidget(box)
+        parent.addSpacing(14)
+        return inner
 
     def refresh(self) -> None:
-        self.folder.configure(text=str(self.app.folder))
+        self.folder.setText(str(self.win.folder))
 
     def _browse(self) -> None:
-        picked = filedialog.askdirectory(
-            initialdir=str(self.app.folder), title="Where should RegRetriever save documents?"
+        picked = QFileDialog.getExistingDirectory(
+            self, "Where should RegRetriever save documents?", str(self.win.folder)
         )
         if picked:
-            self.app.set_folder(Path(picked))
+            self.win.set_folder(Path(picked))

@@ -24,7 +24,7 @@ regretriever-gui = "regretriever.gui:main"
 
 [project.optional-dependencies]
 gui = [
-    "customtkinter>=6.0.0",
+    "PySide6-Essentials>=6.8",
 ]
 
 [tool.setuptools.packages.find]
@@ -32,7 +32,7 @@ where = ["."]
 include = ["regretriever*"]
 
 [tool.setuptools.package-data]
-regretriever = ["data/*.json"]
+regretriever = ["data/*.json", "gui/assets/*.svg"]
 
 [tool.ruff]
 target-version = "py39"
@@ -51,7 +51,7 @@ warn_return_any = true
 warn_unused_configs = true
 
 [[tool.mypy.overrides]]
-module = ["fitz", "playwright.*", "bs4", "customtkinter"]
+module = ["fitz", "bs4"]
 ignore_missing_imports = true
 
 # Downloaders have pre-existing bs4 AttributeValueList type issues — Phase 2 scope

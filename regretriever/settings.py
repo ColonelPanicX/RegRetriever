@@ -42,6 +42,7 @@ class Settings:
     refresh_catalog_on_start: bool = True
     browser_fallback: bool = True
     appearance: str = "dark"  # dark | light | system
+    open_folder_after_download: bool = False
 
     @property
     def folder(self) -> Path:
