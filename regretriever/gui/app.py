@@ -31,7 +31,7 @@ from regretriever.gui.results_view import ResultsView
 from regretriever.gui.run_view import RunView
 from regretriever.gui.selection import after_run, folder_for
 from regretriever.gui.settings_view import SettingsView
-from regretriever.gui.widgets import label
+from regretriever.gui.widgets import WorkingDots, label
 from regretriever.settings import Settings, load_settings, save_settings
 
 PAGES = (
@@ -128,6 +128,8 @@ class MainWindow(QMainWindow):
         self.nav.setFixedHeight(len(PAGES) * 46)
         self.nav.currentItemChanged.connect(self._nav_changed)
         self.nav.setRowHidden(1, True)  # Downloading: shown while a download runs
+        self.dots = WorkingDots()
+        self.nav.setItemWidget(self.nav.item(1), self.dots)
         v.addWidget(self.nav)
         v.addStretch()
         self.side_note = label("", "small")
@@ -204,6 +206,7 @@ class MainWindow(QMainWindow):
         heading = "Checking for updates…" if check_only else "Downloading…"
         self.run_view.begin(chosen, expected, heading)
         self.nav.setRowHidden(1, False)
+        self.dots.start()
         self.show_page("run")
         self.job = engine.Job(
             self.folder, chosen, lambda *e: self.bridge.message.emit(e), wanted=wanted or None
@@ -243,6 +246,7 @@ class MainWindow(QMainWindow):
         self.library.set_picks(picks)
         self.results_view.show_results(results)
         self.nav.setRowHidden(1, True)
+        self.dots.stop()
         self.show_page("results")
         if self.settings.open_folder_after_download and not results.cancelled:
             keys = [f.key for f in results.frameworks]

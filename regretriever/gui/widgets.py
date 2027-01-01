@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
-from typing import Optional
+import math
+import time
+from typing import Any, Optional
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QPointF, Qt, QTimer
+from PySide6.QtGui import QColor, QGuiApplication, QPainter, QPaintEvent
 from PySide6.QtWidgets import (
     QFrame,
     QLabel,
@@ -16,6 +19,8 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
+
+from regretriever.gui import theme
 
 
 def label(text: str, name: Optional[str] = None) -> QLabel:
@@ -80,3 +85,57 @@ def scroller() -> tuple[QScrollArea, QVBoxLayout]:
     if viewport is not None:
         viewport.setAutoFillBackground(False)
     return scroll, layout
+
+
+def reduced_motion() -> bool:
+    """True when the computer is set to show fewer animations."""
+    style: Any = QGuiApplication.styleHints()  # kept: Qt frees the hints along with it
+    try:
+        return bool(style.accessibility().motionPreference().name == "ReducedMotion")
+    except (AttributeError, RuntimeError):  # Qt before 6.11 cannot say
+        return False
+
+
+class WorkingDots(QWidget):
+    """Three dots that ripple at the right edge while work runs; still if motion is reduced."""
+
+    CYCLE = 1.2  # seconds for one ripple
+    DOT, GAP, MARGIN = 2.5, 8.0, 16.0
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        self.on = False
+        self.timer = QTimer(self)
+        self.timer.setInterval(40)
+        self.timer.timeout.connect(self.update)
+
+    def start(self) -> None:
+        self.on = True
+        if not reduced_motion():
+            self.timer.start()
+        self.update()
+
+    def stop(self) -> None:
+        self.on = False
+        self.timer.stop()
+        self.update()
+
+    def paintEvent(self, _event: QPaintEvent) -> None:  # noqa: N802 - Qt's name
+        if not self.on:
+            return
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.setPen(Qt.PenStyle.NoPen)
+        color = QColor(theme.current.accent)
+        phase = time.monotonic() / self.CYCLE
+        for i in range(3):
+            lift = 1.0
+            if self.timer.isActive():
+                lift = max(math.sin((phase - i * 0.15) * 2 * math.pi), 0.0)
+            color.setAlphaF(0.35 + 0.65 * lift)
+            painter.setBrush(color)
+            x = self.width() - self.MARGIN - (2 - i) * self.GAP
+            y = self.height() / 2 - (2.5 * lift if self.timer.isActive() else 0)
+            painter.drawEllipse(QPointF(x, y), self.DOT, self.DOT)
+        painter.end()

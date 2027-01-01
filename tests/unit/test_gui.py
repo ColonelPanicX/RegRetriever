@@ -296,6 +296,53 @@ def test_downloading_screen_shows_signs_of_life(qt_app, tmp_path, monkeypatch):
 
 
 @pytest.mark.unit
+def test_sidebar_dots_move_only_while_a_download_runs(qt_app, tmp_path, monkeypatch):
+    from regretriever.gui import app as gui_app
+    from regretriever.gui import widgets
+    from regretriever.settings import Settings
+
+    class FakeJob:
+        def __init__(self, *_args, **_kwargs):
+            self.alive = True
+
+        def start(self):
+            pass
+
+        def is_alive(self):
+            return self.alive
+
+        def join(self, timeout=None):
+            self.alive = False
+
+    monkeypatch.setattr(gui_app.engine, "Job", FakeJob)
+    monkeypatch.setattr(widgets, "reduced_motion", lambda: False)
+    win = gui_app.MainWindow(
+        Settings(
+            data_folder=str(tmp_path),
+            refresh_catalog_on_start=False,
+            open_folder_after_download=False,
+        )
+    )
+    work = [(win.frameworks[0], None)]
+    assert widgets.reduced_motion() is False
+    assert not win.dots.timer.isActive()
+    win.start_job(work)
+    assert win.dots.on and win.dots.timer.isActive()
+    win._on_event(("finished", "", JobResults(started="2027-01-01T00:00:00")))
+    assert not win.dots.on and not win.dots.timer.isActive()
+
+    # A job that dies stops the dots too, and "reduce motion" keeps them still.
+    monkeypatch.setattr(widgets, "reduced_motion", lambda: True)
+    win.start_job(work)
+    assert win.dots.on and not win.dots.timer.isActive()
+    win.job.alive = False
+    for _ in range(3):
+        win.run_view.tick()
+    assert not win.dots.on
+    win.close()
+
+
+@pytest.mark.unit
 def test_sizes_and_times_read_naturally():
     pytest.importorskip("PySide6.QtWidgets", exc_type=ImportError)
     from regretriever.gui.run_view import clock_text, size_text

@@ -208,6 +208,7 @@ class RunView(QWidget):
             self._gone += 1
             if self._gone >= 3:
                 self.ticker.stop()
+                self.win.dots.stop()
                 for row in self.rows.values():
                     row.busy(False)
                 self.now.setText("The download stopped unexpectedly.")
