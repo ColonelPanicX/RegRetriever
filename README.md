@@ -28,7 +28,7 @@ you the source material and tells you where it came from. It does not judge comp
   the results straight away, with an Open folder button for each framework; failures are
   explained in plain English and stay ticked for a one-click retry. Dark, light or system
   appearance, and full keyboard and screen reader support.
-- **Thirteen frameworks**, each rebuilt and checked against the live publisher sites since
+- **Seventeen frameworks**, each rebuilt and checked against the live publisher sites since
   December 2026 (see the table below). A full run is roughly 900 files and 3 GB, most of
   it the DISA STIG library.
 - **Reliable downloads.** Retries with backoff on rate limits and server errors, a headless
@@ -53,6 +53,10 @@ you the source material and tells you where it came from. It does not judge comp
 | DoD / Defense | DFARS / FAR cybersecurity, CUI, cloud and supply-chain clauses (32 sections) | ecfr.gov (eCFR API) |
 | DoD / Defense | DISA SRG/STIG Library Compilation | cyber.mil |
 | DoD / Defense | DoD Cloud Computing SRG, cloud authorization guides, playbooks and strategies | cyber.mil, dowcio.war.gov |
+| DoD / Defense | Zero Trust, DoDI 8500.01 and DoDI 8510.01 (RMF) | dowcio.war.gov, esd.whs.mil |
+| DoD / Defense | DevSecOps and continuous ATO | dowcio.war.gov |
+| DoD / Defense | Identity, credential and access management (ICAM) | dowcio.war.gov, esd.whs.mil |
+| DoD / Defense | DoD 8140 cyber workforce: policies, qualification matrix, guides, memos, DCWF | dowcio.war.gov, cyberworkforce.mil |
 | CISA | Binding Operational Directives (active) | cisa.gov |
 | CISA | Emergency Directives (active) | cisa.gov |
 | CISA | Known Exploited Vulnerabilities catalog | cisa.gov |
@@ -70,6 +74,9 @@ Notes:
 - **DoD Cloud Computing SRG:** one ZIP, as DISA publishes it, with the Cloud Service
   Provider SRG, the Mission Owner overview and STIGs, and the revision history. A new
   release replaces the old one. DISA's blank request forms are left out.
+- **DoD sites** (dowcio.war.gov, esd.whs.mil, cyberworkforce.mil) refuse plain downloads and
+  many server networks. The installed Edge or Chrome is used instead. Too many requests in
+  a short time can still get a connection refused for a while; try again later.
 - **MITRE ATT&CK:** about 75 MB, most of it the Enterprise STIX file. A new ATT&CK version
   replaces the old one. © The MITRE Corporation, used under its
   [terms of use](https://attack.mitre.org/resources/legal-and-branding/terms-of-use/).
@@ -81,18 +88,17 @@ decided.
 
 ### More frameworks
 
-The code base still contains older downloaders for 24 more frameworks. Each one will
+The code base still contains older downloaders for 20 more frameworks. Each one will
 be re-checked against its live site and moved to the source catalog before the app offers
 it. Planned order:
 
-1. **DoD:** Zero Trust, DevSecOps and cATO, ICAM, DoD 8140 workforce.
-2. **Regulations from eCFR:** NISPOM (32 CFR Part 117), HIPAA Security Rule, FTC
+1. **Regulations from eCFR:** NISPOM (32 CFR Part 117), HIPAA Security Rule, FTC
    Safeguards Rule (16 CFR Part 314).
-3. **Open data on GitHub:** NIST OSCAL content, OWASP ASVS.
-4. **Other public sources:** OMB cybersecurity memoranda, cybersecurity executive orders,
+2. **Open data on GitHub:** NIST OSCAL content, OWASP ASVS.
+3. **Other public sources:** OMB cybersecurity memoranda, cybersecurity executive orders,
    CJIS Security Policy, CNSS issuances, NSA cybersecurity advisories, GovRAMP, CIS
    Controls, CSA Cloud Controls Matrix, GDPR, Common Criteria.
-5. **Documents you supply:** standards behind a paywall or login (ISO/IEC 27000 series, IEC
+4. **Documents you supply:** standards behind a paywall or login (ISO/IEC 27000 series, IEC
    62443, PCI DSS, SOC 2, CIS Benchmarks). RegRetriever will never bypass a paywall or
    login. Instead it will recognize these files when you add them to the folder and track
    them alongside everything else.

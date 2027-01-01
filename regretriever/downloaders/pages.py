@@ -25,7 +25,7 @@ import re
 import time
 from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Callable, Optional
+from typing import TYPE_CHECKING, Any, Callable, Optional, cast
 from urllib.parse import unquote, urldefrag, urljoin, urlparse
 
 import requests
@@ -46,6 +46,7 @@ from .base import (
     open_browser,
     playwright_available,
     sanitize_filename,
+    session_pages,
 )
 
 if TYPE_CHECKING:
@@ -85,12 +86,26 @@ def is_document_url(url: str) -> bool:
 
 
 def browser_page(url: str) -> tuple[str, str]:
-    """Open *url* in a headless browser and return ``(html, final_url)``."""
+    """Open *url* in a headless browser and return ``(html, final_url)``.
+
+    Raises FetchError if the page shown in the end is an error ("Access Denied", not
+    found). The last answer counts, because a site's browser check may refuse at first
+    and then load the real page.
+    """
     with open_browser() as browser:
         page = browser.new_page(user_agent=USER_AGENT)
+        statuses: list[int] = []
+
+        def on_response(resp: Any) -> None:
+            if resp.request.is_navigation_request() and resp.frame == page.main_frame:
+                statuses.append(resp.status)
+
         try:
+            page.on("response", on_response)
             page.goto(url, timeout=60_000, wait_until="domcontentloaded")
             page.wait_for_timeout(BROWSER_SETTLE_MS)
+            if statuses and statuses[-1] >= 400:
+                raise FetchError(url, f"HTTP {statuses[-1]}", statuses[-1])
             return page.content(), page.url
         finally:
             page.close()
@@ -133,8 +148,24 @@ def page_data(url: str, find: Callable[[str], list[Any]]) -> list[Any]:
 def read_page(url: str, session: Optional[requests.Session] = None) -> tuple[str, str]:
     """Return ``(html, final_url)`` for a web page: plain HTTP, then a browser.
 
-    Raises FetchError naming both attempts if neither works.
+    Within a browser session each page is read once; later calls get the same answer,
+    a refusal included. Raises FetchError naming both attempts if neither works.
     """
+    seen = session_pages()
+    if seen is None:
+        return _read_page(url, session)
+    if url not in seen:
+        try:
+            seen[url] = _read_page(url, session)
+        except FetchError as exc:
+            seen[url] = exc
+    answer = seen[url]
+    if isinstance(answer, FetchError):
+        raise answer
+    return cast("tuple[str, str]", answer)
+
+
+def _read_page(url: str, session: Optional[requests.Session]) -> tuple[str, str]:
     try:
         return fetch_page(session, url)
     except FetchError as http_err:
@@ -174,6 +205,12 @@ def filename_for(url: str) -> str:
     """
     name = sanitize_filename(unquote(Path(urlparse(url).path.rstrip("/")).name))
     return name if is_document_url(url) else f"{name}.pdf"
+
+
+def _address(url: str) -> str:
+    """*url* without its query, for comparing: some sites add a version stamp (?ver=)."""
+    parts = urlparse(url)
+    return f"{parts.netloc}{unquote(parts.path)}".lower()
 
 
 def _doc_from_link(key: str, url: str, text: str, mirrors: tuple[str, ...]) -> DocumentEntry:
@@ -221,12 +258,18 @@ def collect_documents(
                 on_pages[name] = doc
 
     by_name = {d.filename.lower(): d for d in catalog_docs}
+    by_url = {_address(u): d for d in catalog_docs for u in d.urls}
+    matched: set[str] = set()
     documents: list[DocumentEntry] = []
     for name, found in on_pages.items():
-        listed = by_name.get(name)
+        # By name, or by address when the catalog gives the file a more readable name.
+        listed = by_name.get(name) or by_url.get(_address(found.url))
         if listed is None:
             documents.append(found)
             continue
+        if listed.filename.lower() in matched:
+            continue
+        matched.add(listed.filename.lower())
         # The page has the current address; the catalog adds its title and mirrors.
         mirrors = tuple(dict.fromkeys((*found.mirrors, listed.url, *listed.mirrors)))
         documents.append(
@@ -241,7 +284,7 @@ def collect_documents(
                 verified=listed.verified,
             )
         )
-    listed_only = {name for name in by_name if name not in on_pages}
+    listed_only = {name for name in by_name if name not in matched}
     documents.extend(by_name[name] for name in by_name if name in listed_only)
     return documents, listed_only, page_errors, pages_read
 

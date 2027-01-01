@@ -425,17 +425,27 @@ def browser_session() -> Iterator[None]:
         yield
         return
     _local.active, _local.pw, _local.browser, _local.error = True, None, None, None
+    _local.pages = {}
     try:
         yield
     finally:
         browser, pw = _local.browser, _local.pw
         _local.active, _local.pw, _local.browser, _local.error = False, None, None, None
+        _local.pages = None
         for close in (getattr(browser, "close", None), getattr(pw, "stop", None)):
             if close is not None:
                 try:
                     close()
                 except Exception:  # noqa: BLE001 - already gone is fine
                     pass
+
+
+def session_pages() -> Optional[dict[str, Any]]:
+    """Web pages already read in this browser session, or None outside one. Several
+    frameworks share a source page; reading it once per run is faster and keeps the
+    publisher's site from refusing us for asking too often."""
+    pages: Optional[dict[str, Any]] = getattr(_local, "pages", None)
+    return pages
 
 
 @contextmanager

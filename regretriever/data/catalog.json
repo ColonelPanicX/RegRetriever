@@ -11479,6 +11479,915 @@
           "section": "STIX data"
         }
       ]
+    },
+    "dod-zt": {
+      "publisher": "DoD CIO",
+      "source_page": "https://dowcio.war.gov/Library/",
+      "discovery": "scrape",
+      "documents": [
+        {
+          "id": "dod-zt/dod-ztstrategy",
+          "title": "DoD Zero Trust Strategy",
+          "filename": "DoD-ZTStrategy.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/DoD-ZTStrategy.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/DoD-ZTStrategy.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "strategy"
+          ],
+          "section": "Zero Trust"
+        },
+        {
+          "id": "dod-zt/u-zt-ra-v2.0-u-sep22",
+          "title": "DoD Zero Trust Reference Architecture v2.0",
+          "filename": "U_ZT_RA_v2.0_U__Sep22.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/(U)ZT_RA_v2.0(U)_Sep22.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/(U)ZT_RA_v2.0(U)_Sep22.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "architecture"
+          ],
+          "section": "Zero Trust"
+        },
+        {
+          "id": "dod-zt/zt-capabilitiesactivities",
+          "title": "Zero Trust Capabilities and Activities",
+          "filename": "ZT-CapabilitiesActivities.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/ZT-CapabilitiesActivities.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/ZT-CapabilitiesActivities.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "target level",
+            "advanced level"
+          ],
+          "section": "Zero Trust"
+        },
+        {
+          "id": "dod-zt/zt-executionroadmap-v1.1",
+          "title": "Zero Trust Capability Execution Roadmap",
+          "filename": "ZT-ExecutionRoadmap-v1.1.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/ZT-ExecutionRoadmap-v1.1.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/ZT-ExecutionRoadmap-v1.1.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "roadmap"
+          ],
+          "section": "Zero Trust"
+        },
+        {
+          "id": "dod-zt/zt-operationaltechnologyactivitiesoutcomes-v2",
+          "title": "Zero Trust for Operational Technology: Activities and Outcomes",
+          "filename": "ZT-OperationalTechnologyActivitiesOutcomes_v2.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/ZT-OperationalTechnologyActivitiesOutcomes_v2.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/ZT-OperationalTechnologyActivitiesOutcomes_v2.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "ot"
+          ],
+          "section": "Zero Trust"
+        },
+        {
+          "id": "dod-zt/zt-strategyplacemats",
+          "title": "Zero Trust Strategy Placemats",
+          "filename": "ZT-StrategyPlacemats.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/ZT-StrategyPlacemats.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/ZT-StrategyPlacemats.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "overview"
+          ],
+          "section": "Zero Trust"
+        },
+        {
+          "id": "dod-zt/dodi-8500.01-cybersecurity",
+          "title": "DoDI 8500.01 Cybersecurity",
+          "filename": "DoDI-8500.01-Cybersecurity.pdf",
+          "url": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/850001_2014.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "policy",
+            "8500"
+          ],
+          "section": "Core cybersecurity policy"
+        },
+        {
+          "id": "dod-zt/dodi-8510.01-risk-management-framework",
+          "title": "DoDI 8510.01 Risk Management Framework for DoD Systems",
+          "filename": "DoDI-8510.01-Risk-Management-Framework.pdf",
+          "url": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/851001p.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "rmf",
+            "policy",
+            "8510"
+          ],
+          "section": "Core cybersecurity policy"
+        },
+        {
+          "id": "dod-zt/cs-ref-architecture",
+          "title": "DoD Cybersecurity Reference Architecture",
+          "filename": "CS-Ref-Architecture.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/CS-Ref-Architecture.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/CS-Ref-Architecture.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "csra",
+            "architecture"
+          ],
+          "section": "Core cybersecurity policy"
+        }
+      ]
+    },
+    "dod-devsecops": {
+      "publisher": "DoD CIO",
+      "source_page": "https://dowcio.war.gov/Library/",
+      "discovery": "scrape",
+      "documents": [
+        {
+          "id": "dod-devsecops/dod-enterprise-devsecops-fundamentals-v2.5",
+          "title": "DoD Enterprise DevSecOps Fundamentals v2.5",
+          "filename": "DoD_Enterprise_DevSecOps_Fundamentals_v2.5.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/DoD%20Enterprise%20DevSecOps%20Fundamentals%20v2.5.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/DoD%20Enterprise%20DevSecOps%20Fundamentals%20v2.5.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Guidance"
+        },
+        {
+          "id": "dod-devsecops/devsecopsactivitestoolsguidebook",
+          "title": "DevSecOps Activities and Tools Guidebook",
+          "filename": "DevSecOpsActivitesToolsGuidebook.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/DevSecOpsActivitesToolsGuidebook.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/DevSecOpsActivitesToolsGuidebook.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "tools"
+          ],
+          "section": "Guidance"
+        },
+        {
+          "id": "dod-devsecops/devsecopsactivitestoolsguidebooktablesv2.5",
+          "title": "DevSecOps Activities and Tools Guidebook: Tables v2.5",
+          "filename": "DevSecOpsActivitesToolsGuidebookTablesv2.5.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/DevSecOpsActivitesToolsGuidebookTablesv2.5.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/DevSecOpsActivitesToolsGuidebookTablesv2.5.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "tools"
+          ],
+          "section": "Guidance"
+        },
+        {
+          "id": "dod-devsecops/devsecops-playbook-dod-cio-20211019",
+          "title": "DevSecOps Playbook",
+          "filename": "DevSecOps_Playbook_DoD-CIO_20211019.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/DevSecOps%20Playbook_DoD-CIO_20211019.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/DevSecOps%20Playbook_DoD-CIO_20211019.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "playbook"
+          ],
+          "section": "Guidance"
+        },
+        {
+          "id": "dod-devsecops/devsecopsstateof",
+          "title": "The State of DevSecOps Report",
+          "filename": "DevSecOpsStateOf.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/DevSecOpsStateOf.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/DevSecOpsStateOf.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "report"
+          ],
+          "section": "Guidance"
+        },
+        {
+          "id": "dod-devsecops/dod-enterprise-devsecops-pathway-to-a-reference-design-dod-cio-20211018",
+          "title": "Pathway to a Reference Design",
+          "filename": "DoD_Enterprise_DevSecOps-Pathway_to_a_Reference_Design_DoD-CIO_20211018.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/DoD%20Enterprise%20DevSecOps-Pathway%20to%20a%20Reference%20Design_DoD-CIO_20211018.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/DoD%20Enterprise%20DevSecOps-Pathway%20to%20a%20Reference%20Design_DoD-CIO_20211018.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Reference designs"
+        },
+        {
+          "id": "dod-devsecops/dod-enterprise-devsecops-reference-design-cncf-kubernetes-w-dd1910-cleared-20211022",
+          "title": "Reference Design: CNCF Kubernetes",
+          "filename": "DoD_Enterprise_DevSecOps_Reference_Design_-_CNCF_Kubernetes_w-DD1910_cleared_20211022.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/DoD%20Enterprise%20DevSecOps%20Reference%20Design%20-%20CNCF%20Kubernetes%20w-DD1910_cleared_20211022.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/DoD%20Enterprise%20DevSecOps%20Reference%20Design%20-%20CNCF%20Kubernetes%20w-DD1910_cleared_20211022.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "kubernetes"
+          ],
+          "section": "Reference designs"
+        },
+        {
+          "id": "dod-devsecops/dodreferencedesign-cncfmulti-clusterkubernetes",
+          "title": "Reference Design: CNCF Multi-Cluster Kubernetes",
+          "filename": "DoDReferenceDesign-CNCFMulti-ClusterKubernetes.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/DoDReferenceDesign-CNCFMulti-ClusterKubernetes.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/DoDReferenceDesign-CNCFMulti-ClusterKubernetes.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "kubernetes"
+          ],
+          "section": "Reference designs"
+        },
+        {
+          "id": "dod-devsecops/dod-enterprise-devsecops-reference-design-aws-managed-services-dod-cio-20211019",
+          "title": "Reference Design: AWS Managed Services (draft)",
+          "filename": "DoD_Enterprise_DevSecOps_Reference_Design_-_AWS_Managed_Services_DoD-CIO_20211019.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/DoD%20Enterprise%20DevSecOps%20Reference%20Design%20-%20AWS%20Managed%20Services_DoD-CIO_20211019.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/DoD%20Enterprise%20DevSecOps%20Reference%20Design%20-%20AWS%20Managed%20Services_DoD-CIO_20211019.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "aws",
+            "draft"
+          ],
+          "section": "Reference designs"
+        },
+        {
+          "id": "dod-devsecops/dodrefdesigncloudgithub",
+          "title": "Reference Design: Cloud IaC, GitHub and Azure (draft)",
+          "filename": "DoDRefDesignCloudGithub.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/DoDRefDesignCloudGithub.pdf?ver=zXJ_uO5LfouVaysHo5Ejsw%3d%3d",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/DoDRefDesignCloudGithub.pdf?ver=zXJ_uO5LfouVaysHo5Ejsw%3d%3d"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "azure",
+            "github",
+            "draft"
+          ],
+          "section": "Reference designs"
+        },
+        {
+          "id": "dod-devsecops/20220204-cato-memo-signed-cleared",
+          "title": "Continuous Authorization to Operate (Memo)",
+          "filename": "20220204-cATO-memo-Signed-Cleared.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/20220204-cATO-memo-Signed-Cleared.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/20220204-cATO-memo-Signed-Cleared.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "memo",
+            "cato"
+          ],
+          "section": "Continuous ATO (cATO)"
+        },
+        {
+          "id": "dod-devsecops/cato-evaluationcriteria",
+          "title": "DevSecOps cATO Evaluation Criteria",
+          "filename": "cATO-EvaluationCriteria.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/cATO-EvaluationCriteria.pdf?ver=A8tLIfPjmp3RpemU6JOhJw%3d%3d",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/cATO-EvaluationCriteria.pdf?ver=A8tLIfPjmp3RpemU6JOhJw%3d%3d"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "cato"
+          ],
+          "section": "Continuous ATO (cATO)"
+        },
+        {
+          "id": "dod-devsecops/dodcio-continuousauthorizationimplementationguide",
+          "title": "DevSecOps Continuous Authorization Implementation Guide",
+          "filename": "DoDCIO-ContinuousAuthorizationImplementationGuide.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/DoDCIO-ContinuousAuthorizationImplementationGuide.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/DoDCIO-ContinuousAuthorizationImplementationGuide.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "cato"
+          ],
+          "section": "Continuous ATO (cATO)"
+        }
+      ]
+    },
+    "dod-icam": {
+      "publisher": "DoD CIO",
+      "source_page": "https://dowcio.war.gov/Library/",
+      "discovery": "scrape",
+      "documents": [
+        {
+          "id": "dod-icam/dodi-8520.02-pki-and-pk-enabling",
+          "title": "DoDI 8520.02 Public Key Infrastructure (PKI) and Public Key Enabling",
+          "filename": "DoDI-8520.02-PKI-and-PK-Enabling.pdf",
+          "url": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/852002p.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "pki",
+            "8520"
+          ],
+          "section": "Policy"
+        },
+        {
+          "id": "dod-icam/dodi-8520.03-identity-authentication",
+          "title": "DoDI 8520.03 Identity Authentication for Information Systems",
+          "filename": "DoDI-8520.03-Identity-Authentication.pdf",
+          "url": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/852003p.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "authentication",
+            "8520"
+          ],
+          "section": "Policy"
+        },
+        {
+          "id": "dod-icam/dodi-8520.04-access-management",
+          "title": "DoDI 8520.04 Access Management for DoD Information Systems",
+          "filename": "DoDI-8520.04-Access-Management.pdf",
+          "url": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/852004p.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "access control",
+            "8520"
+          ],
+          "section": "Policy"
+        },
+        {
+          "id": "dod-icam/icam-strategy",
+          "title": "DoD ICAM Strategy",
+          "filename": "ICAM_Strategy.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Cyber/ICAM_Strategy.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Cyber/ICAM_Strategy.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "strategy"
+          ],
+          "section": "Guidance"
+        },
+        {
+          "id": "dod-icam/dod-enterprise-icam-reference-design",
+          "title": "DoD Enterprise ICAM Reference Design",
+          "filename": "DoD_Enterprise_ICAM_Reference_Design.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Cyber/DoD_Enterprise_ICAM_Reference_Design.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Cyber/DoD_Enterprise_ICAM_Reference_Design.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "architecture"
+          ],
+          "section": "Guidance"
+        },
+        {
+          "id": "dod-icam/icam-federationframework",
+          "title": "ICAM Federation Framework",
+          "filename": "ICAM-FederationFramework.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Cyber/ICAM-FederationFramework.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Cyber/ICAM-FederationFramework.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "federation"
+          ],
+          "section": "Guidance"
+        },
+        {
+          "id": "dod-icam/icamworkflowimplementationguidev2",
+          "title": "ICAM Workflow Implementation Guide v2: Automated Provisioning and Access Governance",
+          "filename": "ICAMWorkflowImplementationGuidev2.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/ICAMWorkflowImplementationGuidev2.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/ICAMWorkflowImplementationGuidev2.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "provisioning"
+          ],
+          "section": "Guidance"
+        },
+        {
+          "id": "dod-icam/dod-cio-icam-placemat",
+          "title": "DoD CIO ICAM Placemat",
+          "filename": "DoD_CIO_ICAM_Placemat.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Cyber/DoD_CIO_ICAM_Placemat.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Cyber/DoD_CIO_ICAM_Placemat.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "overview"
+          ],
+          "section": "Guidance"
+        },
+        {
+          "id": "dod-icam/acceleratingadoptionicam",
+          "title": "Accelerating Adoption of ICAM (Memo)",
+          "filename": "AcceleratingAdoptionICAM.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/AcceleratingAdoptionICAM.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/AcceleratingAdoptionICAM.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "memo"
+          ],
+          "section": "Memos"
+        },
+        {
+          "id": "dod-icam/icamimplementationsecretfabric",
+          "title": "Implementation of Enterprise ICAM for the Secret Fabric (Memo)",
+          "filename": "ICAMImplementationSecretFabric.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/ICAMImplementationSecretFabric.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/ICAMImplementationSecretFabric.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "memo",
+            "siprnet"
+          ],
+          "section": "Memos"
+        },
+        {
+          "id": "dod-icam/cisomemo-saaricamworkflows",
+          "title": "Modernizing System Access Requests and Account Provisioning through ICAM Workflows (Memo)",
+          "filename": "CISOMemo-SAARICAMWorkflows.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/CISOMemo-SAARICAMWorkflows.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/CISOMemo-SAARICAMWorkflows.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "memo",
+            "saar"
+          ],
+          "section": "Memos"
+        },
+        {
+          "id": "dod-icam/mfa-u-s-dodnetworks",
+          "title": "Multi-Factor Authentication for Unclassified and Secret DoD Networks (Memo)",
+          "filename": "MFA-U-S-DoDNetworks.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/MFA-U-S-DoDNetworks.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/MFA-U-S-DoDNetworks.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "memo",
+            "mfa"
+          ],
+          "section": "Memos"
+        },
+        {
+          "id": "dod-icam/dodciomem-mobilepkicredentials",
+          "title": "DoD Mobile PKI Credentials (Memo)",
+          "filename": "DoDCIOMem-MobilePKICredentials.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Cyber/DoDCIOMem-MobilePKICredentials.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Cyber/DoDCIOMem-MobilePKICredentials.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "memo",
+            "pki",
+            "mobile"
+          ],
+          "section": "Memos"
+        }
+      ]
+    },
+    "dod-8140": {
+      "publisher": "DoD CIO",
+      "source_page": "https://dowcio.war.gov/Library/",
+      "discovery": "scrape",
+      "documents": [
+        {
+          "id": "dod-8140/dodd-8140-01",
+          "title": "DoDD 8140.01 Cyberspace Workforce Management",
+          "filename": "DoDD-8140-01.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/DoDD-8140-01.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/DoDD-8140-01.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "8140"
+          ],
+          "section": "Policy"
+        },
+        {
+          "id": "dod-8140/dodi-8140-02",
+          "title": "DoDI 8140.02 Identification, Tracking and Reporting of Cyberspace Workforce Requirements",
+          "filename": "DoDI-8140-02.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/DoDI-8140-02.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/DoDI-8140-02.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "8140"
+          ],
+          "section": "Policy"
+        },
+        {
+          "id": "dod-8140/dodm-8140-03",
+          "title": "DoDM 8140.03 Cyberspace Workforce Qualification and Management Program",
+          "filename": "DoDM-8140-03.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/DoDM-8140-03.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/DoDM-8140-03.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "8140",
+            "8570"
+          ],
+          "section": "Policy"
+        },
+        {
+          "id": "dod-8140/cwf-strategy",
+          "title": "DoD Cyber Workforce Strategy",
+          "filename": "CWF-Strategy.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/CWF-Strategy.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/CWF-Strategy.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "strategy"
+          ],
+          "section": "Policy"
+        },
+        {
+          "id": "dod-8140/cw-strategyimplementationplan",
+          "title": "Cyber Workforce Strategy Implementation Plan",
+          "filename": "CW-StrategyImplementationPlan.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/CW-StrategyImplementationPlan.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/CW-StrategyImplementationPlan.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "strategy"
+          ],
+          "section": "Policy"
+        },
+        {
+          "id": "dod-8140/dod8140qualmatrix",
+          "title": "DoD 8140 Qualification Matrix",
+          "filename": "DoD-8140-Qualification-Matrix.xlsx",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/QM/XLS/Copy%20of%20(U)%202026-10-05%20DoD%208140%20Qual%20Matrix%20v3.0.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "certifications",
+            "matrix"
+          ],
+          "section": "Guides"
+        },
+        {
+          "id": "dod-8140/dod8140qualificationmatrixchangelogs",
+          "title": "DoD 8140 Qualification Matrix: Change Logs",
+          "filename": "DoD-8140-Qualification-Matrix-Change-Logs.xlsx",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/QM/XLS/Copy%20of%20(U)%202026-10-05%20DoD%208140%20Qualification%20Matrix%20Change%20Logs%20V3.0.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "matrix"
+          ],
+          "section": "Guides"
+        },
+        {
+          "id": "dod-8140/dod8140matrixsop",
+          "title": "DoD 8140 Matrix SOP",
+          "filename": "DoD-8140-Matrix-SOP.pdf",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/QM/documents/unclass-dod-8140_matrix_sop.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "matrix"
+          ],
+          "section": "Guides"
+        },
+        {
+          "id": "dod-8140/8140guidecwfmgt",
+          "title": "DoD 8140 Guide: Cyber Workforce Management",
+          "filename": "DoD-8140-Guide-Cyber-Workforce-Management.pdf",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/IP%20Resources/(U)%202026-09-01_8140GuideCWFMgt_V1.1.pdf?ver=3Ih8DP9ZrY2HiBH_QuzztA%3d%3d",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Guides"
+        },
+        {
+          "id": "dod-8140/8140learningmods",
+          "title": "DoD 8140 Learning Modules",
+          "filename": "DoD-8140-Learning-Modules.pdf",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/IP%20Resources/(U)%202026-07-01_8140LearningModsv2.0.pdf?ver=QT2brzbq4PgfcmL0upF9ig%3d%3d",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "training"
+          ],
+          "section": "Guides"
+        },
+        {
+          "id": "dod-8140/8140deskguide",
+          "title": "DoD 8140 Desk Guide",
+          "filename": "DoD-8140-Desk-Guide.pptx",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/QM/documents/(U)%202025-11-17_8140DeskGuide_V3.pptx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Guides"
+        },
+        {
+          "id": "dod-8140/8140decisionflowchart",
+          "title": "DoD 8140 Decision Flow Chart",
+          "filename": "DoD-8140-Decision-Flow-Chart.pptx",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/QM/documents/(U)%202025-11-17_8140DecisionFlowChart_V3.pptx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Guides"
+        },
+        {
+          "id": "dod-8140/dod8140proflvlsop",
+          "title": "DoD 8140 Proficiency Level SOP",
+          "filename": "DoD-8140-Proficiency-Level-SOP.pdf",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/QM/documents/(U)%202024-08-30_DoD8140ProfLvlSOP_V1.0.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Guides"
+        },
+        {
+          "id": "dod-8140/dod8140eqp",
+          "title": "DoD 8140 EQP",
+          "filename": "DoD-8140-EQP.pdf",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/IP%20Resources/(U)%202025-08-19_DoD8140%20EQP_V1.2.pdf?ver=WoaCDu-NufeG2ZDT-BMYig%3d%3d",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "qualification"
+          ],
+          "section": "Guides"
+        },
+        {
+          "id": "dod-8140/cwqpapplicationsop",
+          "title": "CWQP Application SOP",
+          "filename": "CWQP-Application-SOP.pdf",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/QM/documents/unclass-cwqp_application_sop.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "qualification"
+          ],
+          "section": "Guides"
+        },
+        {
+          "id": "dod-8140/dcwfworkforceidentificationandcodingguide",
+          "title": "DCWF Workforce Identification and Coding Guide",
+          "filename": "DCWF-Workforce-Identification-and-Coding-Guide.pdf",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/QM/documents/08192025%20DCWF%20Workforce%20Identification%20and%20Coding%20Guide%20V1.6.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "work role"
+          ],
+          "section": "Guides"
+        },
+        {
+          "id": "dod-8140/dodcybertrainingstandardaguidebook",
+          "title": "DoD Cyber Training Standards Guidebook",
+          "filename": "DoD-Cyber-Training-Standards-Guidebook.pdf",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/IP%20Resources/2020-01-01_DoDCyberTrainingStandardaGuideBook_FINAL.pdf?ver=pe_2yb2VXcpmhMCH2EhK5Q%3d%3d",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "training"
+          ],
+          "section": "Guides"
+        },
+        {
+          "id": "dod-8140/militarycybertrainingalignmentinstructions",
+          "title": "Military Cyber Training Alignment Instructions",
+          "filename": "Military-Cyber-Training-Alignment-Instructions.pdf",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/IP%20Resources/(U)%202024-04-19_MilitaryCyberTrainingAlignmentInstructions.pdf?ver=Veaqf94Wmm6lTE9E1lzvNQ%3d%3d",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "training"
+          ],
+          "section": "Guides"
+        },
+        {
+          "id": "dod-8140/cio000538268140suppguidelrningmods",
+          "title": "DoD 8140 Supplemental Guidance and Learning Modules (Memo)",
+          "filename": "Memo-8140-Supplemental-Guidance-and-Learning-Modules.pdf",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/Memorandums/(U)%202026-07-28_CIO000538-26_8140SuppGuideLrningMods.pdf?ver=EQsL9YeNgxJdu4ncWF9_Nw%3d%3d",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "memo"
+          ],
+          "section": "Memos"
+        },
+        {
+          "id": "dod-8140/cio00040126901ecl",
+          "title": "DCWF 901 Executive Cyber Leader (Memo)",
+          "filename": "Memo-DCWF-901-Executive-Cyber-Leader.pdf",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/Memorandums/(U)%202026-06-02_CIO000401-26_901ECL.pdf?ver=yq2QWw9I8LnQ5nzRKk7ASw%3d%3d",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "memo"
+          ],
+          "section": "Memos"
+        },
+        {
+          "id": "dod-8140/catmscio000059268140ctrmemo",
+          "title": "DoD 8140 Contractors (Memo)",
+          "filename": "Memo-8140-Contractors.pdf",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/Memorandums/(U)%202026-05-27_CATMSCIO000059-26_8140CtrMemo_FINAL.pdf?ver=OJ6HCKZ8djbdlTkl2YPqow%3d%3d",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "memo",
+            "contractor"
+          ],
+          "section": "Memos"
+        },
+        {
+          "id": "dod-8140/cio000204268140nduqual",
+          "title": "DoD 8140 Qualification: National Defense University (Memo)",
+          "filename": "Memo-8140-NDU-Qualification.pdf",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/Memorandums/(U)%202026-03-13_CIO000204-26_8140NDUQual.pdf?ver=BK-om-oXy7ALfBXcD9neXg%3d%3d",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "memo"
+          ],
+          "section": "Memos"
+        },
+        {
+          "id": "dod-8140/upr00218425hiringexemption",
+          "title": "Hiring Exemption (Memo)",
+          "filename": "Memo-Hiring-Exemption.pdf",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/Memorandums/UPR002184-25%20SIGNED_HiringExemption.pdf?ver=s8GdCAVXWDhpikfWtDdIwA%3d%3d",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "memo"
+          ],
+          "section": "Memos"
+        },
+        {
+          "id": "dod-8140/itprivilegedusermemo",
+          "title": "IT Privileged User (Memo)",
+          "filename": "Memo-IT-Privileged-User.pdf",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/Memorandums/IT%20Privileged%20User%20Memo_Signed.pdf?ver=wt-MF4hkAL1coNik-KUVXg%3d%3d",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "memo"
+          ],
+          "section": "Memos"
+        },
+        {
+          "id": "dod-8140/dcwfcodingscopeupdate",
+          "title": "DCWF Coding Scope Update (Memo)",
+          "filename": "Memo-DCWF-Coding-Scope-Update.pdf",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/Memorandums/(U)%202024-12-30_DCWFCodingScopeUpdate_FINAL.pdf?ver=vw484ybgBlUIZUUbap0EWw%3d%3d",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "memo"
+          ],
+          "section": "Memos"
+        },
+        {
+          "id": "dod-8140/dcwfenqualmemo",
+          "title": "DCWF Cyber Enabler Qualification (Memo)",
+          "filename": "Memo-DCWF-Cyber-Enabler-Qualification.pdf",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/QM/documents/2025-11-24_DCWFENQualMemoV2.0.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "memo"
+          ],
+          "section": "Memos"
+        },
+        {
+          "id": "dod-8140/dod8140cyberenablermemo",
+          "title": "DoD 8140 Cyber Enablers (Memo)",
+          "filename": "Memo-8140-Cyber-Enablers.pdf",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/QM/documents/unclass-dod8140_cyber_enabler_memo.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "memo"
+          ],
+          "section": "Memos"
+        },
+        {
+          "id": "dod-8140/memowaiverforccna",
+          "title": "Waiver for CCNA (Memo)",
+          "filename": "Memo-Waiver-for-CCNA.pdf",
+          "url": "https://www.cyberworkforce.mil/Portals/157/8140/QM/documents/unclass-memo_waiver_for_ccna.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "memo",
+            "certifications"
+          ],
+          "section": "Memos"
+        },
+        {
+          "id": "dod-8140/dcwftool",
+          "title": "DCWF Work Role Tool",
+          "filename": "DCWF-Tool.xlsx",
+          "url": "https://www.cyberworkforce.mil/Portals/157/Documents/dcwf/(U)%202026-09-25%20DCWF%20Tool%20v5.3.xlsx?ver=jAkjchYKoQE6f0uwkXdoJg%3d%3d",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "work role"
+          ],
+          "section": "Workforce framework (DCWF)"
+        },
+        {
+          "id": "dod-8140/dcwfwralignmenttoelements",
+          "title": "DCWF Work Role Alignment to Elements",
+          "filename": "DCWF-Work-Role-Alignment-to-Elements.pdf",
+          "url": "https://www.cyberworkforce.mil/Portals/157/Documents/dcwf/(U)%202026-09-25%20DCWF%20WR%20Alignment%20to%20Elements.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "work role"
+          ],
+          "section": "Workforce framework (DCWF)"
+        },
+        {
+          "id": "dod-8140/dcwfdowfactsheet",
+          "title": "DCWF Fact Sheet",
+          "filename": "DCWF-Fact-Sheet.pdf",
+          "url": "https://www.cyberworkforce.mil/Portals/157/Documents/dcwf/DCWF_DoW-Factsheet_2026_V2.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "overview"
+          ],
+          "section": "Workforce framework (DCWF)"
+        },
+        {
+          "id": "dod-8140/revisionprocessguide",
+          "title": "DCWF Revision Process Guide",
+          "filename": "DCWF-Revision-Process-Guide.pdf",
+          "url": "https://www.cyberworkforce.mil/Portals/157/Documents/dcwf/unclass-revision_process_guide_v2.0.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Workforce framework (DCWF)"
+        }
+      ]
     }
   }
 }
