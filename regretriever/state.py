@@ -8,6 +8,7 @@ import os
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Optional
 
 STATE_FILENAME = ".regretriever-state.json"
 _SCHEMA_VERSION = 1
@@ -60,6 +61,12 @@ class StateFile:
         with self._lock:
             return dict(self._entries)
 
+    def entry(self, path: Path) -> Optional[dict]:
+        """The record for *path*, or None if it is not tracked."""
+        with self._lock:
+            found = self._entries.get(self._key(path))
+            return dict(found) if found is not None else None
+
     def get_service_total(self, key: str) -> int:
         """Return the last-known expected doc count for a service, or 0 if unknown."""
         with self._lock:
@@ -87,13 +94,31 @@ class StateFile:
             self._entries[key] = entry
             self._save()
 
-    def record(self, path: Path, url: str) -> None:
-        """Hash a freshly downloaded file and persist its metadata."""
-        entry = _build_entry(path, url)
+    def record(self, path: Path, url: str, **details: str) -> None:
+        """Hash a freshly downloaded file and persist its metadata.
+
+        *details* are kept with the record, e.g. ``converted="web page saved as PDF"`` or
+        ``source_sha256`` (the hash of the text a converted file was made from).
+        """
+        entry = {**_build_entry(path, url), **details}
         key = self._key(path)
         with self._lock:
             self._entries[key] = entry
             self._save()
+
+    def move(self, old: Path, new: Path) -> None:
+        """The file at *old* now lives at *new*: carry its record over."""
+        with self._lock:
+            entry = self._entries.pop(self._key(old), None)
+            if entry is not None:
+                self._entries[self._key(new)] = entry
+                self._save()
+
+    def forget(self, path: Path) -> None:
+        """Drop the record for *path* (the file was replaced by another)."""
+        with self._lock:
+            if self._entries.pop(self._key(path), None) is not None:
+                self._save()
 
     # ------------------------------------------------------------------
     # Internal

@@ -583,12 +583,37 @@ def download_document(
             ok, msg = playwright_download_file(url, dest, force=force, state=state)
         elif doc.fetch == "browser-navigate":
             ok, msg = playwright_navigate_file(url, dest, force=force, referer=referer, state=state)
+        elif doc.fetch == "page-pdf":
+            ok, msg = save_page_as_pdf(url, dest, force=force, state=state)
         else:
             ok, msg = download_file(session, url, dest, force=force, referer=referer, state=state)
         if ok:
             return True, msg, url
         failures.append(msg if len(doc.urls) == 1 else f"{url}: {msg}")
     return False, "; ".join(failures), doc.url
+
+
+def save_page_as_pdf(
+    url: str, dest: Path, *, force: bool = False, state: Optional["StateFile"] = None
+) -> tuple[bool, str]:
+    """Save the web page at *url* as a PDF at *dest*. Returns (success, message) like
+    download_file(). Needs the browser support (the same browser as the fallback)."""
+    from .pdf import CONVERTED_PAGE, page_to_pdf, retire_page_copy
+
+    if is_current(dest, url, force, state):
+        retire_page_copy(dest, state)
+        return True, "skipped"
+    if not playwright_available():
+        return False, "saving a web page as PDF needs the browser support, which is not installed"
+    time.sleep(RATE_LIMIT_DELAY)
+    try:
+        page_to_pdf(url, dest)
+    except FetchError as exc:
+        return False, str(exc)
+    if state is not None:
+        state.record(dest, url, converted=CONVERTED_PAGE)
+    retire_page_copy(dest, state)
+    return True, "downloaded"
 
 
 def dry_run_status(dest: Path, url: str, force: bool, state: Optional["StateFile"]) -> str:

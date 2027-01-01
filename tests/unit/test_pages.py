@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 import regretriever.downloaders.pages as pages_mod
-from regretriever.catalog import DocumentEntry
+from regretriever.catalog import DocumentEntry, load_catalog
 from regretriever.downloaders import cmmc
 from regretriever.downloaders.base import FetchError
 
@@ -270,11 +270,92 @@ def test_cisa_directive_filters(slug, bod, ed):
 
 
 @pytest.mark.unit
-def test_directive_pages_are_saved_as_html():
+def test_directive_pages_are_saved_as_pdf():
     assert pages_mod.filename_for(D + "bod-18-01-enhance-email-and-web-security") == (
-        "bod-18-01-enhance-email-and-web-security.html"
+        "bod-18-01-enhance-email-and-web-security.pdf"
     )
-    assert pages_mod.filename_for(D + "bod-18-01-x/") == "bod-18-01-x.html"
+    assert pages_mod.filename_for(D + "bod-18-01-x/") == "bod-18-01-x.pdf"
+    assert pages_mod.filename_for("https://www.cisa.gov/f/kev.json") == "kev.json"
+
+
+@pytest.mark.unit
+def test_page_links_are_fetched_as_pdf_and_files_over_http(monkeypatch):
+    html = f'<a href="{D}bod-18-01-x">BOD</a><a href="/f/kev.csv">CSV</a>'
+    monkeypatch.setattr(pages_mod, "read_page", lambda u, s=None: (html, "https://www.cisa.gov/"))
+    docs, *_ = pages_mod.collect_documents(
+        "cisa-bod", ("https://www.cisa.gov/",), (), lambda u, t: True
+    )
+    assert [(d.filename, d.fetch) for d in docs] == [
+        ("bod-18-01-x.pdf", "page-pdf"),
+        ("kev.csv", "http"),
+    ]
+
+
+@pytest.mark.unit
+def test_bundled_directives_are_pdf_pages():
+    cat = load_catalog()
+    for key in ("cisa-bod", "cisa-ed"):
+        docs = cat.framework(key).documents
+        assert docs
+        assert all(d.fetch == "page-pdf" and d.filename.endswith(".pdf") for d in docs)
+
+
+@pytest.mark.unit
+def test_save_page_as_pdf_records_source_and_replaces_old_html(monkeypatch, tmp_path):
+    from regretriever.downloaders import base
+    from regretriever.downloaders import pdf as pdf_mod
+    from regretriever.state import StateFile
+
+    calls: list[str] = []
+
+    def fake_page_to_pdf(url, dest):
+        calls.append(url)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(b"%PDF-1.7 page")
+
+    monkeypatch.setattr(pdf_mod, "page_to_pdf", fake_page_to_pdf)
+    monkeypatch.setattr(base, "playwright_available", lambda: True)
+    monkeypatch.setattr(base, "RATE_LIMIT_DELAY", 0)
+    state = StateFile(tmp_path)
+    old = tmp_path / "cisa-bod" / "bod-18-01-x.html"
+    old.parent.mkdir(parents=True)
+    old.write_text("<html>old</html>")
+    state.record(old, D + "bod-18-01-x")
+    dest = tmp_path / "cisa-bod" / "bod-18-01-x.pdf"
+
+    assert base.save_page_as_pdf(D + "bod-18-01-x", dest, state=state) == (True, "downloaded")
+    record = state.entry(dest)
+    assert record is not None and record["converted"] == pdf_mod.CONVERTED_PAGE
+    assert record["url"] == D + "bod-18-01-x"
+    assert not old.exists() and state.entry(old) is None
+
+    assert base.save_page_as_pdf(D + "bod-18-01-x", dest, state=state) == (True, "skipped")
+    assert calls == [D + "bod-18-01-x"]
+
+
+@pytest.mark.unit
+def test_save_page_as_pdf_failure_reports_the_reason(monkeypatch, tmp_path):
+    from regretriever.downloaders import base
+    from regretriever.downloaders import pdf as pdf_mod
+
+    def refuse(url, dest):
+        raise FetchError(url, "HTTP 404", 404)
+
+    monkeypatch.setattr(pdf_mod, "page_to_pdf", refuse)
+    monkeypatch.setattr(base, "playwright_available", lambda: True)
+    monkeypatch.setattr(base, "RATE_LIMIT_DELAY", 0)
+    ok, msg = base.save_page_as_pdf(D + "gone", tmp_path / "gone.pdf")
+    assert not ok and "HTTP 404" in msg
+
+
+@pytest.mark.unit
+def test_pdf_footer_names_source_and_date():
+    from datetime import date
+
+    from regretriever.downloaders.pdf import footer_html
+
+    footer = footer_html("https://www.cisa.gov/a?b=1&c=2", date(2026, 12, 31))
+    assert "https://www.cisa.gov/a?b=1&amp;c=2" in footer and "2026-12-31" in footer
 
 
 @pytest.mark.unit

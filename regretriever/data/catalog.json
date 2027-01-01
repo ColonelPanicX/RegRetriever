@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-10",
+  "updated": "2026-12-31",
   "frameworks": {
     "cmmc": {
       "publisher": "DoD CIO (Department of War CIO)",
@@ -291,7 +291,7 @@
         {
           "id": "dfars-far/far-4.19",
           "title": "FAR Subpart 4.19 Basic Safeguarding of Covered Contractor Information Systems",
-          "filename": "FAR-Subpart-4.19-Basic-Safeguarding-of-Covered-Contractor-Information-Systems.html",
+          "filename": "FAR-Subpart-4.19-Basic-Safeguarding-of-Covered-Contractor-Information-Systems.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=4&subpart=4.19",
           "fetch": "http",
           "keywords": [
@@ -306,7 +306,7 @@
         {
           "id": "dfars-far/far-52.204-21",
           "title": "FAR 52.204-21 Basic Safeguarding of Covered Contractor Information Systems",
-          "filename": "FAR-52.204-21-Basic-Safeguarding-of-Covered-Contractor-Information-Systems.html",
+          "filename": "FAR-52.204-21-Basic-Safeguarding-of-Covered-Contractor-Information-Systems.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=52&section=52.204-21",
           "fetch": "http",
           "keywords": [
@@ -321,7 +321,7 @@
         {
           "id": "dfars-far/far-4.21",
           "title": "FAR Subpart 4.21 Prohibition on Contracting for Certain Telecommunications and Video Surveillance Services or Equipment",
-          "filename": "FAR-Subpart-4.21-Prohibition-on-Contracting-for-Certain-Telecommunications-and-Video.html",
+          "filename": "FAR-Subpart-4.21-Prohibition-on-Contracting-for-Certain-Telecommunications-and-Video.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=4&subpart=4.21",
           "fetch": "http",
           "keywords": [
@@ -337,7 +337,7 @@
         {
           "id": "dfars-far/far-52.204-23",
           "title": "FAR 52.204-23 Prohibition on Contracting for Hardware, Software, and Services Developed or Provided by Kaspersky Lab Covered Entities",
-          "filename": "FAR-52.204-23-Prohibition-on-Contracting-for-Hardware-Software-and-Services.html",
+          "filename": "FAR-52.204-23-Prohibition-on-Contracting-for-Hardware-Software-and-Services.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=52&section=52.204-23",
           "fetch": "http",
           "keywords": [
@@ -352,7 +352,7 @@
         {
           "id": "dfars-far/far-52.204-24",
           "title": "FAR 52.204-24 Representation Regarding Certain Telecommunications and Video Surveillance Services or Equipment",
-          "filename": "FAR-52.204-24-Representation-Regarding-Certain-Telecommunications-and-Video-Surveillance-Services.html",
+          "filename": "FAR-52.204-24-Representation-Regarding-Certain-Telecommunications-and-Video-Surveillance-Services.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=52&section=52.204-24",
           "fetch": "http",
           "keywords": [
@@ -367,7 +367,7 @@
         {
           "id": "dfars-far/far-52.204-25",
           "title": "FAR 52.204-25 Prohibition on Contracting for Certain Telecommunications and Video Surveillance Services or Equipment",
-          "filename": "FAR-52.204-25-Prohibition-on-Contracting-for-Certain-Telecommunications-and-Video.html",
+          "filename": "FAR-52.204-25-Prohibition-on-Contracting-for-Certain-Telecommunications-and-Video.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=52&section=52.204-25",
           "fetch": "http",
           "keywords": [
@@ -382,7 +382,7 @@
         {
           "id": "dfars-far/far-52.204-26",
           "title": "FAR 52.204-26 Covered Telecommunications Equipment or Services—Representation",
-          "filename": "FAR-52.204-26-Covered-Telecommunications-Equipment-or-Services-Representation.html",
+          "filename": "FAR-52.204-26-Covered-Telecommunications-Equipment-or-Services-Representation.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=52&section=52.204-26",
           "fetch": "http",
           "keywords": [
@@ -397,7 +397,7 @@
         {
           "id": "dfars-far/far-52.204-27",
           "title": "FAR 52.204-27 Prohibition on a ByteDance Covered Application",
-          "filename": "FAR-52.204-27-Prohibition-on-a-ByteDance-Covered-Application.html",
+          "filename": "FAR-52.204-27-Prohibition-on-a-ByteDance-Covered-Application.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=52&section=52.204-27",
           "fetch": "http",
           "keywords": [
@@ -412,7 +412,7 @@
         {
           "id": "dfars-far/far-4.23",
           "title": "FAR Subpart 4.23 Federal Acquisition Security Council",
-          "filename": "FAR-Subpart-4.23-Federal-Acquisition-Security-Council.html",
+          "filename": "FAR-Subpart-4.23-Federal-Acquisition-Security-Council.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=4&subpart=4.23",
           "fetch": "http",
           "keywords": [
@@ -428,7 +428,7 @@
         {
           "id": "dfars-far/far-52.204-28",
           "title": "FAR 52.204-28 Federal Acquisition Supply Chain Security Act Orders—Federal Supply Schedules, Governmentwide Acquisition Contracts, and Multi-Agency Contracts",
-          "filename": "FAR-52.204-28-Federal-Acquisition-Supply-Chain-Security-Act-Orders-Federal.html",
+          "filename": "FAR-52.204-28-Federal-Acquisition-Supply-Chain-Security-Act-Orders-Federal.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=52&section=52.204-28",
           "fetch": "http",
           "keywords": [
@@ -443,7 +443,7 @@
         {
           "id": "dfars-far/far-52.204-29",
           "title": "FAR 52.204-29 Federal Acquisition Supply Chain Security Act Orders—Representation and Disclosures",
-          "filename": "FAR-52.204-29-Federal-Acquisition-Supply-Chain-Security-Act-Orders-Representation.html",
+          "filename": "FAR-52.204-29-Federal-Acquisition-Supply-Chain-Security-Act-Orders-Representation.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=52&section=52.204-29",
           "fetch": "http",
           "keywords": [
@@ -458,7 +458,7 @@
         {
           "id": "dfars-far/far-52.204-30",
           "title": "FAR 52.204-30 Federal Acquisition Supply Chain Security Act Orders—Prohibition",
-          "filename": "FAR-52.204-30-Federal-Acquisition-Supply-Chain-Security-Act-Orders-Prohibition.html",
+          "filename": "FAR-52.204-30-Federal-Acquisition-Supply-Chain-Security-Act-Orders-Prohibition.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=52&section=52.204-30",
           "fetch": "http",
           "keywords": [
@@ -473,7 +473,7 @@
         {
           "id": "dfars-far/far-52.239-1",
           "title": "FAR 52.239-1 Privacy or Security Safeguards",
-          "filename": "FAR-52.239-1-Privacy-or-Security-Safeguards.html",
+          "filename": "FAR-52.239-1-Privacy-or-Security-Safeguards.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=52&section=52.239-1",
           "fetch": "http",
           "keywords": [
@@ -488,7 +488,7 @@
         {
           "id": "dfars-far/dfars-204.73",
           "title": "DFARS Subpart 204.73 Safeguarding Covered Defense Information and Cyber Incident Reporting",
-          "filename": "DFARS-Subpart-204.73-Safeguarding-Covered-Defense-Information-and-Cyber-Incident-Reporting.html",
+          "filename": "DFARS-Subpart-204.73-Safeguarding-Covered-Defense-Information-and-Cyber-Incident-Reporting.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=204&subpart=204.73",
           "fetch": "http",
           "keywords": [
@@ -504,7 +504,7 @@
         {
           "id": "dfars-far/dfars-204.75",
           "title": "DFARS Subpart 204.75 Cybersecurity Maturity Model Certification",
-          "filename": "DFARS-Subpart-204.75-Cybersecurity-Maturity-Model-Certification.html",
+          "filename": "DFARS-Subpart-204.75-Cybersecurity-Maturity-Model-Certification.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=204&subpart=204.75",
           "fetch": "http",
           "keywords": [
@@ -518,7 +518,7 @@
         {
           "id": "dfars-far/dfars-239.76",
           "title": "DFARS Subpart 239.76 Cloud Computing",
-          "filename": "DFARS-Subpart-239.76-Cloud-Computing.html",
+          "filename": "DFARS-Subpart-239.76-Cloud-Computing.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=239&subpart=239.76",
           "fetch": "http",
           "keywords": [
@@ -532,7 +532,7 @@
         {
           "id": "dfars-far/dfars-252.204-7008",
           "title": "DFARS 252.204-7008 Compliance with safeguarding covered defense information controls",
-          "filename": "DFARS-252.204-7008-Compliance-with-safeguarding-covered-defense-information-controls.html",
+          "filename": "DFARS-252.204-7008-Compliance-with-safeguarding-covered-defense-information-controls.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.204-7008",
           "fetch": "http",
           "keywords": [
@@ -547,7 +547,7 @@
         {
           "id": "dfars-far/dfars-252.204-7009",
           "title": "DFARS 252.204-7009 Limitations on the Use or Disclosure of Third-Party Contractor Reported Cyber Incident Information",
-          "filename": "DFARS-252.204-7009-Limitations-on-the-Use-or-Disclosure-of-Third.html",
+          "filename": "DFARS-252.204-7009-Limitations-on-the-Use-or-Disclosure-of-Third.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.204-7009",
           "fetch": "http",
           "keywords": [
@@ -561,7 +561,7 @@
         {
           "id": "dfars-far/dfars-252.204-7012",
           "title": "DFARS 252.204-7012 Safeguarding Covered Defense Information and Cyber Incident Reporting",
-          "filename": "DFARS-252.204-7012-Safeguarding-Covered-Defense-Information-and-Cyber-Incident-Reporting.html",
+          "filename": "DFARS-252.204-7012-Safeguarding-Covered-Defense-Information-and-Cyber-Incident-Reporting.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.204-7012",
           "fetch": "http",
           "keywords": [
@@ -577,7 +577,7 @@
         {
           "id": "dfars-far/dfars-252.204-7016",
           "title": "DFARS 252.204-7016 Covered Defense Telecommunications Equipment or Services—Representation",
-          "filename": "DFARS-252.204-7016-Covered-Defense-Telecommunications-Equipment-or-Services-Representation.html",
+          "filename": "DFARS-252.204-7016-Covered-Defense-Telecommunications-Equipment-or-Services-Representation.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.204-7016",
           "fetch": "http",
           "keywords": [
@@ -592,7 +592,7 @@
         {
           "id": "dfars-far/dfars-252.204-7017",
           "title": "DFARS 252.204-7017 Prohibition on the Acquisition of Covered Defense Telecommunications Equipment or Services—Representation",
-          "filename": "DFARS-252.204-7017-Prohibition-on-the-Acquisition-of-Covered-Defense-Telecommunications.html",
+          "filename": "DFARS-252.204-7017-Prohibition-on-the-Acquisition-of-Covered-Defense-Telecommunications.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.204-7017",
           "fetch": "http",
           "keywords": [
@@ -607,7 +607,7 @@
         {
           "id": "dfars-far/dfars-252.204-7018",
           "title": "DFARS 252.204-7018 Prohibition on the Acquisition of Covered Defense Telecommunications Equipment or Services",
-          "filename": "DFARS-252.204-7018-Prohibition-on-the-Acquisition-of-Covered-Defense-Telecommunications.html",
+          "filename": "DFARS-252.204-7018-Prohibition-on-the-Acquisition-of-Covered-Defense-Telecommunications.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.204-7018",
           "fetch": "http",
           "keywords": [
@@ -622,7 +622,7 @@
         {
           "id": "dfars-far/dfars-252.204-7019",
           "title": "DFARS 252.204-7019 Notice of NIST SP 800-171 DoD Assessment Requirements",
-          "filename": "DFARS-252.204-7019-Notice-of-NIST-SP-800-171-DoD-Assessment.html",
+          "filename": "DFARS-252.204-7019-Notice-of-NIST-SP-800-171-DoD-Assessment.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.204-7019",
           "fetch": "http",
           "keywords": [
@@ -637,7 +637,7 @@
         {
           "id": "dfars-far/dfars-252.204-7020",
           "title": "DFARS 252.204-7020 NIST SP 800-171 DoD Assessment Requirements",
-          "filename": "DFARS-252.204-7020-NIST-SP-800-171-DoD-Assessment-Requirements.html",
+          "filename": "DFARS-252.204-7020-NIST-SP-800-171-DoD-Assessment-Requirements.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.204-7020",
           "fetch": "http",
           "keywords": [
@@ -652,7 +652,7 @@
         {
           "id": "dfars-far/dfars-252.204-7021",
           "title": "DFARS 252.204-7021 Contractor Compliance With the Cybersecurity Maturity Model Certification Level Requirements",
-          "filename": "DFARS-252.204-7021-Contractor-Compliance-With-the-Cybersecurity-Maturity-Model-Certification.html",
+          "filename": "DFARS-252.204-7021-Contractor-Compliance-With-the-Cybersecurity-Maturity-Model-Certification.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.204-7021",
           "fetch": "http",
           "keywords": [
@@ -666,7 +666,7 @@
         {
           "id": "dfars-far/dfars-252.204-7024",
           "title": "DFARS 252.204-7024 Notice on the Use of the Supplier Performance Risk System",
-          "filename": "DFARS-252.204-7024-Notice-on-the-Use-of-the-Supplier-Performance.html",
+          "filename": "DFARS-252.204-7024-Notice-on-the-Use-of-the-Supplier-Performance.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.204-7024",
           "fetch": "http",
           "keywords": [
@@ -680,7 +680,7 @@
         {
           "id": "dfars-far/dfars-252.204-7025",
           "title": "DFARS 252.204-7025 Notice of Cybersecurity Maturity Model Certification Level Requirements",
-          "filename": "DFARS-252.204-7025-Notice-of-Cybersecurity-Maturity-Model-Certification-Level-Requirements.html",
+          "filename": "DFARS-252.204-7025-Notice-of-Cybersecurity-Maturity-Model-Certification-Level-Requirements.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.204-7025",
           "fetch": "http",
           "keywords": [
@@ -694,7 +694,7 @@
         {
           "id": "dfars-far/dfars-252.239-7001",
           "title": "DFARS 252.239-7001 Information Assurance Contractor Training and Certification",
-          "filename": "DFARS-252.239-7001-Information-Assurance-Contractor-Training-and-Certification.html",
+          "filename": "DFARS-252.239-7001-Information-Assurance-Contractor-Training-and-Certification.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.239-7001",
           "fetch": "http",
           "keywords": [
@@ -709,7 +709,7 @@
         {
           "id": "dfars-far/dfars-252.239-7009",
           "title": "DFARS 252.239-7009 Representation of use of cloud computing",
-          "filename": "DFARS-252.239-7009-Representation-of-use-of-cloud-computing.html",
+          "filename": "DFARS-252.239-7009-Representation-of-use-of-cloud-computing.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.239-7009",
           "fetch": "http",
           "keywords": [
@@ -723,7 +723,7 @@
         {
           "id": "dfars-far/dfars-252.239-7010",
           "title": "DFARS 252.239-7010 Cloud Computing Services",
-          "filename": "DFARS-252.239-7010-Cloud-Computing-Services.html",
+          "filename": "DFARS-252.239-7010-Cloud-Computing-Services.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.239-7010",
           "fetch": "http",
           "keywords": [
@@ -738,7 +738,7 @@
         {
           "id": "dfars-far/dfars-252.239-7017",
           "title": "DFARS 252.239-7017 Notice of Supply Chain Risk",
-          "filename": "DFARS-252.239-7017-Notice-of-Supply-Chain-Risk.html",
+          "filename": "DFARS-252.239-7017-Notice-of-Supply-Chain-Risk.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.239-7017",
           "fetch": "http",
           "keywords": [
@@ -752,7 +752,7 @@
         {
           "id": "dfars-far/dfars-252.239-7018",
           "title": "DFARS 252.239-7018 Supply Chain Risk",
-          "filename": "DFARS-252.239-7018-Supply-Chain-Risk.html",
+          "filename": "DFARS-252.239-7018-Supply-Chain-Risk.pdf",
           "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-48?part=252&section=252.239-7018",
           "fetch": "http",
           "keywords": [
@@ -779,10 +779,10 @@
         {
           "id": "cisa-bod/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk",
           "title": "BOD 26-04: Implementation Guidance for Prioritizing Security Updates Based on Risk",
-          "filename": "bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk.html",
+          "filename": "bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk.pdf",
           "url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "bod",
@@ -793,10 +793,10 @@
         {
           "id": "cisa-bod/bod-26-04-prioritizing-security-updates-based-risk",
           "title": "BOD 26-04: Prioritizing Security Updates Based on Risk",
-          "filename": "bod-26-04-prioritizing-security-updates-based-risk.html",
+          "filename": "bod-26-04-prioritizing-security-updates-based-risk.pdf",
           "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "bod"
@@ -806,10 +806,10 @@
         {
           "id": "cisa-bod/bod-26-02-mitigating-risk-end-support-edge-devices",
           "title": "BOD 26-02: Mitigating Risk From End-of-Support Edge Devices",
-          "filename": "bod-26-02-mitigating-risk-end-support-edge-devices.html",
+          "filename": "bod-26-02-mitigating-risk-end-support-edge-devices.pdf",
           "url": "https://www.cisa.gov/news-events/directives/bod-26-02-mitigating-risk-end-support-edge-devices",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "bod"
@@ -819,10 +819,10 @@
         {
           "id": "cisa-bod/bod-25-01-implementing-secure-practices-cloud-services",
           "title": "BOD 25-01: Implementing Secure Practices for Cloud Services",
-          "filename": "bod-25-01-implementing-secure-practices-cloud-services.html",
+          "filename": "bod-25-01-implementing-secure-practices-cloud-services.pdf",
           "url": "https://www.cisa.gov/news-events/directives/bod-25-01-implementing-secure-practices-cloud-services",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "bod"
@@ -832,10 +832,10 @@
         {
           "id": "cisa-bod/bod-25-01-implementation-guidance-implementing-secure-practices-cloud-services",
           "title": "BOD 25-01: Implementation Guidance for Implementing Secure Practices for Cloud Services",
-          "filename": "bod-25-01-implementation-guidance-implementing-secure-practices-cloud-services.html",
+          "filename": "bod-25-01-implementation-guidance-implementing-secure-practices-cloud-services.pdf",
           "url": "https://www.cisa.gov/news-events/directives/bod-25-01-implementation-guidance-implementing-secure-practices-cloud-services",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "bod",
@@ -846,10 +846,10 @@
         {
           "id": "cisa-bod/binding-operational-directive-23-02",
           "title": "BOD 23-02: Mitigating the Risk from Internet-Exposed Management Interfaces",
-          "filename": "binding-operational-directive-23-02.html",
+          "filename": "binding-operational-directive-23-02.pdf",
           "url": "https://www.cisa.gov/news-events/directives/binding-operational-directive-23-02",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "bod"
@@ -859,10 +859,10 @@
         {
           "id": "cisa-bod/bod-23-02-implementation-guidance-mitigating-risk-internet-exposed-management-interfaces",
           "title": "BOD 23-02: Implementation Guidance for Mitigating the Risk from Internet-Exposed Management Interfaces",
-          "filename": "bod-23-02-implementation-guidance-mitigating-risk-internet-exposed-management-interfaces.html",
+          "filename": "bod-23-02-implementation-guidance-mitigating-risk-internet-exposed-management-interfaces.pdf",
           "url": "https://www.cisa.gov/news-events/directives/bod-23-02-implementation-guidance-mitigating-risk-internet-exposed-management-interfaces",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "bod",
@@ -873,10 +873,10 @@
         {
           "id": "cisa-bod/bod-23-01-implementation-guidance-improving-asset-visibility-and-vulnerability-detection-federal",
           "title": "BOD 23-01: Implementation Guidance for Improving Asset Visibility and Vulnerability Detection on Federal Networks",
-          "filename": "bod-23-01-implementation-guidance-improving-asset-visibility-and-vulnerability-detection-federal.html",
+          "filename": "bod-23-01-implementation-guidance-improving-asset-visibility-and-vulnerability-detection-federal.pdf",
           "url": "https://www.cisa.gov/news-events/directives/bod-23-01-implementation-guidance-improving-asset-visibility-and-vulnerability-detection-federal",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "bod",
@@ -887,10 +887,10 @@
         {
           "id": "cisa-bod/bod-23-01-improving-asset-visibility-and-vulnerability-detection-federal-networks",
           "title": "BOD 23-01: Improving Asset Visibility and Vulnerability Detection on Federal Networks",
-          "filename": "bod-23-01-improving-asset-visibility-and-vulnerability-detection-federal-networks.html",
+          "filename": "bod-23-01-improving-asset-visibility-and-vulnerability-detection-federal-networks.pdf",
           "url": "https://www.cisa.gov/news-events/directives/bod-23-01-improving-asset-visibility-and-vulnerability-detection-federal-networks",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "bod"
@@ -900,10 +900,10 @@
         {
           "id": "cisa-bod/bod-20-01-develop-and-publish-vulnerability-disclosure-policy",
           "title": "BOD 20-01: Develop and Publish a Vulnerability Disclosure Policy",
-          "filename": "bod-20-01-develop-and-publish-vulnerability-disclosure-policy.html",
+          "filename": "bod-20-01-develop-and-publish-vulnerability-disclosure-policy.pdf",
           "url": "https://www.cisa.gov/news-events/directives/bod-20-01-develop-and-publish-vulnerability-disclosure-policy",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "bod"
@@ -913,10 +913,10 @@
         {
           "id": "cisa-bod/bod-18-02-securing-high-value-assets",
           "title": "BOD 18-02: Securing High Value Assets",
-          "filename": "bod-18-02-securing-high-value-assets.html",
+          "filename": "bod-18-02-securing-high-value-assets.pdf",
           "url": "https://www.cisa.gov/news-events/directives/bod-18-02-securing-high-value-assets",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "bod"
@@ -926,10 +926,10 @@
         {
           "id": "cisa-bod/bod-18-01-enhance-email-and-web-security",
           "title": "BOD 18-01: Enhance Email and Web Security",
-          "filename": "bod-18-01-enhance-email-and-web-security.html",
+          "filename": "bod-18-01-enhance-email-and-web-security.pdf",
           "url": "https://www.cisa.gov/news-events/directives/bod-18-01-enhance-email-and-web-security",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "bod"
@@ -939,10 +939,10 @@
         {
           "id": "cisa-bod/bod-17-01-removal-kaspersky-branded-products",
           "title": "BOD 17-01: Removal of Kaspersky-branded Products",
-          "filename": "bod-17-01-removal-kaspersky-branded-products.html",
+          "filename": "bod-17-01-removal-kaspersky-branded-products.pdf",
           "url": "https://www.cisa.gov/news-events/directives/bod-17-01-removal-kaspersky-branded-products",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "bod"
@@ -952,10 +952,10 @@
         {
           "id": "cisa-bod/bod-16-03-2016-agency-cybersecurity-reporting-requirements",
           "title": "BOD 16-03: 2016 Agency Cybersecurity Reporting Requirements",
-          "filename": "bod-16-03-2016-agency-cybersecurity-reporting-requirements.html",
+          "filename": "bod-16-03-2016-agency-cybersecurity-reporting-requirements.pdf",
           "url": "https://www.cisa.gov/news-events/directives/bod-16-03-2016-agency-cybersecurity-reporting-requirements",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "bod"
@@ -965,10 +965,10 @@
         {
           "id": "cisa-bod/bod-16-02-threat-network-infrastructure-devices",
           "title": "BOD 16-02: Threat to Network Infrastructure Devices",
-          "filename": "bod-16-02-threat-network-infrastructure-devices.html",
+          "filename": "bod-16-02-threat-network-infrastructure-devices.pdf",
           "url": "https://www.cisa.gov/news-events/directives/bod-16-02-threat-network-infrastructure-devices",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "bod"
@@ -991,10 +991,10 @@
         {
           "id": "cisa-ed/v1-ed-25-03-identify-and-mitigate-potential-compromise-cisco-devices",
           "title": "V1: ED 25-03: Identify and Mitigate Potential Compromise of Cisco Devices",
-          "filename": "v1-ed-25-03-identify-and-mitigate-potential-compromise-cisco-devices.html",
+          "filename": "v1-ed-25-03-identify-and-mitigate-potential-compromise-cisco-devices.pdf",
           "url": "https://www.cisa.gov/news-events/directives/v1-ed-25-03-identify-and-mitigate-potential-compromise-cisco-devices",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "ed"
@@ -1004,10 +1004,10 @@
         {
           "id": "cisa-ed/v1-ed-26-03-mitigate-vulnerabilities-cisco-sd-wan-systems",
           "title": "V1: ED 26-03: Mitigate Vulnerabilities in Cisco SD-WAN Systems",
-          "filename": "v1-ed-26-03-mitigate-vulnerabilities-cisco-sd-wan-systems.html",
+          "filename": "v1-ed-26-03-mitigate-vulnerabilities-cisco-sd-wan-systems.pdf",
           "url": "https://www.cisa.gov/news-events/directives/v1-ed-26-03-mitigate-vulnerabilities-cisco-sd-wan-systems",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "ed"
@@ -1017,10 +1017,10 @@
         {
           "id": "cisa-ed/ed-26-03-mitigate-vulnerabilities-cisco-sd-wan-systems",
           "title": "ED 26-03: Mitigate Vulnerabilities in Cisco SD-WAN Systems",
-          "filename": "ed-26-03-mitigate-vulnerabilities-cisco-sd-wan-systems.html",
+          "filename": "ed-26-03-mitigate-vulnerabilities-cisco-sd-wan-systems.pdf",
           "url": "https://www.cisa.gov/news-events/directives/ed-26-03-mitigate-vulnerabilities-cisco-sd-wan-systems",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "ed"
@@ -1030,10 +1030,10 @@
         {
           "id": "cisa-ed/supplemental-direction-ed-26-03-hunt-and-hardening-guidance-cisco-sd-wan-systems",
           "title": "Supplemental Direction ED 26-03: Hunt and Hardening Guidance for Cisco SD-WAN Systems",
-          "filename": "supplemental-direction-ed-26-03-hunt-and-hardening-guidance-cisco-sd-wan-systems.html",
+          "filename": "supplemental-direction-ed-26-03-hunt-and-hardening-guidance-cisco-sd-wan-systems.pdf",
           "url": "https://www.cisa.gov/news-events/directives/supplemental-direction-ed-26-03-hunt-and-hardening-guidance-cisco-sd-wan-systems",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "ed",
@@ -1044,10 +1044,10 @@
         {
           "id": "cisa-ed/ed-26-01-mitigate-vulnerabilities-f5-devices",
           "title": "ED 26-01: Mitigate Vulnerabilities in F5 Devices",
-          "filename": "ed-26-01-mitigate-vulnerabilities-f5-devices.html",
+          "filename": "ed-26-01-mitigate-vulnerabilities-f5-devices.pdf",
           "url": "https://www.cisa.gov/news-events/directives/ed-26-01-mitigate-vulnerabilities-f5-devices",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "ed"
@@ -1057,10 +1057,10 @@
         {
           "id": "cisa-ed/ed-25-03-identify-and-mitigate-potential-compromise-cisco-devices",
           "title": "ED 25-03: Identify and Mitigate Potential Compromise of Cisco Devices",
-          "filename": "ed-25-03-identify-and-mitigate-potential-compromise-cisco-devices.html",
+          "filename": "ed-25-03-identify-and-mitigate-potential-compromise-cisco-devices.pdf",
           "url": "https://www.cisa.gov/news-events/directives/ed-25-03-identify-and-mitigate-potential-compromise-cisco-devices",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "ed"
@@ -1070,10 +1070,10 @@
         {
           "id": "cisa-ed/supplemental-direction-ed-25-03-core-dump-and-hunt-instructions",
           "title": "Supplemental Direction ED 25-03: Core Dump and Hunt Instructions",
-          "filename": "supplemental-direction-ed-25-03-core-dump-and-hunt-instructions.html",
+          "filename": "supplemental-direction-ed-25-03-core-dump-and-hunt-instructions.pdf",
           "url": "https://www.cisa.gov/news-events/directives/supplemental-direction-ed-25-03-core-dump-and-hunt-instructions",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "ed",
@@ -1084,10 +1084,10 @@
         {
           "id": "cisa-ed/ed-25-02-mitigate-microsoft-exchange-vulnerability",
           "title": "ED 25-02: Mitigate Microsoft Exchange Vulnerability",
-          "filename": "ed-25-02-mitigate-microsoft-exchange-vulnerability.html",
+          "filename": "ed-25-02-mitigate-microsoft-exchange-vulnerability.pdf",
           "url": "https://www.cisa.gov/news-events/directives/ed-25-02-mitigate-microsoft-exchange-vulnerability",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "ed"
@@ -1097,10 +1097,10 @@
         {
           "id": "cisa-ed/supplemental-direction-v2-ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure",
           "title": "Supplemental Direction V2: ED 24-01: Mitigate Ivanti Connect Secure and Ivanti Policy Secure Vulnerabilities",
-          "filename": "supplemental-direction-v2-ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure.html",
+          "filename": "supplemental-direction-v2-ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure.pdf",
           "url": "https://www.cisa.gov/news-events/directives/supplemental-direction-v2-ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "ed",
@@ -1111,10 +1111,10 @@
         {
           "id": "cisa-ed/supplemental-direction-v1-ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure",
           "title": "Supplemental Direction V1: ED 24-01: Mitigate Ivanti Connect Secure and Ivanti Policy Secure Vulnerabilities",
-          "filename": "supplemental-direction-v1-ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure.html",
+          "filename": "supplemental-direction-v1-ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure.pdf",
           "url": "https://www.cisa.gov/news-events/directives/supplemental-direction-v1-ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "ed",
@@ -1125,10 +1125,10 @@
         {
           "id": "cisa-ed/ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure-vulnerabilities",
           "title": "ED 24-01: Mitigate Ivanti Connect Secure and Ivanti Policy Secure Vulnerabilities",
-          "filename": "ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure-vulnerabilities.html",
+          "filename": "ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure-vulnerabilities.pdf",
           "url": "https://www.cisa.gov/news-events/directives/ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure-vulnerabilities",
           "mirrors": [],
-          "fetch": "http",
+          "fetch": "page-pdf",
           "keywords": [
             "directive",
             "ed"

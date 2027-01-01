@@ -50,7 +50,9 @@ _BUNDLED = Path(__file__).parent / "data" / "catalog.json"
 #   http              plain HTTP request
 #   browser-download  headless browser; the server sends the file as an attachment
 #   browser-navigate  headless browser; the file is captured from the page response
-FETCH_METHODS = frozenset({"http", "browser-download", "browser-navigate"})
+#   page-pdf          the document is a web page: open it in the headless browser and
+#                     save it as a PDF (the file name ends in .pdf)
+FETCH_METHODS = frozenset({"http", "browser-download", "browser-navigate", "page-pdf"})
 
 # How a framework finds documents beyond the ones listed in the catalog.
 #   none     the catalog list is complete

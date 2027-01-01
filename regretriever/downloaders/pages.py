@@ -118,10 +118,11 @@ def find_links(html: str, page_url: str, keep: LinkFilter) -> list[tuple[str, st
 def filename_for(url: str) -> str:
     """The local file name for a document URL: its last path segment, made safe.
 
-    A web page with no file extension (a directive published as a page) gets ``.html``.
+    A web page (a directive published as a page, no document extension) is saved as a
+    PDF, so it gets ``.pdf``.
     """
     name = sanitize_filename(unquote(Path(urlparse(url).path.rstrip("/")).name))
-    return name if Path(name).suffix else f"{name}.html"
+    return name if is_document_url(url) else f"{name}.pdf"
 
 
 def _doc_from_link(key: str, url: str, text: str, mirrors: tuple[str, ...]) -> DocumentEntry:
@@ -132,6 +133,7 @@ def _doc_from_link(key: str, url: str, text: str, mirrors: tuple[str, ...]) -> D
         filename=filename,
         url=url,
         mirrors=tuple(m for m in mirrors if m != url),
+        fetch="http" if is_document_url(url) else "page-pdf",
     )
 
 
