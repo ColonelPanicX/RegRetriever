@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "frameworks": {
     "cmmc": {
       "publisher": "DoD CIO (Department of War CIO)",
@@ -1248,7 +1248,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_fedramp-high-moderate-low-li-saas-baseline-system-security-plan-_ssp_",
@@ -1261,7 +1262,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_fedramp_security_controls_baseline",
@@ -1274,7 +1276,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_ssp-appendix-a-high-fedramp-security-controls",
@@ -1287,7 +1290,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_ssp-appendix-a-li-saas-fedramp-security-controls",
@@ -1300,7 +1304,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_ssp-appendix-a-low-fedramp-security-controls",
@@ -1313,7 +1318,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_ssp-appendix-a-moderate-fedramp-security-controls",
@@ -1326,7 +1332,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_ssp-appendix-f-rules-of-behavior-_rob_-template",
@@ -1339,7 +1346,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_ssp-appendix-g-information-system-contingency-plan-_iscp_-template",
@@ -1352,7 +1360,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_ssp-appendix-j-cso-cis-and-crm-workbook",
@@ -1365,7 +1374,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_ssp-appendix-m-integrated-inventory-workbook-template",
@@ -1378,7 +1388,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_ssp-appendix-q-cryptographic-modules-table",
@@ -1391,7 +1402,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_fedramp-continuous-monitoring-monthly-executive-summary-template",
@@ -1404,7 +1416,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_fedramp-continuous-monitoring-deliverables-template",
@@ -1417,7 +1430,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_fedramp-poam-template",
@@ -1430,7 +1444,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_fedramp-vulnerability-deviation-request-form",
@@ -1443,7 +1458,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_csp_annual_assessment_controls_selection_worksheet_3.1",
@@ -1456,7 +1472,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_fedramp-high-readiness-assessment-report-_rar_-template",
@@ -1469,7 +1486,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_fedramp-moderate-readiness-assessment-report-_rar_-template",
@@ -1482,7 +1500,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_fedramp-sar-appendix-b-high-security-requirements-traceability-matrix-template",
@@ -1495,7 +1514,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_fedramp-sar-appendix-b-low-security-requirements-traceability-matrix-template",
@@ -1508,7 +1528,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_fedramp-sar-appendix-b-moderate-security-requirements-traceability-matrix-template",
@@ -1521,7 +1542,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_fedramp-security-assessment-plan-_sap_-template",
@@ -1534,7 +1556,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_fedramp-security-assessment-report-_sar_-template",
@@ -1547,7 +1570,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_sar-appendix-a-fedramp-risk-exposure-table-_ret_-template",
@@ -1560,7 +1584,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/legacy_fedramp_policy_for_cryptographic_module_selection_-_board_approved",
@@ -1573,7 +1598,8 @@
             "legacy",
             "rev5"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "LEGACY"
         },
         {
           "id": "fedramp/fedramp-consolidated-rules",
@@ -1618,7 +1644,8 @@
             "20x",
             "json"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "FedRAMP 20x"
         },
         {
           "id": "fedramp/fedramp-providers-20x-class-b-rules",
@@ -1633,7 +1660,8 @@
             "20x",
             "json"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "FedRAMP 20x"
         },
         {
           "id": "fedramp/fedramp-providers-20x-class-c-rules",
@@ -1648,7 +1676,8 @@
             "20x",
             "json"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "FedRAMP 20x"
         },
         {
           "id": "fedramp/fedramp-providers-rev5-class-b-rules",
@@ -1663,7 +1692,8 @@
             "rev5",
             "json"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "FedRAMP Rev5"
         },
         {
           "id": "fedramp/fedramp-providers-rev5-class-c-rules",
@@ -1678,7 +1708,8 @@
             "rev5",
             "json"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "FedRAMP Rev5"
         },
         {
           "id": "fedramp/fedramp-providers-rev5-class-d-rules",
@@ -1693,7 +1724,8 @@
             "rev5",
             "json"
           ],
-          "verified": "2026-12-10"
+          "verified": "2026-12-10",
+          "section": "FedRAMP Rev5"
         },
         {
           "id": "fedramp/consolidated-rules-2026-narrative",

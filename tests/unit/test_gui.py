@@ -162,3 +162,80 @@ def test_switching_to_light_mode_restyles(qt_app, tmp_path):
     assert theme.current.name == "light" and "#f5f6f8" in qt_app.styleSheet()
     assert os.path.exists(tmp_path / "settings.json")
     win.close()
+
+
+def _window(tmp_path, have=()):
+    """A window whose data folder already holds the first *n* documents of some frameworks."""
+    from regretriever.gui.app import MainWindow
+    from regretriever.settings import Settings
+
+    data = tmp_path / "data"
+    win = MainWindow(Settings(data_folder=str(data), refresh_catalog_on_start=False))
+    for key, n in have:
+        fw = next(f for f in win.frameworks if f.key == key)
+        (data / fw.subdir).mkdir(parents=True, exist_ok=True)
+        for d in [d for d in fw.documents if not d.watched][:n]:
+            (data / fw.subdir / d.filename).write_bytes(b"x")
+    win.library.refresh()
+    return win
+
+
+@pytest.mark.unit
+def test_fedramp_lists_single_documents_first_then_its_submenus(qt_app, tmp_path):
+    win = _window(tmp_path)
+    item = win.library.fw_items["fedramp"]
+    rows = [(item.child(i).text(0), item.child(i).childCount()) for i in range(item.childCount())]
+    assert [n for _, n in rows[:3]] == [0, 0, 0]
+    assert rows[3:] == [("LEGACY", 26), ("FedRAMP 20x", 3), ("FedRAMP Rev5", 3)]
+    win.close()
+
+
+@pytest.mark.unit
+def test_documents_on_this_pc_are_counted_and_marked_without_any_ticks(qt_app, tmp_path):
+    from regretriever.gui.library import ON_PC
+
+    win = _window(tmp_path, [("cmmc", 99), ("dfars-far", 1), ("cisa-zt", 1)])
+    lib = win.library
+    assert lib.read_picks() == {}
+    assert (lib.stats["here_fw"].text(), lib.stats["here"].text()) == ("3", "17")
+    assert lib.fw_items["cmmc"].data(0, ON_PC) and lib.fw_items["cisa-zt"].child(0).data(0, ON_PC)
+    assert not lib.fw_items["dfars-far"].data(0, ON_PC)  # only one of its documents is here
+    win.close()
+
+
+@pytest.mark.unit
+def test_groups_collapse_stay_collapsed_and_open_for_a_search(qt_app, tmp_path):
+    from PySide6.QtCore import QPoint, Qt
+    from PySide6.QtTest import QTest
+
+    win = _window(tmp_path)
+    win.show()
+    lib = win.library
+
+    def nist():
+        return lib.tree.topLevelItem(0)
+
+    def click(dx):
+        at = lib.tree.visualItemRect(nist())
+        QTest.mouseClick(
+            lib.tree.viewport(),
+            Qt.MouseButton.LeftButton,
+            Qt.KeyboardModifier.NoModifier,
+            QPoint(dx, at.center().y()),
+        )
+
+    assert nist().isExpanded()
+    click(60)  # the heading
+    assert not nist().isExpanded()
+    click(10)  # the arrow
+    assert nist().isExpanded()
+    click(60)
+    lib.refresh()
+    assert not nist().isExpanded()
+    lib.search.setText("800-171")
+    lib._filter()
+    assert nist().isExpanded()
+    lib.search.setText("")
+    lib._filter()
+    assert not nist().isExpanded()
+    win.close()

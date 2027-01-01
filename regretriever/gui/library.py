@@ -5,8 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING, Optional
 
-from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QColor, QFont
+from PySide6.QtCore import QModelIndex, QPersistentModelIndex, QRectF, Qt, QTimer
+from PySide6.QtGui import QColor, QFont, QPainter, QPen
 from PySide6.QtWidgets import (
     QFileDialog,
     QFrame,
@@ -15,6 +15,9 @@ from PySide6.QtWidgets import (
     QHeaderView,
     QLabel,
     QLineEdit,
+    QStyle,
+    QStyledItemDelegate,
+    QStyleOptionViewItem,
     QTreeWidget,
     QTreeWidgetItem,
     QVBoxLayout,
@@ -30,8 +33,40 @@ if TYPE_CHECKING:
     from regretriever.gui.app import MainWindow, Work
 
 KIND = Qt.ItemDataRole.UserRole  # ("group",) | ("fw", key) | ("section", key) | ("doc", key, name)
+ON_PC = Qt.ItemDataRole.UserRole + 1  # True: everything in this row is on this PC
 CHECKABLE = Qt.ItemFlag.ItemIsUserCheckable | Qt.ItemFlag.ItemIsEnabled
 TRISTATE = CHECKABLE | Qt.ItemFlag.ItemIsAutoTristate
+
+
+class _RowDelegate(QStyledItemDelegate):
+    """Draws a green dash in the check box of rows already on this PC (until ticked)."""
+
+    def paint(
+        self,
+        painter: QPainter,
+        option: QStyleOptionViewItem,
+        index: QModelIndex | QPersistentModelIndex,
+    ) -> None:
+        super().paint(painter, option, index)
+        if index.column() != 0 or not index.data(ON_PC):
+            return
+        if Qt.CheckState(index.data(Qt.ItemDataRole.CheckStateRole)) != Qt.CheckState.Unchecked:
+            return
+        opt = QStyleOptionViewItem(option)
+        self.initStyleOption(opt, index)
+        style = option.widget.style()  # type: ignore[attr-defined]
+        where = QStyle.SubElement.SE_ItemViewItemCheckIndicator
+        box = QRectF(style.subElementRect(where, opt, option.widget))  # type: ignore[attr-defined]
+        painter.save()
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        pen = QPen(QColor(theme.current.good), 2)
+        pen.setCapStyle(Qt.PenCapStyle.RoundCap)
+        painter.setPen(pen)
+        painter.setBrush(QColor(theme.current.good_back))
+        painter.drawRoundedRect(box.adjusted(1, 1, -1, -1), 3, 3)
+        mid = box.center()
+        painter.drawLine(int(mid.x()) - 3, int(mid.y()), int(mid.x()) + 4, int(mid.y()))
+        painter.restore()
 
 
 class LibraryView(QWidget):
@@ -43,7 +78,9 @@ class LibraryView(QWidget):
         self.docs: dict[str, list[Document]] = {}
         self.on_disk: dict[str, set[str]] = {}
         self.fw_items: dict[str, QTreeWidgetItem] = {}
+        self._collapsed: set[str] = set()  # groups the user has closed
         self._building = False
+        self._filtering = False
         self._search_opened: list[QTreeWidgetItem] = []
 
         row = QHBoxLayout(self)
@@ -74,7 +111,10 @@ class LibraryView(QWidget):
         self.tree.setColumnCount(3)
         self.tree.setHeaderHidden(True)
         self.tree.setIndentation(22)
-        self.tree.setRootIsDecorated(False)  # group headings get no arrow
+        self.tree.setItemDelegate(_RowDelegate(self.tree))
+        self.tree.itemClicked.connect(self._clicked)
+        self.tree.itemExpanded.connect(lambda it: self._group_toggled(it, True))
+        self.tree.itemCollapsed.connect(lambda it: self._group_toggled(it, False))
         self.tree.setUniformRowHeights(True)
         header = self.tree.header()
         header.setStretchLastSection(False)
@@ -101,27 +141,24 @@ class LibraryView(QWidget):
         side.setFixedWidth(300)
         s = QVBoxLayout(side)
         s.setContentsMargins(22, 26, 22, 22)
-        s.addWidget(label("Your selection", "h2"))
-        s.addSpacing(8)
-        card = QFrame()
-        card.setObjectName("card")
-        grid = QGridLayout(card)
-        grid.setContentsMargins(14, 10, 14, 10)
         self.stats: dict[str, QLabel] = {}
-        for i, (key, text) in enumerate(
+        for heading, rows in (
+            ("On this PC", (("here_fw", "Frameworks"), ("here", "Documents"))),
             (
-                ("fw", "Frameworks"),
-                ("docs", "Documents"),
-                ("have", "Already on this PC"),
-                ("missing", "To download"),
-            )
+                "Your selection",
+                (
+                    ("fw", "Frameworks"),
+                    ("docs", "Documents"),
+                    ("have", "Already have"),
+                    ("missing", "To download"),
+                ),
+            ),
         ):
-            grid.addWidget(label(text, "muted"), i, 0)
-            value = label("0", "h3")
-            value.setAlignment(Qt.AlignmentFlag.AlignRight)
-            grid.addWidget(value, i, 1)
-            self.stats[key] = value
-        s.addWidget(card)
+            if self.stats:
+                s.addSpacing(14)
+            s.addWidget(label(heading, "h2"))
+            s.addSpacing(8)
+            s.addWidget(self._stat_card(rows))
         s.addSpacing(14)
         s.addWidget(label("Save to", "small"))
         self.folder_label = label("", "path")
@@ -150,6 +187,19 @@ class LibraryView(QWidget):
         note.setWordWrap(True)
         s.addWidget(note)
         return side
+
+    def _stat_card(self, rows: tuple[tuple[str, str], ...]) -> QFrame:
+        card = QFrame()
+        card.setObjectName("card")
+        grid = QGridLayout(card)
+        grid.setContentsMargins(14, 10, 14, 10)
+        for i, (key, text) in enumerate(rows):
+            grid.addWidget(label(text, "muted"), i, 0)
+            value = label("0", "h3")
+            value.setAlignment(Qt.AlignmentFlag.AlignRight)
+            grid.addWidget(value, i, 1)
+            self.stats[key] = value
+        return card
 
     # --- data ------------------------------------------------------------------------
 
@@ -182,7 +232,7 @@ class LibraryView(QWidget):
         expanded = {
             self._key_of(it)
             for it in self._walk()
-            if it.isExpanded() and it not in self._search_opened
+            if it.isExpanded() and it.parent() and it not in self._search_opened
         }
         self._building = True
         self.tree.clear()
@@ -196,6 +246,7 @@ class LibraryView(QWidget):
         small_caps.setPointSizeF(max(base.pointSizeF() - 1.5, 7))
         small_caps.setLetterSpacing(QFont.SpacingType.PercentageSpacing, 108)
 
+        here_fw = here_docs = 0
         group_item: Optional[QTreeWidgetItem] = None
         group_name = None
         for fw in self.win.frameworks:
@@ -211,6 +262,8 @@ class LibraryView(QWidget):
             docs = self.docs.get(fw.key, [])
             here = self.on_disk.get(fw.key, set())
             have = sum(1 for d in docs if d.filename.lower() in here) if docs else len(here)
+            here_docs += have
+            here_fw += 1 if have else 0
             total = max(fw.expected, len([d for d in docs if not d.watched]))
             item = QTreeWidgetItem(
                 group_item,
@@ -221,16 +274,19 @@ class LibraryView(QWidget):
             item.setFont(0, bold)
             item.setForeground(1, muted)
             item.setForeground(2, good if have else muted)
+            if have and have >= total:
+                item.setForeground(0, good)
+                item.setData(0, ON_PC, True)
             for col in (1, 2):
                 item.setTextAlignment(col, Qt.AlignmentFlag.AlignRight | _VCENTER)
             item.setCheckState(0, Qt.CheckState.Unchecked)
             self.fw_items[fw.key] = item
             sections = {d.section for d in docs if d.section}
             parents: dict[str, QTreeWidgetItem] = {}
-            for d in docs:
+            for d in sorted(docs, key=lambda d: bool(d.section)):  # single documents first
                 parent = item
-                if len(sections) > 1:
-                    name = d.section or "Other"
+                if len(sections) > 1 and d.section:
+                    name = d.section
                     if name not in parents:
                         sec = QTreeWidgetItem(item, [name, "", ""])
                         sec.setFlags(TRISTATE)
@@ -251,6 +307,9 @@ class LibraryView(QWidget):
                     0, d.filename if d.title == d.filename else f"{d.title}\n{d.filename}"
                 )
                 leaf.setForeground(2, good if on_pc else warn)
+                if on_pc:
+                    leaf.setForeground(0, good)
+                    leaf.setData(0, ON_PC, True)
                 leaf.setTextAlignment(2, Qt.AlignmentFlag.AlignRight | _VCENTER)
                 if not status:
                     leaf.setFirstColumnSpanned(True)  # room for the whole title
@@ -261,9 +320,15 @@ class LibraryView(QWidget):
                 sec.setText(1, plural(n, "document"))
                 sec.setText(2, f"{got:,} on this PC" if got else "")
                 sec.setForeground(2, good if got else muted)
+                if got == n:
+                    sec.setText(2, "All on this PC")
+                    sec.setForeground(0, good)
+                    sec.setData(0, ON_PC, True)
+        self.stats["here_fw"].setText(f"{here_fw:,}")
+        self.stats["here"].setText(f"{here_docs:,}")
         self._apply_picks(self.picks)
         for group in top_items(self.tree):
-            group.setExpanded(True)
+            group.setExpanded(group.text(0) not in self._collapsed)
         for it in self._walk():
             if self._key_of(it) in expanded:
                 it.setExpanded(True)
@@ -319,6 +384,19 @@ class LibraryView(QWidget):
     def _key_of(item: QTreeWidgetItem) -> tuple[str, ...]:
         return tuple(item.data(0, KIND) or ())
 
+    def _clicked(self, item: QTreeWidgetItem, _column: int) -> None:
+        """A click anywhere on a group heading opens or closes it, not just on the arrow."""
+        if item.parent() is None:
+            item.setExpanded(not item.isExpanded())
+
+    def _group_toggled(self, item: QTreeWidgetItem, opened: bool) -> None:
+        if self._building or self._filtering or item.parent() is not None:
+            return
+        if opened:
+            self._collapsed.discard(item.text(0))
+        else:
+            self._collapsed.add(item.text(0))
+
     def _item_changed(self, _item: QTreeWidgetItem, column: int) -> None:
         if column == 0 and not self._building:
             self._summary_timer.start()
@@ -327,6 +405,7 @@ class LibraryView(QWidget):
 
     def _filter(self) -> None:
         q = self.search.text().strip().lower()
+        self._filtering = True  # opening groups for a search is not the user's choice
         for it in self._search_opened:
             it.setExpanded(False)
         self._search_opened = []
@@ -353,8 +432,11 @@ class LibraryView(QWidget):
                     self._open(fw)
                 group_shown = group_shown or not fw.isHidden()
             group.setHidden(not group_shown)
+            if q and group_shown:
+                self._open(group)
             shown_any = shown_any or group_shown
         self.empty.setVisible(not shown_any)
+        self._filtering = False
 
     def _open(self, item: QTreeWidgetItem) -> None:
         if not item.isExpanded():
