@@ -22,9 +22,10 @@ RegRetriever keeps current documents; it does not archive withdrawn ones.
 from __future__ import annotations
 
 import re
-from dataclasses import replace
+import time
+from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import TYPE_CHECKING, Callable, Optional
+from typing import TYPE_CHECKING, Any, Callable, Optional
 from urllib.parse import unquote, urldefrag, urljoin, urlparse
 
 import requests
@@ -56,10 +57,25 @@ LinkFilter = Callable[[str, str], bool]
 MirrorRule = Callable[[str], tuple[str, ...]]
 """Returns other addresses for the same file, e.g. the same path on a twin host."""
 
+
+@dataclass(frozen=True)
+class Listing:
+    """A publisher's own document table, for documents no page links directly."""
+
+    documents: tuple[DocumentEntry, ...]  # every document to get: the table's, then the rest
+    names: frozenset[str]  # file names (lowercase) the table is responsible for
+    live: bool  # False when the table could not be read and the catalog filled in
+    notice: str = ""
+
+
+ListingReader = Callable[[tuple[DocumentEntry, ...]], Listing]
+"""Reads the table and merges it with the catalog's documents, which it is given."""
+
 DOCUMENT_EXTENSIONS = frozenset(
     {".pdf", ".doc", ".docx", ".xls", ".xlsx", ".pptx", ".zip", ".json", ".csv", ".xml"}
 )
 BROWSER_SETTLE_MS = 2000
+PAGE_DATA_WAIT_MS = 20_000
 _GONE = re.compile(r"\bHTTP 4(04|10)\b")
 
 
@@ -78,6 +94,40 @@ def browser_page(url: str) -> tuple[str, str]:
             return page.content(), page.url
         finally:
             page.close()
+
+
+def page_data(url: str, find: Callable[[str], list[Any]]) -> list[Any]:
+    """What *find* picks out of the JSON a script-driven page loads in the background.
+
+    For sites (DoD Cyber Exchange) whose tables are not in the page itself. Each JSON reply
+    is passed to *find*; waits until it returns something. Empty if nothing was found or
+    the page could not be opened.
+    """
+    if not playwright_available():
+        return []
+    found: list[Any] = []
+
+    def on_response(resp: Any) -> None:
+        try:
+            if "json" in resp.headers.get("content-type", ""):
+                found.extend(find(resp.text()))
+        except Exception:  # noqa: BLE001 - a response we cannot read is not the one
+            pass
+
+    try:
+        with open_browser() as browser:
+            page = browser.new_page(user_agent=USER_AGENT)
+            try:
+                page.on("response", on_response)
+                page.goto(url, timeout=60_000, wait_until="domcontentloaded")
+                deadline = time.monotonic() + PAGE_DATA_WAIT_MS / 1000
+                while not found and time.monotonic() < deadline:
+                    page.wait_for_timeout(500)
+            finally:
+                page.close()
+    except Exception:  # noqa: BLE001 - no browser, or the page failed: report nothing found
+        return []
+    return found
 
 
 def read_page(url: str, session: Optional[requests.Session] = None) -> tuple[str, str]:
@@ -203,6 +253,7 @@ def run_page_capture(
     keep: LinkFilter,
     *,
     mirrors_for: Optional[MirrorRule] = None,
+    read_listing: Optional[ListingReader] = None,
     dry_run: bool = False,
     force: bool = False,
     state: Optional["StateFile"] = None,
@@ -218,10 +269,17 @@ def run_page_capture(
             subdir,
             keep,
             mirrors_for=mirrors_for,
+            read_listing=read_listing,
             dry_run=dry_run,
             force=force,
             state=state,
         )
+
+
+def _saved_from_elsewhere(dest: Path, doc: DocumentEntry, state: Optional["StateFile"]) -> bool:
+    """True when the copy at *dest* is recorded as coming from an address *doc* no longer has."""
+    entry = state.entry(dest) if state is not None else None
+    return bool(entry and entry.get("url") and entry["url"] not in doc.urls)
 
 
 def _capture(
@@ -231,6 +289,7 @@ def _capture(
     keep: LinkFilter,
     *,
     mirrors_for: Optional[MirrorRule] = None,
+    read_listing: Optional[ListingReader] = None,
     dry_run: bool = False,
     force: bool = False,
     state: Optional["StateFile"] = None,
@@ -245,9 +304,19 @@ def _capture(
     session = requests.Session()
     pages = (source.source_page, *source.extra_pages)
     progress.status(f"Reading {len(pages)} source page(s)")
+    listing = read_listing(source.documents) if read_listing else None
     documents, listed_only, page_errors, pages_read = collect_documents(
-        key, pages, source.documents, keep, mirrors_for, session
+        key,
+        pages,
+        listing.documents if listing else source.documents,
+        keep,
+        mirrors_for,
+        session,
     )
+    if listing:
+        listed_only -= listing.names  # not expected on the pages
+        if listing.notice:
+            result.notices.append(listing.notice)
 
     if pages_read == 0:
         result.notices.append(
@@ -270,12 +339,20 @@ def _capture(
     for doc in documents:
         progress.check_cancel()
         dest = destination(dest_dir, doc.filename, state, move=not dry_run)
+        # A new release keeps our file name but has a new address. Only a live table can
+        # say so: the catalog may be older than the copy on disk.
+        renewed = bool(
+            listing
+            and listing.live
+            and doc.filename.lower() in listing.names
+            and _saved_from_elsewhere(dest, doc, state)
+        )
         if dry_run:
-            status = dry_run_status(dest, doc.url, force, state)
+            status = dry_run_status(dest, doc.url, force or renewed, state)
             (result.skipped if status == "skipped" else result.downloaded).append(doc.filename)
             continue
         ok, msg, url = download_document(
-            session, doc, dest, force=force, referer=source.source_page, state=state
+            session, doc, dest, force=force or renewed, referer=source.source_page, state=state
         )
         progress.file_done(doc.filename, "watched" if doc.watch and not ok else _outcome(ok, msg))
         if ok:
