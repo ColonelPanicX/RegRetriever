@@ -29,7 +29,7 @@ you the source material and tells you where it came from. It does not judge comp
   explained in plain English and stay ticked for a one-click retry. Dark, light or system
   appearance, and full keyboard and screen reader support.
 - **Twenty-three frameworks**, each rebuilt and checked against the live publisher sites since
-  December 2026 (see the table below). A full run is roughly 1,000 files and 3 GB, most of
+  December 2026 (see the table below). A full run is roughly 1,100 files and 3 GB, most of
   it the DISA STIG library.
 - **Reliable downloads.** Retries with backoff on rate limits and server errors, a headless
   browser fallback for sites that block plain HTTP clients, and a file check before
