@@ -14,6 +14,7 @@ from regretriever.downloaders import (
     dod_cloud,
     dod_devsecops,
     dod_icam,
+    dod_rmf,
     dod_zt,
 )
 from regretriever.downloaders.base import FetchError, browser_session
@@ -231,3 +232,17 @@ def test_browser_error_page_is_not_a_page(monkeypatch, statuses, ok):
     else:
         with pytest.raises(FetchError, match="HTTP 403"):
             pages_mod.browser_page("https://x.mil/")
+
+
+# --- DoD RMF ------------------------------------------------------------------------
+
+
+@pytest.mark.unit
+def test_dod_rmf_filter_matches_its_catalog_and_shares_only_the_core_policies():
+    docs = _docs("dod-rmf")
+    assert all(dod_rmf.keep(d.url, "") for d in docs)
+    assert not dod_rmf.keep(LIBRARY + "20220204-cATO-memo.PDF", "")  # in the DevSecOps set
+    shared = {d.url for d in docs if any(m.keep(d.url, "") for m in FRAMEWORKS)}
+    assert shared == {d.url for d in docs if "/dodi/85" in d.url and "858201" not in d.url}
+    zero_trust = {d.filename: d.url for d in _docs("dod-zt")}
+    assert all(zero_trust[d.filename] == d.url for d in docs if d.url in shared)

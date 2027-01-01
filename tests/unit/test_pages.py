@@ -559,3 +559,36 @@ def test_bundled_nist_lists_are_grouped_and_https():
         docs = cat.framework(key).documents
         assert len(docs) > 50
         assert all(d.section and d.page and d.url.startswith("https://") for d in docs)
+
+
+@pytest.mark.unit
+def test_page_that_refuses_the_browser_is_asked_for_by_name(monkeypatch, tmp_path):
+    import regretriever.downloaders.pdf as pdf_mod
+
+    asked, printed = [], []
+
+    def refuse(status):
+        def page(url, _dest):
+            raise FetchError(url, f"HTTP {status}", status)
+
+        return page
+
+    class Reply:
+        text = '<html><head lang="en"><title>WCAG</title></head><body>Text</body></html>'
+
+    def fetch(_session, url, headers):
+        asked.append(headers["User-Agent"])
+        return Reply()
+
+    monkeypatch.setattr(pdf_mod, "_browser_page_to_pdf", refuse(403))
+    monkeypatch.setattr(pdf_mod, "fetch", fetch)
+    monkeypatch.setattr(pdf_mod, "html_to_pdf", lambda markup, *_a: printed.append(markup))
+    pdf_mod.page_to_pdf("https://www.w3.org/TR/x/", tmp_path / "x.pdf")
+    assert asked == ["RegRetriever"]
+    assert '<head lang="en"><base href="https://www.w3.org/TR/x/">' in printed[0]
+
+    # A page that is simply gone is not asked for again.
+    monkeypatch.setattr(pdf_mod, "_browser_page_to_pdf", refuse(404))
+    with pytest.raises(FetchError):
+        pdf_mod.page_to_pdf("https://www.w3.org/TR/x/", tmp_path / "x.pdf")
+    assert len(asked) == 1

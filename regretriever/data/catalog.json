@@ -12389,6 +12389,1027 @@
           "section": "Workforce framework (DCWF)"
         }
       ]
+    },
+    "nispom": {
+      "publisher": "Office of the Federal Register (eCFR), Title 32",
+      "source_page": "https://www.ecfr.gov/current/title-32/part-117",
+      "discovery": "none",
+      "documents": [
+        {
+          "id": "nispom/32-cfr-117",
+          "title": "32 CFR Part 117 National Industrial Security Program Operating Manual (NISPOM)",
+          "filename": "32-CFR-Part-117-NISPOM.pdf",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-32?part=117",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "nispom",
+            "classified",
+            "facility clearance"
+          ],
+          "section": "Regulation",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "nispom/32-cfr-2004",
+          "title": "32 CFR Part 2004 National Industrial Security Program (agency requirements)",
+          "filename": "32-CFR-Part-2004-National-Industrial-Security-Program.pdf",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-32?part=2004",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "nisp",
+            "classified"
+          ],
+          "section": "Regulation",
+          "verified": "2027-01-01"
+        }
+      ]
+    },
+    "hipaa": {
+      "publisher": "Office of the Federal Register (eCFR), Title 45; HHS",
+      "source_page": "https://www.ecfr.gov/current/title-45/part-164",
+      "discovery": "none",
+      "documents": [
+        {
+          "id": "hipaa/45-cfr-164-c",
+          "title": "45 CFR Part 164 Subpart C Security Rule",
+          "filename": "45-CFR-Part-164-Subpart-C-Security-Rule.pdf",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-45?part=164&subpart=C",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "security rule",
+            "ephi"
+          ],
+          "section": "Regulation",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "hipaa/45-cfr-164-d",
+          "title": "45 CFR Part 164 Subpart D Breach Notification Rule",
+          "filename": "45-CFR-Part-164-Subpart-D-Breach-Notification-Rule.pdf",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-45?part=164&subpart=D",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "breach"
+          ],
+          "section": "Regulation",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "hipaa/45-cfr-164-e",
+          "title": "45 CFR Part 164 Subpart E Privacy Rule",
+          "filename": "45-CFR-Part-164-Subpart-E-Privacy-Rule.pdf",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-45?part=164&subpart=E",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "privacy rule",
+            "phi"
+          ],
+          "section": "Regulation",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "hipaa/45-cfr-164-a",
+          "title": "45 CFR Part 164 Subpart A General Provisions",
+          "filename": "45-CFR-Part-164-Subpart-A-General-Provisions.pdf",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-45?part=164&subpart=A",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Regulation",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "hipaa/45-cfr-160",
+          "title": "45 CFR Part 160 General Administrative Requirements and Enforcement",
+          "filename": "45-CFR-Part-160-General-Administrative-Requirements.pdf",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-45?part=160",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "enforcement",
+            "penalties"
+          ],
+          "section": "Regulation",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "hipaa/hhs-security-summary",
+          "title": "HHS Summary of the HIPAA Security Rule",
+          "filename": "HHS-Summary-of-the-HIPAA-Security-Rule.pdf",
+          "url": "https://www.hhs.gov/hipaa/for-professionals/security/laws-regulations/index.html",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "HHS guidance",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "hipaa/hhs-privacy-summary",
+          "title": "HHS Summary of the HIPAA Privacy Rule",
+          "filename": "HHS-Summary-of-the-HIPAA-Privacy-Rule.pdf",
+          "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "HHS guidance",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "hipaa/hhs-breach-summary",
+          "title": "HHS Breach Notification Rule guidance",
+          "filename": "HHS-Breach-Notification-Rule.pdf",
+          "url": "https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "HHS guidance",
+          "verified": "2027-01-01"
+        }
+      ]
+    },
+    "ftc-safeguards": {
+      "publisher": "Office of the Federal Register (eCFR), Title 16; FTC",
+      "source_page": "https://www.ecfr.gov/current/title-16/part-314",
+      "discovery": "none",
+      "documents": [
+        {
+          "id": "ftc-safeguards/16-cfr-314",
+          "title": "16 CFR Part 314 Standards for Safeguarding Customer Information (Safeguards Rule)",
+          "filename": "16-CFR-Part-314-FTC-Safeguards-Rule.pdf",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-16?part=314",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "glba",
+            "safeguards"
+          ],
+          "section": "Regulation",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "ftc-safeguards/ftc-business-guide",
+          "title": "FTC Safeguards Rule: What Your Business Needs to Know",
+          "filename": "FTC-Safeguards-Rule-What-Your-Business-Needs-to-Know.pdf",
+          "url": "https://www.ftc.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-know",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "FTC guidance",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "ftc-safeguards/ftc-auto-dealers",
+          "title": "Automobile Dealers and the FTC Safeguards Rule: Frequently Asked Questions",
+          "filename": "FTC-Safeguards-Rule-Automobile-Dealers-FAQ.pdf",
+          "url": "https://www.ftc.gov/business-guidance/resources/automobile-dealers-ftcs-safeguards-rule-frequently-asked-questions",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "FTC guidance",
+          "verified": "2027-01-01"
+        }
+      ]
+    },
+    "section-508": {
+      "publisher": "GSA (Section508.gov), U.S. Access Board, eCFR, OMB",
+      "source_page": "https://www.section508.gov/manage/laws-and-policies/",
+      "discovery": "none",
+      "documents": [
+        {
+          "id": "section-508/36-cfr-1194",
+          "title": "36 CFR Part 1194 ICT Standards and Guidelines (Revised 508 Standards)",
+          "filename": "36-CFR-Part-1194-ICT-Standards-and-Guidelines.pdf",
+          "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-36?part=1194",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "508 standards",
+            "ict"
+          ],
+          "section": "Standards",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/wcag-2.0",
+          "title": "WCAG 2.0 (W3C), the web standard the 508 Standards require at Level A and AA",
+          "filename": "WCAG-2.0-Web-Content-Accessibility-Guidelines.pdf",
+          "url": "https://www.w3.org/TR/2008/REC-WCAG20-20081211/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [
+            "wcag"
+          ],
+          "section": "Standards",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/law",
+          "title": "Section 508 of the Rehabilitation Act, as amended",
+          "filename": "Section-508-Law.pdf",
+          "url": "https://www.section508.gov/manage/laws-and-policies/section-508-law/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "Law and policy",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/rehabilitation-act",
+          "title": "Rehabilitation Act of 1973, as amended",
+          "filename": "Rehabilitation-Act-of-1973-as-amended.pdf",
+          "url": "https://www.section508.gov/~assets/files/rehabilitation-act-of-1973-amended-by-wioa.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Law and policy",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/omb-m-24-08",
+          "title": "OMB M-24-08 Strengthening Digital Accessibility and the Management of Section 508",
+          "filename": "OMB-M-24-08-Strengthening-Digital-Accessibility.pdf",
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2023/12/M-24-08-Strengthening-Digital-Accessibility-and-the-Management-of-Section-508-of-the-Rehabilitation-Act.pdf",
+          "mirrors": [
+            "https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/12/M-24-08-Strengthening-Digital-Accessibility-and-the-Management-of-Section-508-of-the-Rehabilitation-Act.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Law and policy",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/quick-reference",
+          "title": "Laws and Policy Quick Reference Guide",
+          "filename": "Section-508-Laws-and-Policy-Quick-Reference.pdf",
+          "url": "https://www.section508.gov/manage/laws-and-policies/quick-reference-guide/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "Law and policy",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/playbook",
+          "title": "Technology Accessibility Playbook: Introduction",
+          "filename": "Technology-Accessibility-Playbook-Introduction.pdf",
+          "url": "https://www.section508.gov/manage/playbooks/technology-accessibility-playbook/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "Law and policy",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/policy-template",
+          "title": "Agency ICT accessibility policy template",
+          "filename": "ICT-Accessibility-Policy-Template.docx",
+          "url": "https://www.section508.gov/~assets/files/managing-accessible-information-and-communications-technology-template.docx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Law and policy",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/which-standards",
+          "title": "Determine Which 508 Standards Apply",
+          "filename": "Determine-Which-508-Standards-Apply.pdf",
+          "url": "https://www.section508.gov/buy/determine-ict-standards/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "Buying and selling",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/applicability-checklist",
+          "title": "508 Standards applicability checklist",
+          "filename": "508-Standards-Applicability-Checklist.docx",
+          "url": "https://www.section508.gov/~assets/files/508-standards-applicability-checklist.docx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Buying and selling",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/exceptions",
+          "title": "Understanding Section 508 Exceptions",
+          "filename": "Understanding-Section-508-Exceptions.pdf",
+          "url": "https://www.section508.gov/buy/understanding-section-508-exceptions/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "Buying and selling",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/exceptions-chart",
+          "title": "508 Standards exceptions chart",
+          "filename": "508-Standards-Exceptions-Chart.docx",
+          "url": "https://www.section508.gov/~assets/files/standards-exceptions-chart.docx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Buying and selling",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/contract-criteria",
+          "title": "Define Accessibility Criteria in Contracts",
+          "filename": "Define-Accessibility-Criteria-in-Contracts.pdf",
+          "url": "https://www.section508.gov/buy/define-accessibility-criteria/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "Buying and selling",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/vendor-information",
+          "title": "Request Accessibility Information from Vendors and Contractors",
+          "filename": "Request-Accessibility-Information-from-Vendors.pdf",
+          "url": "https://www.section508.gov/buy/request-accessibility-information/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "Buying and selling",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/acr-how-to",
+          "title": "How to Create an Accessibility Conformance Report (ACR) Using a VPAT",
+          "filename": "How-to-Create-an-ACR-Using-a-VPAT.pdf",
+          "url": "https://www.section508.gov/sell/how-to-create-acr-with-vpat/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "Buying and selling",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/acr-faq",
+          "title": "ACR and VPAT Frequently Asked Questions",
+          "filename": "ACR-and-VPAT-FAQ.pdf",
+          "url": "https://www.section508.gov/sell/acr-vpat-faq/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "Buying and selling",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/vpat-508",
+          "title": "VPAT 2.5Rev, Section 508 edition (blank form, ITI)",
+          "filename": "VPAT-2.5Rev-508.docx",
+          "url": "https://www.itic.org/dotAsset/c9497d16-4684-480c-bae2-99256283731c.docx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Buying and selling",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/web-guide",
+          "title": "Guide to Accessible Web Design and Development",
+          "filename": "Guide-to-Accessible-Web-Design-and-Development.pdf",
+          "url": "https://www.section508.gov/develop/guide-accessible-web-design-development/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "Creating content",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/word-guide",
+          "title": "Microsoft Word 365 authoring and testing guide",
+          "filename": "MS-Word-365-Authoring-and-Testing-Guide.pdf",
+          "url": "https://www.section508.gov/~assets/files/ms-word-365-basic-authoring-and-testing-guide.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Creating content",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/powerpoint-guide",
+          "title": "Microsoft PowerPoint 365 authoring and testing guide",
+          "filename": "MS-PowerPoint-365-Authoring-and-Testing-Guide.pdf",
+          "url": "https://www.section508.gov/~assets/files/ms-powerpoint-365-basic-authoring-and-testing-guide.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Creating content",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/excel-guide",
+          "title": "Microsoft Excel 365 authoring and testing guide",
+          "filename": "MS-Excel-365-Authoring-and-Testing-Guide.pdf",
+          "url": "https://www.section508.gov/~assets/files/ms-excel-365-basic-authoring-and-testing-guide.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Creating content",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/outlook-guide",
+          "title": "Microsoft Outlook 365 authoring and testing guide",
+          "filename": "MS-Outlook-365-Authoring-and-Testing-Guide.pdf",
+          "url": "https://www.section508.gov/~assets/files/ms-outlook-365-basic-authoring-and-testing-guide.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Creating content",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/pdf-guide",
+          "title": "PDF testing and remediation guide (Adobe Acrobat Pro)",
+          "filename": "PDF-Testing-and-Remediation-Guide.docx",
+          "url": "https://www.section508.gov/~assets/files/pdf-testing-and-remediation-guide-adobe-acrobat-dc-pro-aed-cop.docx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Creating content",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/alt-text",
+          "title": "Authoring Meaningful Alternative Text",
+          "filename": "Authoring-Meaningful-Alternative-Text.pdf",
+          "url": "https://www.section508.gov/create/alternative-text/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "Creating content",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/color",
+          "title": "Making Color Usage Accessible",
+          "filename": "Making-Color-Usage-Accessible.pdf",
+          "url": "https://www.section508.gov/create/making-color-usage-accessible/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "Creating content",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/captions",
+          "title": "Captions and Transcripts",
+          "filename": "Captions-and-Transcripts.pdf",
+          "url": "https://www.section508.gov/create/captions-transcripts/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "Creating content",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/testing-methods",
+          "title": "Overview of Testing Methods for 508 Conformance",
+          "filename": "Overview-of-Testing-Methods.pdf",
+          "url": "https://www.section508.gov/test/testing-overview/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "Testing",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/test-report",
+          "title": "Essential Elements of an Accessibility Test Report",
+          "filename": "Elements-of-an-Accessibility-Test-Report.pdf",
+          "url": "https://www.section508.gov/test/elements-of-an-accessibility-test-report/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "Testing",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/defects",
+          "title": "Track, Escalate, and Resolve Section 508 Defects",
+          "filename": "Track-and-Resolve-508-Defects.pdf",
+          "url": "https://www.section508.gov/test/track-escalate-resolve-section-508-defects/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "Testing",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/baseline-web",
+          "title": "ICT Testing Baseline for Web (all tests)",
+          "filename": "ICT-Testing-Baseline-for-Web.pdf",
+          "url": "https://ictbaseline.access-board.gov/allwebbaselines.html",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "Testing",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "section-508/baseline-documents",
+          "title": "ICT Testing Baseline for Electronic Documents (all tests)",
+          "filename": "ICT-Testing-Baseline-for-Documents.pdf",
+          "url": "https://ictbaseline.access-board.gov/alldocsbaselines.html",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [],
+          "section": "Testing",
+          "verified": "2027-01-01"
+        }
+      ]
+    },
+    "nist-rmf": {
+      "publisher": "NIST Computer Security Resource Center",
+      "source_page": "https://csrc.nist.gov/projects/risk-management/about-rmf",
+      "discovery": "scrape",
+      "documents": [
+        {
+          "id": "nist-rmf/sp-800-37-r2",
+          "title": "SP 800-37 Rev. 2, Risk Management Framework for Information Systems and Organizations: A System Life Cycle Approach for Security and Privacy",
+          "filename": "NIST.SP.800-37r2.pdf",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf",
+          "mirrors": [
+            "https://doi.org/10.6028/NIST.SP.800-37r2"
+          ],
+          "page": "https://csrc.nist.gov/pubs/sp/800/37/r2/final",
+          "section": "Core publications",
+          "verified": "2026-12-31"
+        },
+        {
+          "id": "nist-rmf/sp-800-53-r5-upd1",
+          "title": "SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations",
+          "filename": "NIST.SP.800-53r5.pdf",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+          "mirrors": [
+            "https://doi.org/10.6028/NIST.SP.800-53r5"
+          ],
+          "page": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+          "section": "Core publications",
+          "verified": "2026-12-31"
+        },
+        {
+          "id": "nist-rmf/sp-800-53-a-r5",
+          "title": "SP 800-53A Rev. 5, Assessing Security and Privacy Controls in Information Systems and Organizations",
+          "filename": "NIST.SP.800-53Ar5.pdf",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf",
+          "mirrors": [
+            "https://doi.org/10.6028/NIST.SP.800-53Ar5"
+          ],
+          "page": "https://csrc.nist.gov/pubs/sp/800/53/a/r5/final",
+          "section": "Core publications",
+          "verified": "2026-12-31"
+        },
+        {
+          "id": "nist-rmf/sp-800-53-b-upd1",
+          "title": "SP 800-53B, Control Baselines for Information Systems and Organizations",
+          "filename": "NIST.SP.800-53B.pdf",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53B.pdf",
+          "mirrors": [
+            "https://doi.org/10.6028/NIST.SP.800-53B"
+          ],
+          "page": "https://csrc.nist.gov/pubs/sp/800/53/b/upd1/final",
+          "section": "Core publications",
+          "verified": "2026-12-31"
+        },
+        {
+          "id": "nist-rmf/fips-199",
+          "title": "FIPS 199, Standards for Security Categorization of Federal Information and Information Systems",
+          "filename": "NIST.FIPS.199.pdf",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf",
+          "mirrors": [
+            "https://doi.org/10.6028/NIST.FIPS.199"
+          ],
+          "page": "https://csrc.nist.gov/pubs/fips/199/final",
+          "section": "Core publications",
+          "verified": "2026-12-31"
+        },
+        {
+          "id": "nist-rmf/fips-200",
+          "title": "FIPS 200, Minimum Security Requirements for Federal Information and Information Systems",
+          "filename": "NIST.FIPS.200.pdf",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.200.pdf",
+          "mirrors": [
+            "https://doi.org/10.6028/NIST.FIPS.200"
+          ],
+          "page": "https://csrc.nist.gov/pubs/fips/200/final",
+          "section": "Core publications",
+          "verified": "2026-12-31"
+        },
+        {
+          "id": "nist-rmf/sp-800-18-r2",
+          "title": "SP 800-18 Rev. 2, Developing Security, Privacy, and Cybersecurity Supply Chain Risk Management Plans for Systems",
+          "filename": "NIST.SP.800-18r2.pdf",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-18r2.pdf",
+          "mirrors": [
+            "https://doi.org/10.6028/NIST.SP.800-18r2"
+          ],
+          "page": "https://csrc.nist.gov/pubs/sp/800/18/r2/final",
+          "section": "Core publications",
+          "verified": "2026-12-31"
+        },
+        {
+          "id": "nist-rmf/sp-800-30-r1",
+          "title": "SP 800-30 Rev. 1, Guide for Conducting Risk Assessments",
+          "filename": "nistspecialpublication800-30r1.pdf",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-30r1.pdf",
+          "mirrors": [
+            "https://doi.org/10.6028/NIST.SP.800-30r1"
+          ],
+          "page": "https://csrc.nist.gov/pubs/sp/800/30/r1/final",
+          "section": "Core publications",
+          "verified": "2026-12-31"
+        },
+        {
+          "id": "nist-rmf/sp-800-39",
+          "title": "SP 800-39, Managing Information Security Risk: Organization, Mission, and Information System View",
+          "filename": "nistspecialpublication800-39.pdf",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-39.pdf",
+          "mirrors": [
+            "https://doi.org/10.6028/NIST.SP.800-39"
+          ],
+          "page": "https://csrc.nist.gov/pubs/sp/800/39/final",
+          "section": "Core publications",
+          "verified": "2026-12-31"
+        },
+        {
+          "id": "nist-rmf/sp-800-60-v1-r1",
+          "title": "SP 800-60 Vol. 1 Rev. 1, Guide for Mapping Types of Information and Information Systems to Security Categories",
+          "filename": "nistspecialpublication800-60v1r1.pdf",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-60v1r1.pdf",
+          "mirrors": [
+            "https://doi.org/10.6028/NIST.SP.800-60v1r1"
+          ],
+          "page": "https://csrc.nist.gov/pubs/sp/800/60/v1/r1/final",
+          "section": "Core publications",
+          "verified": "2026-12-31"
+        },
+        {
+          "id": "nist-rmf/sp-800-60-v2-r1",
+          "title": "SP 800-60 Vol. 2 Rev. 1, Guide for Mapping Types of Information and Information Systems to Security Categories: Appendices",
+          "filename": "nistspecialpublication800-60v2r1.pdf",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-60v2r1.pdf",
+          "mirrors": [
+            "https://doi.org/10.6028/NIST.SP.800-60v2r1"
+          ],
+          "page": "https://csrc.nist.gov/pubs/sp/800/60/v2/r1/final",
+          "section": "Core publications",
+          "verified": "2026-12-31"
+        },
+        {
+          "id": "nist-rmf/sp-800-137",
+          "title": "SP 800-137, Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations",
+          "filename": "nistspecialpublication800-137.pdf",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-137.pdf",
+          "mirrors": [
+            "https://doi.org/10.6028/NIST.SP.800-137"
+          ],
+          "page": "https://csrc.nist.gov/pubs/sp/800/137/final",
+          "section": "Core publications",
+          "verified": "2026-12-31"
+        },
+        {
+          "id": "nist-rmf/sp-800-137-a",
+          "title": "SP 800-137A, Assessing Information Security Continuous Monitoring (ISCM) Programs: Developing an ISCM Program Assessment",
+          "filename": "NIST.SP.800-137A.pdf",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-137A.pdf",
+          "mirrors": [
+            "https://doi.org/10.6028/NIST.SP.800-137A"
+          ],
+          "page": "https://csrc.nist.gov/pubs/sp/800/137/a/final",
+          "section": "Core publications",
+          "verified": "2026-12-31"
+        },
+        {
+          "id": "nist-rmf/prepare-step",
+          "title": "RMF Quick Start Guide: Prepare step",
+          "filename": "NIST_RMF_Prepare_Step-FAQs.pdf",
+          "url": "https://csrc.nist.gov/CSRC/media/Projects/risk-management/documents/01-Prepare%20Step/NIST%20RMF%20Prepare%20Step-FAQs.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Quick start guides",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "nist-rmf/categorize-step",
+          "title": "RMF Quick Start Guide: Categorize step",
+          "filename": "NIST_RMF_Categorize_Step-FAQs.pdf",
+          "url": "https://csrc.nist.gov/CSRC/media/Projects/risk-management/documents/02-Categorize%20Step/NIST%20RMF%20Categorize%20Step-FAQs.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Quick start guides",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "nist-rmf/select-step",
+          "title": "RMF Quick Start Guide: Select step",
+          "filename": "NIST_RMF_Select_Step-FAQs.pdf",
+          "url": "https://csrc.nist.gov/CSRC/media/Projects/risk-management/documents/03-Select%20Step/NIST%20RMF%20Select%20Step-FAQs.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Quick start guides",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "nist-rmf/implement-step",
+          "title": "RMF Quick Start Guide: Implement step",
+          "filename": "NIST_RMF_Implement_Step-FAQs.pdf",
+          "url": "https://csrc.nist.gov/CSRC/media/Projects/risk-management/documents/04-Implement%20Step/NIST%20RMF%20Implement%20Step-FAQs.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Quick start guides",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "nist-rmf/assess-step",
+          "title": "RMF Quick Start Guide: Assess step",
+          "filename": "NIST_RMF_Assess_Step-FAQs.pdf",
+          "url": "https://csrc.nist.gov/CSRC/media/Projects/risk-management/documents/05-Assess%20Step/NIST%20RMF%20Assess%20Step-FAQs.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Quick start guides",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "nist-rmf/authorize-step",
+          "title": "RMF Quick Start Guide: Authorize step",
+          "filename": "NIST_RMF_Authorize_Step-FAQs.pdf",
+          "url": "https://csrc.nist.gov/CSRC/media/Projects/risk-management/documents/06-Authorize%20Step/NIST%20RMF%20Authorize%20Step-FAQs.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Quick start guides",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "nist-rmf/monitor-step",
+          "title": "RMF Quick Start Guide: Monitor step",
+          "filename": "NIST_RMF_Monitor_Step-FAQs.pdf",
+          "url": "https://csrc.nist.gov/CSRC/media/Projects/risk-management/documents/07-Monitor%20Step/NIST%20RMF%20Monitor%20Step-FAQs.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Quick start guides",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "nist-rmf/resources",
+          "title": "RMF resources (July 2026)",
+          "filename": "NIST_RMF_QSG-RMF_Resources.pdf",
+          "url": "https://csrc.nist.gov/csrc/media/Projects/risk-management/documents/Additional%20Resources/NIST%20RMF%20QSG-RMF%20Resources.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Quick start guides",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "nist-rmf/system-owners",
+          "title": "RMF resources for new system owners (July 2026)",
+          "filename": "NIST_RMF_QSG-RMF_Resources_for_New_System_Owners.pdf",
+          "url": "https://csrc.nist.gov/csrc/media/Projects/risk-management/documents/Additional%20Resources/NIST%20RMF%20QSG-RMF%20Resources%20for%20New%20System%20Owners.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Quick start guides",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "nist-rmf/roles-crosswalk",
+          "title": "RMF roles and responsibilities crosswalk",
+          "filename": "NIST_RMF_Roles_and_Responsibilities_Crosswalk.pdf",
+          "url": "https://csrc.nist.gov/CSRC/media/Projects/risk-management/documents/Additional%20Resources/NIST%20RMF%20Roles%20and%20Responsibilities%20Crosswalk.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Quick start guides",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "nist-rmf/roles-matrix",
+          "title": "RMF roles and responsibilities matrix (spreadsheet)",
+          "filename": "RMF_Roles_and_Responsibilities_Crosswalk_Matrix.xlsx",
+          "url": "https://csrc.nist.gov/csrc/media/Projects/risk-management/documents/Additional%20Resources/RMF%20Roles%20and%20Responsibilities%20Crosswalk%20Matrix.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Quick start guides",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "nist-rmf/800-53b-baselines",
+          "title": "SP 800-53B control baselines (spreadsheet)",
+          "filename": "sp800-53b-control-baselines.xlsx",
+          "url": "https://csrc.nist.gov/files/pubs/sp/800/53/b/upd1/final/docs/sp800-53b-control-baselines.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Controls",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "nist-rmf/800-53-5.2.0-changes",
+          "title": "SP 800-53 release 5.2.0: summary of changes",
+          "filename": "SP800-53-r5.2.0-changes.pdf",
+          "url": "https://csrc.nist.gov/files/projects/Risk-Management/800-53%20Comment%20Site/SP800-53-r5.2.0-changes.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Controls",
+          "verified": "2027-01-01"
+        }
+      ]
+    },
+    "dod-rmf": {
+      "publisher": "DoD CIO",
+      "source_page": "https://dowcio.war.gov/Library/",
+      "discovery": "scrape",
+      "documents": [
+        {
+          "id": "dod-rmf/dodi-8510.01-risk-management-framework",
+          "title": "DoDI 8510.01 Risk Management Framework for DoD Systems",
+          "filename": "DoDI-8510.01-Risk-Management-Framework.pdf",
+          "url": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/851001p.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "rmf",
+            "policy",
+            "8510"
+          ],
+          "section": "Policy"
+        },
+        {
+          "id": "dod-rmf/dodi-8500.01-cybersecurity",
+          "title": "DoDI 8500.01 Cybersecurity",
+          "filename": "DoDI-8500.01-Cybersecurity.pdf",
+          "url": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/850001_2014.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "policy",
+            "8500"
+          ],
+          "section": "Policy"
+        },
+        {
+          "id": "dod-rmf/dodi-8582.01",
+          "title": "DoDI 8582.01 Security of Non-DoD Information Systems Processing Unclassified Nonpublic DoD Information",
+          "filename": "DoDI-8582.01-Non-DoD-Information-Systems.pdf",
+          "url": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/858201p.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Policy",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "dod-rmf/reciprocity-playbook",
+          "title": "DoD Cybersecurity Reciprocity Playbook",
+          "filename": "U_2024-01-02_DoD_Cybersecurity_Reciprocity_Playbook.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/(U)%202024-01-02%20DoD%20Cybersecurity%20Reciprocity%20Playbook.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/(U)%202024-01-02%20DoD%20Cybersecurity%20Reciprocity%20Playbook.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Reciprocity and authorization",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "dod-rmf/reciprocity-memo",
+          "title": "Memo: Resolving RMF and Reciprocity Issues",
+          "filename": "ResolvingRMF.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/ResolvingRMF.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/ResolvingRMF.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Reciprocity and authorization",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "dod-rmf/ato-101",
+          "title": "ATO 101 for Small Businesses",
+          "filename": "ATO-101SmBusinessInfo.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/ATO-101SmBusinessInfo.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/ATO-101SmBusinessInfo.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Reciprocity and authorization",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "dod-rmf/ai-tailoring",
+          "title": "AI Cybersecurity Risk Management Tailoring Guide",
+          "filename": "AI-CybersecurityRMTailoringGuide.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/AI-CybersecurityRMTailoringGuide.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/AI-CybersecurityRMTailoringGuide.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Reciprocity and authorization",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "dod-rmf/aos-pathway",
+          "title": "Acquisition of Services pathway: integration with RMF",
+          "filename": "AoSPathwayIntegration-RMF.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/AoSPathwayIntegration-RMF.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/AoSPathwayIntegration-RMF.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Acquisition pathways",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "dod-rmf/dbs-pathway",
+          "title": "Defense Business Systems pathway: integration with RMF",
+          "filename": "DBSPathwayIntegration-RMF.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/DBSPathwayIntegration-RMF.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/DBSPathwayIntegration-RMF.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Acquisition pathways",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "dod-rmf/mca-pathway",
+          "title": "Major Capability Acquisition pathway: integration with RMF",
+          "filename": "MCAPathwayIntegration-RMF.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/MCAPathwayIntegration-RMF.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/MCAPathwayIntegration-RMF.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Acquisition pathways",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "dod-rmf/mta-pathway",
+          "title": "Middle Tier of Acquisition pathway: integration with RMF",
+          "filename": "MTAPathwayIntegration-RMF.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/MTAPathwayIntegration-RMF.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/MTAPathwayIntegration-RMF.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Acquisition pathways",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "dod-rmf/swa-pathway",
+          "title": "Software Acquisition pathway: integration with RMF",
+          "filename": "SWAPathwayIntegration-RMF.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/SWAPathwayIntegration-RMF.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/SWAPathwayIntegration-RMF.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Acquisition pathways",
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "dod-rmf/uca-pathway",
+          "title": "Urgent Capability Acquisition pathway: integration with RMF",
+          "filename": "UCAPathwayIntegration-RMF.pdf",
+          "url": "https://dowcio.war.gov/Portals/0/Documents/Library/UCAPathwayIntegration-RMF.pdf",
+          "mirrors": [
+            "https://dodcio.defense.gov/Portals/0/Documents/Library/UCAPathwayIntegration-RMF.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [],
+          "section": "Acquisition pathways",
+          "verified": "2027-01-01"
+        }
+      ]
     }
   }
 }

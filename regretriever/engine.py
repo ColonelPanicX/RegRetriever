@@ -35,10 +35,13 @@ CORE: list[tuple[str, str, str]] = [
     ("NIST", "nist-finals", "NIST Final Publications"),
     ("NIST", "nist-drafts", "NIST Draft Publications"),
     ("NIST", "nist-privacy", "NIST Privacy Framework 1.1"),
+    ("NIST", "nist-rmf", "NIST RMF (Risk Management)"),
     ("FedRAMP", "fedramp", "FedRAMP 20x rules and Rev. 5 templates"),
     ("DoD / Defense", "cmmc", "CMMC program documents"),
     ("DoD / Defense", "dfars-far", "DFARS / FAR cybersecurity clauses"),
     ("DoD / Defense", "disa", "DISA STIG Library"),
+    ("DoD / Defense", "dod-rmf", "DoD RMF (Risk Management)"),
+    ("DoD / Defense", "nispom", "NISPOM (industrial security)"),
     ("DoD / Defense", "dod-cloud", "DoD Cloud Computing SRG and cloud guidance"),
     ("DoD / Defense", "dod-zt", "DoD Zero Trust and core cybersecurity policy"),
     ("DoD / Defense", "dod-devsecops", "DoD DevSecOps and continuous ATO"),
@@ -49,6 +52,9 @@ CORE: list[tuple[str, str, str]] = [
     ("CISA", "cisa-kev", "Known Exploited Vulnerabilities"),
     ("CISA", "cisa-zt", "Zero Trust Maturity Model"),
     ("Threat Intel", "mitre-attack", "MITRE ATT&CK"),
+    ("Policy / Regulatory", "section-508", "Section 508 (accessibility)"),
+    ("Policy / Regulatory", "hipaa", "HIPAA rules and guidance"),
+    ("Policy / Regulatory", "ftc-safeguards", "FTC Safeguards Rule (GLBA)"),
 ]
 
 

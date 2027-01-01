@@ -28,8 +28,8 @@ you the source material and tells you where it came from. It does not judge comp
   the results straight away, with an Open folder button for each framework; failures are
   explained in plain English and stay ticked for a one-click retry. Dark, light or system
   appearance, and full keyboard and screen reader support.
-- **Seventeen frameworks**, each rebuilt and checked against the live publisher sites since
-  December 2026 (see the table below). A full run is roughly 1,000 files and 3 GB, most of
+- **Twenty-three frameworks**, each rebuilt and checked against the live publisher sites since
+  December 2026 (see the table below). A full run is roughly 1,100 files and 3 GB, most of
   it the DISA STIG library.
 - **Reliable downloads.** Retries with backoff on rate limits and server errors, a headless
   browser fallback for sites that block plain HTTP clients, and a file check before
@@ -48,11 +48,14 @@ you the source material and tells you where it came from. It does not judge comp
 | NIST | NIST Final Publications (SP, FIPS, IR, CSWP) | csrc.nist.gov |
 | NIST | NIST Draft Publications | csrc.nist.gov |
 | NIST | NIST Privacy Framework 1.1 | nist.gov |
+| NIST | Risk Management Framework (RMF): core publications, step-by-step guides, roles, control baselines | csrc.nist.gov, nvlpubs.nist.gov |
 | FedRAMP | FedRAMP 20x rules and Rev. 5 templates | fedramp.gov |
 | DoD / Defense | CMMC program documents and 32 CFR Part 170 | dowcio.war.gov, cyberab.org, govinfo.gov |
 | DoD / Defense | DFARS / FAR cybersecurity, CUI, cloud and supply-chain clauses (32 sections) | ecfr.gov (eCFR API) |
 | DoD / Defense | DISA SRG/STIG Library Compilation | cyber.mil |
 | DoD / Defense | DoD Cloud Computing SRG, cloud authorization guides, playbooks and strategies | cyber.mil, dowcio.war.gov |
+| DoD / Defense | DoD RMF: DoDI 8510.01, reciprocity, AI tailoring, acquisition pathways | dowcio.war.gov, esd.whs.mil |
+| DoD / Defense | NISPOM (32 CFR Part 117) and 32 CFR Part 2004 | ecfr.gov (eCFR API) |
 | DoD / Defense | Zero Trust, DoDI 8500.01 and DoDI 8510.01 (RMF) | dowcio.war.gov, esd.whs.mil |
 | DoD / Defense | DevSecOps and continuous ATO | dowcio.war.gov |
 | DoD / Defense | Identity, credential and access management (ICAM) | dowcio.war.gov, esd.whs.mil |
@@ -62,10 +65,13 @@ you the source material and tells you where it came from. It does not judge comp
 | CISA | Known Exploited Vulnerabilities catalog | cisa.gov |
 | CISA | Zero Trust Maturity Model | cisa.gov |
 | Threat Intel | MITRE ATT&CK: Enterprise, ICS and Mobile (STIX data and spreadsheets), philosophy papers | attack.mitre.org, github.com |
+| Policy / Regulatory | Section 508: ICT standards (36 CFR Part 1194), WCAG 2.0, law, buying, authoring and testing guides, VPAT | ecfr.gov, section508.gov, access-board.gov, w3.org |
+| Policy / Regulatory | HIPAA Security, Breach Notification and Privacy Rules, HHS summaries | ecfr.gov, hhs.gov |
+| Policy / Regulatory | FTC Safeguards Rule (16 CFR Part 314) and FTC guides | ecfr.gov, ftc.gov |
 
 Notes:
 
-- **DFARS / FAR** sections are fetched again on every run, because regulations are amended
+- **Regulations from the eCFR** (DFARS / FAR, NISPOM, HIPAA, FTC Safeguards, Section 508) are fetched again on every run, because regulations are amended
   in place. The saved PDF is replaced only when eCFR's text has changed.
 - **CMMC:** the Level 3 Scoping Guide, Level 3 Assessment Guide and Hashing Guide are
   listed in 32 CFR Part 170 but are no longer published by DoD. RegRetriever keeps
@@ -80,6 +86,11 @@ Notes:
 - **MITRE ATT&CK:** about 75 MB, most of it the Enterprise STIX file. A new ATT&CK version
   replaces the old one. © The MITRE Corporation, used under its
   [terms of use](https://attack.mitre.org/resources/legal-and-branding/terms-of-use/).
+- **NIST RMF** repeats the core publications from the NIST Final Publications, so its folder
+  is complete by itself. NIST's SP 800-53 catalog spreadsheets are left out: they are still
+  at release 5.1, and 5.2.0 is current.
+- **Section 508:** the standards build in WCAG 2.0 Level A and AA, so that is the version
+  included. The VPAT form is published by the Information Technology Industry Council.
 
 ## Roadmap
 
@@ -88,17 +99,15 @@ decided.
 
 ### More frameworks
 
-The code base still contains older downloaders for 20 more frameworks. Each one will
+The code base still contains older downloaders for 17 more frameworks. Each one will
 be re-checked against its live site and moved to the source catalog before the app offers
 it. Planned order:
 
-1. **Regulations from eCFR:** NISPOM (32 CFR Part 117), HIPAA Security Rule, FTC
-   Safeguards Rule (16 CFR Part 314).
-2. **Open data on GitHub:** NIST OSCAL content, OWASP ASVS.
-3. **Other public sources:** OMB cybersecurity memoranda, cybersecurity executive orders,
+1. **Open data on GitHub:** NIST OSCAL content, OWASP ASVS.
+2. **Other public sources:** OMB cybersecurity memoranda, cybersecurity executive orders,
    CJIS Security Policy, CNSS issuances, NSA cybersecurity advisories, GovRAMP, CIS
    Controls, CSA Cloud Controls Matrix, GDPR, Common Criteria.
-4. **Documents you supply:** standards behind a paywall or login (ISO/IEC 27000 series, IEC
+3. **Documents you supply:** standards behind a paywall or login (ISO/IEC 27000 series, IEC
    62443, PCI DSS, SOC 2, CIS Benchmarks). RegRetriever will never bypass a paywall or
    login. Instead it will recognize these files when you add them to the folder and track
    them alongside everything else.
