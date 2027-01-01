@@ -182,7 +182,7 @@ QPushButton:hover {{ background: {c.hover}; }}
 QPushButton:focus {{ outline: none; border: 2px solid {c.accent}; }}
 QPushButton:disabled {{ color: {c.muted}; }}
 QPushButton#primary {{ background: {c.accent}; color: white; font-weight: 700; font-size: 15px;
-                       padding: 13px 16px; }}
+                       padding: 13px 6px; }}
 QPushButton#primary:hover {{ background: {c.accent_hover}; }}
 QPushButton#primary:disabled {{ background: {c.raised}; color: {c.muted}; }}
 QPushButton#outline {{ background: transparent; border: 1px solid {c.line}; border-radius: 8px;

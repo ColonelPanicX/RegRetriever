@@ -23,7 +23,7 @@
     "nsa":               { "total": 7,   "automated": 0,   "manual": 7 },
     "nispom":            { "total": 2,   "automated": 1,   "manual": 1 },
     "cnss":              { "total": 2,   "automated": 2,   "manual": 0 },
-    "mitre-attack":      { "total": 3,   "automated": 3,   "manual": 0 },
+    "mitre-attack":      { "total": 8,   "automated": 8,   "manual": 0 },
     "owasp-asvs":        { "total": 1,   "automated": 1,   "manual": 0 },
     "csa-ccm":           { "total": 1,   "automated": 1,   "manual": 0 },
     "cis-controls":      { "total": 1,   "automated": 1,   "manual": 0 },

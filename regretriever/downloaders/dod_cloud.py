@@ -84,7 +84,7 @@ def merge_table(rows: list[dict[str, Any]], catalog_docs: tuple[DocumentEntry, .
         return Listing(
             documents=catalog_docs,
             names=frozenset(d.filename.lower() for d in known.values()),
-            live=False,
+            live=frozenset(),
             notice=(
                 f"Could not read DISA's cloud document library ({DISA_LIBRARY}), so its "
                 f"documents came from the source catalog. A newer release may exist."
@@ -108,10 +108,11 @@ def merge_table(rows: list[dict[str, Any]], catalog_docs: tuple[DocumentEntry, .
         name = Path(listed.filename).stem + Path(urlparse(url).path).suffix.lower()
         current[doc_id] = replace(listed, filename=name, url=url, mirrors=())
     gone = [d.title for i, d in known.items() if i not in current]
+    names = frozenset(d.filename.lower() for d in current.values())
     return Listing(
         documents=(*current.values(), *others),
-        names=frozenset(d.filename.lower() for d in current.values()),
-        live=True,
+        names=names,
+        live=names,
         notice=(
             f"No longer in DISA's cloud document library: {', '.join(gone)}. "
             f"Remove them from the catalog."

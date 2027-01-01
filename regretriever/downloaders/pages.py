@@ -64,7 +64,7 @@ class Listing:
 
     documents: tuple[DocumentEntry, ...]  # every document to get: the table's, then the rest
     names: frozenset[str]  # file names (lowercase) the table is responsible for
-    live: bool  # False when the table could not be read and the catalog filled in
+    live: frozenset[str]  # the names read from it just now; the rest fell back to the catalog
     notice: str = ""
 
 
@@ -343,8 +343,7 @@ def _capture(
         # say so: the catalog may be older than the copy on disk.
         renewed = bool(
             listing
-            and listing.live
-            and doc.filename.lower() in listing.names
+            and doc.filename.lower() in listing.live
             and _saved_from_elsewhere(dest, doc, state)
         )
         if dry_run:
