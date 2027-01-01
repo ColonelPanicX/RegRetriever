@@ -88,7 +88,7 @@ it. Planned order:
 1. **DoD:** Zero Trust, DevSecOps and cATO, ICAM, DoD 8140 workforce.
 2. **Regulations from eCFR:** NISPOM (32 CFR Part 117), HIPAA Security Rule, FTC
    Safeguards Rule (16 CFR Part 314).
-3. **Open data on GitHub:** MITRE ATT&CK, NIST OSCAL content, OWASP ASVS.
+3. **Open data on GitHub:** NIST OSCAL content, OWASP ASVS.
 4. **Other public sources:** OMB cybersecurity memoranda, cybersecurity executive orders,
    CJIS Security Policy, CNSS issuances, NSA cybersecurity advisories, GovRAMP, CIS
    Controls, CSA Cloud Controls Matrix, GDPR, Common Criteria.
