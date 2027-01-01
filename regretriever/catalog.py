@@ -50,7 +50,9 @@ _BUNDLED = Path(__file__).parent / "data" / "catalog.json"
 #   http              plain HTTP request
 #   browser-download  headless browser; the server sends the file as an attachment
 #   browser-navigate  headless browser; the file is captured from the page response
-FETCH_METHODS = frozenset({"http", "browser-download", "browser-navigate"})
+#   page-pdf          the document is a web page: open it in the headless browser and
+#                     save it as a PDF (the file name ends in .pdf)
+FETCH_METHODS = frozenset({"http", "browser-download", "browser-navigate", "page-pdf"})
 
 # How a framework finds documents beyond the ones listed in the catalog.
 #   none     the catalog list is complete
@@ -82,6 +84,7 @@ class DocumentEntry:
     # (e.g. required by a regulation but taken down by its publisher). A watched
     # document that is missing is reported as a notice, not as an error.
     watch: Optional[str] = None
+    page: Optional[str] = None  # the publisher's own page for this document, if it has one
 
     @property
     def urls(self) -> tuple[str, ...]:
@@ -160,6 +163,7 @@ def _parse_document(raw: dict, where: str) -> DocumentEntry:
         verified=raw.get("verified"),
         section=raw.get("section"),
         watch=watch or None,
+        page=_check_url(raw["page"], f"{where} page") if raw.get("page") else None,
     )
 
 

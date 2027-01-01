@@ -68,7 +68,9 @@ def test_settings_ignore_unknown_and_broken_files(monkeypatch, tmp_path):
 def test_core_frameworks_come_from_registry_and_catalog():
     fws = {fw.key: fw for fw in engine.frameworks()}
     assert list(fws) == [key for _g, key, _l in engine.CORE]
-    assert fws["nist-finals"].expected > 500 and not fws["nist-finals"].documents
+    finals = fws["nist-finals"]
+    assert finals.expected == len(finals.documents) > 500
+    assert {"SP 800", "SP 1800", "FIPS", "NIST IR"} <= {d.section for d in finals.documents}
     assert len(fws["dfars-far"].documents) == fws["dfars-far"].expected == 32
     assert all(SERVICES_BY_KEY[k].subdir == fw.subdir for k, fw in fws.items())
 

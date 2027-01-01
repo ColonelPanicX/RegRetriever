@@ -353,6 +353,33 @@ class DownloadResult:
         return len(self.downloaded) + len(self.skipped) + len(self.errors)
 
 
+# Data files meant for programs, not people, go in a subfolder of the framework's folder so
+# the documents a person reads are not mixed with them. CSV stays with the documents: it
+# opens in a spreadsheet.
+MACHINE_READABLE_SUFFIXES = frozenset({".json", ".xml"})
+MACHINE_READABLE_DIR = "machine-readable"
+
+
+def destination(
+    dest_dir: Path, filename: str, state: Optional["StateFile"] = None, *, move: bool = True
+) -> Path:
+    """Where *filename* is saved in a framework's folder *dest_dir*.
+
+    Machine-readable files go in ``machine-readable/``. A copy an earlier version saved
+    directly in *dest_dir* is moved there (with its state record) unless *move* is False.
+    """
+    if Path(filename).suffix.lower() not in MACHINE_READABLE_SUFFIXES:
+        return dest_dir / filename
+    new = dest_dir / MACHINE_READABLE_DIR / filename
+    old = dest_dir / filename
+    if move and old.is_file() and not new.exists():
+        new.parent.mkdir(parents=True, exist_ok=True)
+        os.replace(old, new)
+        if state is not None:
+            state.move(old, new)
+    return new
+
+
 def sanitize_filename(name: str) -> str:
     safe = re.sub(r"[^a-zA-Z0-9._-]+", "_", name)
     return safe.strip("_") or "file"
@@ -583,12 +610,37 @@ def download_document(
             ok, msg = playwright_download_file(url, dest, force=force, state=state)
         elif doc.fetch == "browser-navigate":
             ok, msg = playwright_navigate_file(url, dest, force=force, referer=referer, state=state)
+        elif doc.fetch == "page-pdf":
+            ok, msg = save_page_as_pdf(url, dest, force=force, state=state)
         else:
             ok, msg = download_file(session, url, dest, force=force, referer=referer, state=state)
         if ok:
             return True, msg, url
         failures.append(msg if len(doc.urls) == 1 else f"{url}: {msg}")
     return False, "; ".join(failures), doc.url
+
+
+def save_page_as_pdf(
+    url: str, dest: Path, *, force: bool = False, state: Optional["StateFile"] = None
+) -> tuple[bool, str]:
+    """Save the web page at *url* as a PDF at *dest*. Returns (success, message) like
+    download_file(). Needs the browser support (the same browser as the fallback)."""
+    from .pdf import CONVERTED_PAGE, page_to_pdf, retire_page_copy
+
+    if is_current(dest, url, force, state):
+        retire_page_copy(dest, state)
+        return True, "skipped"
+    if not playwright_available():
+        return False, "saving a web page as PDF needs the browser support, which is not installed"
+    time.sleep(RATE_LIMIT_DELAY)
+    try:
+        page_to_pdf(url, dest)
+    except FetchError as exc:
+        return False, str(exc)
+    if state is not None:
+        state.record(dest, url, converted=CONVERTED_PAGE)
+    retire_page_copy(dest, state)
+    return True, "downloaded"
 
 
 def dry_run_status(dest: Path, url: str, force: bool, state: Optional["StateFile"]) -> str:
@@ -630,7 +682,7 @@ def run_catalog_documents(
     progress.set_total(len(documents))
     for doc in documents:
         progress.check_cancel()
-        dest = dest_dir / doc.filename
+        dest = destination(dest_dir, doc.filename, state, move=not dry_run)
         if dry_run:
             if dry_run_status(dest, doc.url, force, state) == "skipped":
                 result.skipped.append(doc.filename)

@@ -23,6 +23,7 @@ from regretriever.downloaders import SERVICES_BY_KEY
 from regretriever.downloaders.base import DownloadResult, browser_session
 from regretriever.manifest import Manifest, load_manifest
 from regretriever.manifest import _load_bundled as _bundled_manifest
+from regretriever.sources import SOURCES_FILE, FrameworkInfo, write_sources
 from regretriever.state import StateFile
 
 LAST_RESULTS = ".regretriever-last-results.json"
@@ -49,6 +50,7 @@ CORE: list[tuple[str, str, str]] = [
 class Document:
     title: str
     filename: str
+    section: str = ""  # grouping within a framework, e.g. a NIST series ("SP 800")
 
 
 @dataclass
@@ -73,7 +75,10 @@ def frameworks(online: bool = False) -> list[Framework]:
     for group, key, label in CORE:
         svc = SERVICES_BY_KEY[key]
         try:
-            docs = [Document(d.title, d.filename) for d in catalog.framework(key).documents]
+            docs = [
+                Document(d.title, d.filename, d.section or "")
+                for d in catalog.framework(key).documents
+            ]
         except CatalogError:
             docs = []
         entry = manifest.frameworks.get(key)
@@ -146,6 +151,7 @@ class JobResults:
     cancelled: bool = False
     folder: str = ""
     frameworks: list[FrameworkResult] = field(default_factory=list)
+    notices: list[str] = field(default_factory=list)  # about the run as a whole
 
     @property
     def ok(self) -> int:
@@ -162,6 +168,7 @@ class JobResults:
             "cancelled": self.cancelled,
             "folder": self.folder,
             "frameworks": [vars(f) for f in self.frameworks],
+            "notices": self.notices,
         }
 
     @classmethod
@@ -172,7 +179,33 @@ class JobResults:
             cancelled=bool(raw.get("cancelled")),
             folder=raw.get("folder", ""),
             frameworks=[FrameworkResult(**f) for f in raw.get("frameworks", [])],
+            notices=list(raw.get("notices", [])),
         )
+
+
+def update_sources(folder: Path, state: Optional[StateFile] = None) -> str:
+    """Rewrite the source list for every framework the app offers.
+
+    Returns "" on success, else a plain-English note saying why it was not updated.
+    """
+    infos = [FrameworkInfo(f.key, f.label, f.subdir) for f in frameworks()]
+    try:
+        catalog: Optional[Catalog] = load_catalog()
+    except CatalogError:
+        catalog = None
+    try:
+        write_sources(folder, infos, catalog, (state or StateFile(folder)).entries())
+    except OSError as exc:
+        return (
+            f"The source list ({SOURCES_FILE}) was not updated: {exc}. If it is open in "
+            f"a spreadsheet, close it; it is updated again after the next download."
+        )
+    return ""
+
+
+def sources_file(folder: Path) -> Path:
+    """Where the source list lives in *folder* (it may not exist yet)."""
+    return folder / SOURCES_FILE
 
 
 def save_results(folder: Path, results: JobResults) -> None:
@@ -277,6 +310,9 @@ class Job(threading.Thread):
                 results.frameworks.append(self._run_one(fw, state))
         results.cancelled = self._cancel.is_set()
         results.finished = datetime.now().isoformat(timespec="seconds")
+        note = update_sources(self.folder, state)
+        if note:
+            results.notices.append(note)
         try:
             save_results(self.folder, results)
         except OSError:
