@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 from PySide6.QtCore import QObject, Qt, Signal
-from PySide6.QtGui import QCloseEvent, QGuiApplication
+from PySide6.QtGui import QCloseEvent, QGuiApplication, QIcon
 from PySide6.QtWidgets import (
     QApplication,
     QFrame,
@@ -105,13 +105,14 @@ class MainWindow(QMainWindow):
         v = QVBoxLayout(bar)
         v.setContentsMargins(12, 22, 12, 20)
         brand = QHBoxLayout()
-        brand.setContentsMargins(8, 0, 0, 18)
-        logo = label("RR", "logo")
-        logo.setFixedSize(30, 30)
+        brand.setContentsMargins(2, 0, 0, 18)
+        brand.setSpacing(9)
+        logo = label("")
+        logo.setPixmap(theme.logo(36, self.devicePixelRatioF()))
+        logo.setFixedSize(36, 36)
         logo.setAlignment(Qt.AlignmentFlag.AlignCenter)
         logo.setAccessibleName("RegRetriever")
         brand.addWidget(logo)
-        brand.addSpacing(8)
         brand.addWidget(label("RegRetriever", "brand"))
         brand.addStretch()
         v.addLayout(brand)
@@ -285,6 +286,7 @@ def make_app() -> QApplication:
     app = QApplication(sys.argv)
     app.setApplicationName("RegRetriever")
     app.setOrganizationName("RegRetriever")
+    app.setWindowIcon(QIcon(str(theme.ICON)))
     return app
 
 

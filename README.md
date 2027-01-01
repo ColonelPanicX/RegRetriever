@@ -1,5 +1,9 @@
 # RegRetriever 🐕
 
+<p align="center">
+  <img src=".github/images/regretriever.png" width="320" alt="The RegRetriever mascot: a golden retriever with glasses and a red bandana, carrying compliance documents in its mouth">
+</p>
+
 RegRetriever downloads cybersecurity compliance documents straight from the organizations
 that publish them (NIST, FedRAMP, CISA, DoD and others) into one folder on your computer,
 and keeps that folder current.

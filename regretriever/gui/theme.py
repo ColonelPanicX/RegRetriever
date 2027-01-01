@@ -7,10 +7,11 @@ from pathlib import Path
 
 from PySide6 import QtSvg  # noqa: F401 - makes app builds include SVG support (check boxes)
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QColor, QFont, QGuiApplication, QPalette
+from PySide6.QtGui import QColor, QFont, QGuiApplication, QPalette, QPixmap
 from PySide6.QtWidgets import QApplication
 
 ASSETS = Path(__file__).resolve().parent / "assets"
+ICON = ASSETS / "regretriever.ico"  # the dog: a simple drawing up to 40 px, detailed from 48
 
 
 @dataclass(frozen=True)
@@ -87,10 +88,25 @@ def resolve(mode: str) -> Colors:
     return DARK
 
 
+def logo(size: int, ratio: float = 1.0) -> QPixmap:
+    """The dog, *size* points square, sharp on high-resolution screens."""
+    px = round(size * ratio)
+    pix = QPixmap(_asset("logo.png")).scaled(
+        px,
+        px,
+        Qt.AspectRatioMode.KeepAspectRatio,
+        Qt.TransformationMode.SmoothTransformation,
+    )
+    pix.setDevicePixelRatio(ratio)
+    return pix
+
+
 def assets_load() -> bool:
-    """True when the check box images can be drawn (the build has SVG support)."""
+    """True when the icon, logo and check box images can be drawn (the build supports them)."""
     from PySide6.QtGui import QImage
 
+    if QImage(str(ICON)).isNull() or QImage(_asset("logo.png")).isNull():
+        return False
     return all(
         not QImage(_asset(f"{k}-{m}.svg")).isNull()
         for k in ("check", "partial")
@@ -120,8 +136,6 @@ QLabel#good {{ color: {c.good}; font-size: 13px; }}
 QLabel#warn {{ color: {c.warn}; font-size: 13px; }}
 QLabel#bad {{ color: {c.bad}; font-size: 13px; font-weight: 700; }}
 QLabel#number {{ font-size: 28px; font-weight: 700; }}
-QLabel#logo {{ background: {c.accent}; color: white; border-radius: 8px; font-weight: 700;
-               font-size: 13px; }}
 QLabel#brand {{ font-size: 18px; font-weight: 700; }}
 QLabel#path {{ background: {c.window}; border-radius: 6px; padding: 7px 8px; font-size: 12px; }}
 QLabel#now {{ background: {c.panel}; border-radius: 6px; padding: 8px 10px; font-size: 13px; }}

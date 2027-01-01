@@ -8,6 +8,7 @@ $python = ".\.venv\Scripts\python.exe"
 & uv pip install --python $python "pyinstaller>=6.10"
 & $python -m PyInstaller --noconfirm --clean --windowed `
     --name RegRetriever `
+    --icon regretriever\gui\assets\regretriever.ico `
     --collect-data regretriever `
     --copy-metadata regretriever `
     --collect-all playwright `

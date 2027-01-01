@@ -57,7 +57,7 @@ def self_test(report_path: str) -> int:
         win.close()
         app.processEvents()
         if not theme.assets_load():
-            raise RuntimeError("check box images did not load (SVG support missing)")
+            raise RuntimeError("the icon, logo or check box images did not load")
         return f"{shown} frameworks, {docs:,} documents listed"
 
     def http_download() -> str:

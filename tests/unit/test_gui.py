@@ -239,3 +239,14 @@ def test_groups_collapse_stay_collapsed_and_open_for_a_search(qt_app, tmp_path):
     lib._filter()
     assert not nist().isExpanded()
     win.close()
+
+
+@pytest.mark.unit
+def test_icon_and_logo_load(qt_app):
+    from regretriever.gui import theme
+
+    assert theme.assets_load()
+    sizes = {s.width() for s in qt_app.windowIcon().availableSizes()}
+    assert {16, 24, 32, 48, 256} <= sizes
+    sharp = theme.logo(36, 2.0)
+    assert sharp.width() == 72 and sharp.devicePixelRatio() == 2.0
