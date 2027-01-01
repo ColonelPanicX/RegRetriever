@@ -149,7 +149,6 @@ class LibraryView(QWidget):
                 (
                     ("fw", "Frameworks"),
                     ("docs", "Documents"),
-                    ("have", "Already have"),
                     ("missing", "To download"),
                 ),
             ),
@@ -452,7 +451,6 @@ class LibraryView(QWidget):
         gone = sum(p.not_published for p in items)
         self.stats["fw"].setText(str(len(items)))
         self.stats["docs"].setText(f"{missing + have + gone:,}")
-        self.stats["have"].setText(f"{have:,}")
         self.stats["missing"].setText(f"{missing:,}")
         if missing:
             self.download_btn.setText(f"Download {plural(missing, 'document')}")
@@ -465,7 +463,7 @@ class LibraryView(QWidget):
             self.download_btn.setEnabled(False)
         notes = []
         if have:
-            notes.append(f"{have:,} already on this PC")
+            notes.append(f"{have:,} ticked, already on this PC")
         if gone:
             notes.append(f"{gone:,} not published right now")
         if items and not missing and have:

@@ -198,6 +198,7 @@ def test_documents_on_this_pc_are_counted_and_marked_without_any_ticks(qt_app, t
     lib = win.library
     assert lib.read_picks() == {}
     assert (lib.stats["here_fw"].text(), lib.stats["here"].text()) == ("3", "17")
+    assert "have" not in lib.stats  # one count of what is here, not two
     assert lib.fw_items["cmmc"].data(0, ON_PC) and lib.fw_items["cisa-zt"].child(0).data(0, ON_PC)
     assert not lib.fw_items["dfars-far"].data(0, ON_PC)  # only one of its documents is here
     win.close()
