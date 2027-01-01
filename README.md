@@ -53,7 +53,7 @@ you the source material and tells you where it came from. It does not judge comp
 Notes:
 
 - **DFARS / FAR** sections are fetched again on every run, because regulations are amended
-  in place. The saved copy is replaced only when the text has changed.
+  in place. The saved PDF is replaced only when eCFR's text has changed.
 - **CMMC:** the Level 3 Scoping Guide, Level 3 Assessment Guide and Hashing Guide are
   listed in 32 CFR Part 170 but are no longer published by DoD. RegRetriever keeps
   checking for them and downloads them if they come back.
@@ -141,10 +141,24 @@ the command-line front end on the roadmap.
 
 ```
 Documents\RegRetriever\            (change it in Settings)
-  <framework>\                     downloaded files, one folder per framework
+  <framework>\                     documents for people (PDF, Word, Excel, CSV)
+    machine-readable\              data files for programs (JSON, XML)
+  RegRetriever Sources.csv         every document, downloaded or not, and where it came from
   .regretriever-state.json         source URL, SHA-256, size and time per file
   Reports\                         a report for each run
 ```
+
+**Web pages are saved as PDF.** Some publishers put documents on web pages rather than in
+files (CISA's directives, the eCFR's regulation text). RegRetriever prints these to PDF in a
+headless browser (Edge on Windows, Chrome or Chromium elsewhere), without the site's menus,
+and puts the source address and the date saved in each page's footer.
+
+**The source list** (`RegRetriever Sources.csv`, rewritten after every run) opens in any
+spreadsheet. One row per document: framework, title, file name and folder, whether it is on
+this PC and when it was downloaded, the source URL and the publisher's page for it, whether
+RegRetriever converted it (for example "web page saved as PDF"), its SHA-256, and when the
+link was last verified. Use it to check where anything came from, or to go back to the
+original.
 
 App settings live in `%APPDATA%\RegRetriever\settings.json` on Windows
 (`~/.config/regretriever/settings.json` elsewhere), never in the data folder.
