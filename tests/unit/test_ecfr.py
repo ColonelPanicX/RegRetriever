@@ -1,10 +1,10 @@
-"""DFARS / FAR (eCFR) downloader tests: no network."""
+"""Regulations from the eCFR (DFARS / FAR and others): no network."""
 
 from __future__ import annotations
 
 import pytest
 
-import regretriever.downloaders.dfars_far as dfars
+import regretriever.downloaders.ecfr as ecfr_module
 from regretriever.catalog import DocumentEntry, load_catalog
 from regretriever.downloaders.base import FetchError
 
@@ -39,14 +39,14 @@ def _doc(number: str, kind: str = "section") -> DocumentEntry:
     ],
 )
 def test_public_url(query, expected):
-    assert dfars.public_url(f"{API}?{query}") == f"https://www.ecfr.gov/current/{expected}"
+    assert ecfr_module.public_url(f"{API}?{query}") == f"https://www.ecfr.gov/current/{expected}"
 
 
 @pytest.mark.unit
 def test_check_fragment():
-    assert dfars.check_fragment(_section("252.204-7012", "Safeguarding.")) is None
-    assert dfars.check_fragment(_section("252.204-7011", "[Reserved]")) == "reserved"
-    assert dfars.check_fragment("<html><body>Error</body></html>") is not None
+    assert ecfr_module.check_fragment(_section("252.204-7012", "Safeguarding.")) is None
+    assert ecfr_module.check_fragment(_section("252.204-7011", "[Reserved]")) == "reserved"
+    assert ecfr_module.check_fragment("<html><body>Error</body></html>") is not None
 
 
 @pytest.fixture
@@ -82,10 +82,10 @@ def ecfr(monkeypatch):
             dest.write_bytes(b"%PDF-1.7\n" + markup.encode("utf-8"))
             renders.append(dest.name)
 
-        monkeypatch.setattr(dfars, "load_catalog", lambda: Cat())
-        monkeypatch.setattr(dfars, "fetch", fake_fetch)
-        monkeypatch.setattr(dfars, "html_to_pdf", pdf or fake_pdf)
-        return dfars.run(tmp_path, **kw)
+        monkeypatch.setattr(ecfr_module, "load_catalog", lambda: Cat())
+        monkeypatch.setattr(ecfr_module, "fetch", fake_fetch)
+        monkeypatch.setattr(ecfr_module, "html_to_pdf", pdf or fake_pdf)
+        return ecfr_module.run_ecfr("dfars-far", tmp_path, "dfars-far", **kw)
 
     run.renders = renders  # type: ignore[attr-defined]
     return run
@@ -104,7 +104,7 @@ def test_saves_pdf_then_skips_unchanged_then_replaces_changed(ecfr, tmp_path):
     record = StateFile(tmp_path).entry(tmp_path / "dfars-far" / doc.filename)
     assert record is not None
     assert record["url"] == "https://www.ecfr.gov/current/title-48/section-252.204-7012"
-    assert record["converted"] == dfars.CONVERTED_TEXT
+    assert record["converted"] == ecfr_module.CONVERTED_TEXT
 
     again = ecfr(tmp_path, [doc], {doc.url: _section("252.204-7012", "Safeguarding.")})
     assert again.skipped == [doc.filename] and not again.downloaded
@@ -190,3 +190,35 @@ def test_bundled_dfars_catalog_shape():
         assert d.url.startswith(API + "?part=")
         assert d.filename.endswith(".pdf")
         assert d.section in ("FAR", "DFARS")
+
+
+@pytest.mark.unit
+def test_names_the_right_cfr_title():
+    base = "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-"
+    assert ecfr_module.title_line(base + "45?part=164&subpart=C") == "45 CFR (Public Welfare)"
+    assert ecfr_module.title_line(base + "99?part=1") == "99 CFR"
+
+
+@pytest.mark.unit
+def test_a_guide_beside_the_regulation_is_downloaded_the_usual_way(ecfr, tmp_path, monkeypatch):
+    rule = _doc("252.204-7012")
+    guide = DocumentEntry("x/guide", "Guide", "Guide.pdf", "https://www.ftc.gov/guide")
+    lost = DocumentEntry("x/lost", "Lost", "Lost.pdf", "https://www.ftc.gov/lost")
+
+    def download(session, doc, dest, **_kw):
+        return (True, "downloaded", doc.url) if doc is guide else (False, "HTTP 404", doc.url)
+
+    monkeypatch.setattr(ecfr_module, "download_document", download)
+    text = {rule.url: _section("252.204-7012", "Safeguarding.")}
+    result = ecfr(tmp_path, [rule, guide, lost], text)
+    assert result.downloaded == [rule.filename, "Guide.pdf"]
+    assert result.errors == [("Lost.pdf", "HTTP 404", lost.url)]
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("key", ["nispom", "hipaa", "ftc-safeguards", "section-508"])
+def test_other_regulation_sets_name_a_known_title(key):
+    docs = load_catalog().framework(key).documents
+    rules = [d for d in docs if ecfr_module.is_regulation(d)]
+    assert rules and all("(" in ecfr_module.title_line(d.url) for d in rules)
+    assert len({d.filename.lower() for d in docs}) == len(docs)

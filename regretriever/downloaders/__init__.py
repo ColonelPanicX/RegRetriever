@@ -24,6 +24,7 @@ from . import (
     dod_cloud,
     dod_devsecops,
     dod_icam,
+    dod_rmf,
     dod_zt,
     executive_orders,
     fedramp,
@@ -38,10 +39,12 @@ from . import (
     nist,
     nist_oscal,
     nist_privacy,
+    nist_rmf,
     nsa,
     omb,
     owasp_asvs,
     pci_dss,
+    section_508,
     soc2,
 )
 from .base import DownloadResult
@@ -96,6 +99,7 @@ SERVICES: list[ServiceDef] = [
         "nist-privacy",
         "NIST",
     ),
+    ServiceDef("nist-rmf", "NIST Risk Management Framework", nist_rmf.run, "nist-rmf", "NIST"),
     # ── FedRAMP ───────────────────────────────────────────────────────────────
     ServiceDef("fedramp", "FedRAMP", fedramp.run, "fedramp", "FedRAMP"),
     ServiceDef("govramp", "GovRAMP", govramp.run, "govramp", "FedRAMP"),
@@ -141,6 +145,13 @@ SERVICES: list[ServiceDef] = [
         acquisition="mixed",
     ),
     ServiceDef(
+        "dod-rmf",
+        "DoD Risk Management Framework (RMF)",
+        dod_rmf.run,
+        "dod-rmf",
+        "DoD / Defense",
+    ),
+    ServiceDef(
         "dod-devsecops",
         "DoD DevSecOps and continuous ATO",
         dod_devsecops.run,
@@ -178,11 +189,10 @@ SERVICES: list[ServiceDef] = [
     ),
     ServiceDef(
         "nispom",
-        "DCSA NISPOM (32 CFR Part 117)",
+        "NISPOM (32 CFR Part 117)",
         nispom.run,
         "nispom",
         "DoD / Defense",
-        acquisition="mixed",
     ),
     ServiceDef("cnss", "CNSS Instructions & Policies", cnss.run, "cnss", "DoD / Defense"),
     # ── Threat Intel ──────────────────────────────────────────────────────────
@@ -220,7 +230,20 @@ SERVICES: list[ServiceDef] = [
         "Frameworks",
     ),
     # ── Policy / Regulatory ───────────────────────────────────────────────────
-    ServiceDef("hipaa", "HIPAA Security Rule", hipaa.run, "hipaa", "Policy / Regulatory"),
+    ServiceDef(
+        "section-508",
+        "Section 508 (accessibility)",
+        section_508.run,
+        "section-508",
+        "Policy / Regulatory",
+    ),
+    ServiceDef(
+        "hipaa",
+        "HIPAA Security, Breach and Privacy Rules",
+        hipaa.run,
+        "hipaa",
+        "Policy / Regulatory",
+    ),
     ServiceDef("cjis", "CJIS Security Policy", cjis.run, "cjis", "Policy / Regulatory"),
     ServiceDef("omb", "OMB Cybersecurity Memoranda", omb.run, "omb", "Policy / Regulatory"),
     ServiceDef(

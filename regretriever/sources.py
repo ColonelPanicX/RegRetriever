@@ -50,11 +50,11 @@ class FrameworkInfo:
     subdir: str
 
 
-def _public_url(key: str, url: str) -> str:
+def _public_url(url: str) -> str:
     """The address a person should open for a catalog URL (eCFR API → eCFR page)."""
-    if key == "dfars-far":
-        from regretriever.downloaders.dfars_far import public_url
+    from regretriever.downloaders.ecfr import API, public_url
 
+    if url.startswith(API):
         return public_url(url)
     return url
 
@@ -115,7 +115,7 @@ def build_rows(
                     "Folder": _folder(rel),
                     "On this PC": "Yes" if present else "No",
                     "Downloaded": _day(record.get("recorded_at", "")) if present else "",
-                    "Source URL": record.get("url") or _public_url(fw.key, doc.url),
+                    "Source URL": record.get("url") or _public_url(doc.url),
                     "Source page": doc.page or source_page,
                     "Publisher": publisher,
                     "Converted": record.get("converted", "") if present else "",

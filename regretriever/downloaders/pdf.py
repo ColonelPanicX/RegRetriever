@@ -14,13 +14,14 @@ from __future__ import annotations
 
 import html
 import os
+import re
 from datetime import date
 from pathlib import Path
 from typing import TYPE_CHECKING, Optional
 
 from regretriever import progress
 
-from .base import USER_AGENT, FetchError, open_browser
+from .base import USER_AGENT, FetchError, fetch, open_browser
 
 if TYPE_CHECKING:
     from regretriever.state import StateFile
@@ -36,6 +37,12 @@ _MARGIN = {"top": "0.6in", "bottom": "0.7in", "left": "0.6in", "right": "0.6in"}
 _KEEP_MAIN_CONTENT = """() => {
   const main = document.querySelector('main, [role="main"], #main-content');
   if (!main) return false;
+  if (!main.querySelector('h1')) {  // the title sits in the banner we are about to drop
+    const title = document.createElement('h1');
+    const banner = document.querySelector('h1');
+    title.textContent = (banner && banner.textContent.trim()) || document.title.split(' | ')[0];
+    main.prepend(title);
+  }
   document.body.replaceChildren(main);
   const style = document.createElement('style');
   style.textContent = `
@@ -86,8 +93,30 @@ def _print(page: object, dest: Path, source_url: str) -> None:
         part.unlink(missing_ok=True)
 
 
+PLAIN_NAME = "RegRetriever"  # who we say we are when a site refuses the headless browser
+
+
 def page_to_pdf(url: str, dest: Path) -> None:
-    """Open the web page at *url* and save it as a PDF at *dest*. Raises FetchError."""
+    """Open the web page at *url* and save it as a PDF at *dest*. Raises FetchError.
+
+    Some sites (w3.org) refuse a headless browser but answer a plain request made under
+    the program's own name, so a refused page is asked for once that way.
+    """
+    try:
+        _browser_page_to_pdf(url, dest)
+    except FetchError as refused:
+        if refused.status not in (401, 403):
+            raise
+        progress.activity("The site refused the browser. Asking for the page directly", True)
+        try:
+            resp = fetch(None, url, headers={"User-Agent": PLAIN_NAME})
+        except FetchError:
+            raise refused from None
+        base = f'<base href="{html.escape(url)}">'
+        html_to_pdf(re.sub(r"(<head[^>]*>)", rf"\g<1>{base}", resp.text, count=1), dest, url)
+
+
+def _browser_page_to_pdf(url: str, dest: Path) -> None:
     try:
         with open_browser() as browser:
             progress.activity(f"Saving the page as PDF: {dest.name}")
