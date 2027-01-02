@@ -1,51 +1,59 @@
-"""OMB Cybersecurity Memoranda downloader.
+"""OMB cybersecurity, privacy and AI memoranda in force, and Circular A-130.
 
-Downloads key OMB cybersecurity and IT management memoranda directly
-from whitehouse.gov. All documents are public-domain federal records
-with no authentication required.
+Sources (surveyed 01.01.2027):
 
-The curated list covers memos with direct, ongoing relevance to federal
-IT security, zero trust, and compliance reporting obligations.
+1. OMB's memoranda page on whitehouse.gov lists the current administration's memos. A new
+   one on these subjects is picked up by its address, which carries its title.
+2. Earlier memos still in force are on the National Archives' copy of the previous site
+   (bidenwhitehouse.archives.gov), which no longer changes. The catalog lists them.
+
+Left out, because OMB rescinded or replaced them: M-21-31 (by M-26-14), M-22-18 and M-23-16
+(by M-26-05), M-24-10 (by M-25-21), M-24-18 (by M-25-22), M-24-04 (by M-25-04). Also left
+out: yearly budget priorities. M-24-08 (accessibility) is in the Section 508 set.
 """
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import TYPE_CHECKING, Optional
+from urllib.parse import unquote, urlparse
 
-import requests
+from .base import DownloadResult
+from .pages import run_page_capture
 
 if TYPE_CHECKING:
     from regretriever.state import StateFile
 
-from .base import DownloadResult, download_file
+CATALOG_KEY = "omb"
 
-SOURCE_URL = "https://www.whitehouse.gov/omb/information-resources/guidance/memoranda/"
+_MEMO = re.compile(r"^m-\d\d-\d\d-.*\.pdf$")
+_SUBJECTS = (
+    "cyber",
+    "cryptograph",
+    "software",
+    "information-security",
+    "zero-trust",
+    "artificial-intelligence",
+    "use-of-ai",
+    "fedramp",
+    "authorization-management",
+    "vulnerabilit",
+    "identity",
+    "login.gov",
+)
 
-# Date these URLs were last manually verified against the OMB memo index.
-KNOWN_DOCS_VERIFIED = "2026-03-03"
 
-# (filename, url)
-# Filenames use the memo identifier for predictability.
-KNOWN_DOCS: list[tuple[str, str]] = [
-    (
-        "OMB-Circular-A-130-Managing-Information-as-a-Strategic-Resource.pdf",
-        "https://www.whitehouse.gov/wp-content/uploads/legacy_drupal_files/omb/circulars/A130/a130revised.pdf",
-    ),
-    (
-        "M-21-31.pdf",
-        "https://www.whitehouse.gov/wp-content/uploads/2021/08/M-21-31-Improving-the-Federal-Governments-Investigative-and-Remediation-Capabilities-Related-to-Cybersecurity-Incidents.pdf",
-    ),
-    (
-        "M-22-09.pdf",
-        "https://www.whitehouse.gov/wp-content/uploads/2022/01/M-22-09.pdf",
-    ),
-    # M-23-16 omitted — URL not found on whitehouse.gov; add when verified.
-    (
-        "M-25-04.pdf",
-        "https://www.whitehouse.gov/wp-content/uploads/2025/01/M-25-04-Fiscal-Year-2025-Guidance-on-Federal-Information-Security-and-Privacy-Management-Requirements.pdf",
-    ),
-]
+def keep(url: str, _text: str) -> bool:
+    """Numbered memos whose address names one of the set's subjects."""
+    parts = urlparse(url)
+    name = Path(unquote(parts.path)).name.lower()
+    return (
+        parts.netloc.lower() == "www.whitehouse.gov"
+        and _MEMO.match(name) is not None
+        and "rescission" not in name
+        and any(subject in name for subject in _SUBJECTS)
+    )
 
 
 def run(
@@ -54,29 +62,6 @@ def run(
     force: bool = False,
     state: Optional["StateFile"] = None,
 ) -> DownloadResult:
-    dest = output_dir / "omb"
-    result = DownloadResult(framework="omb")
-
-    if dry_run:
-        for filename, _url in KNOWN_DOCS:
-            target = dest / filename
-            if not force and target.exists() and target.stat().st_size > 0:
-                result.skipped.append(filename)
-            else:
-                result.downloaded.append(filename)
-        return result
-
-    dest.mkdir(parents=True, exist_ok=True)
-    session = requests.Session()
-
-    for filename, url in KNOWN_DOCS:
-        target = dest / filename
-        ok, msg = download_file(session, url, target, force=force, state=state)
-        if msg == "skipped":
-            result.skipped.append(filename)
-        elif ok:
-            result.downloaded.append(filename)
-        else:
-            result.errors.append((filename, msg))
-
-    return result
+    return run_page_capture(
+        CATALOG_KEY, output_dir, CATALOG_KEY, keep, dry_run=dry_run, force=force, state=state
+    )

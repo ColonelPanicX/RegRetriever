@@ -28,8 +28,8 @@ you the source material and tells you where it came from. It does not judge comp
   the results straight away, with an Open folder button for each framework; failures are
   explained in plain English and stay ticked for a one-click retry. Dark, light or system
   appearance, and full keyboard and screen reader support.
-- **Twenty-five frameworks**, each rebuilt and checked against the live publisher sites since
-  December 2026 (see the table below). A full run is roughly 1,100 files and 3 GB, most of
+- **Twenty-nine frameworks**, each rebuilt and checked against the live publisher sites since
+  December 2026 (see the table below). A full run is roughly 1,200 files and 3 GB, most of
   it the DISA STIG library.
 - **Reliable downloads.** Retries with backoff on rate limits and server errors, a headless
   browser fallback for sites that block plain HTTP clients, and a file check before
@@ -61,12 +61,16 @@ you the source material and tells you where it came from. It does not judge comp
 | DoD / Defense | DevSecOps and continuous ATO | dowcio.war.gov |
 | DoD / Defense | Identity, credential and access management (ICAM) | dowcio.war.gov, esd.whs.mil |
 | DoD / Defense | DoD 8140 cyber workforce: policies, qualification matrix, guides, memos, DCWF | dowcio.war.gov, cyberworkforce.mil |
+| DoD / Defense | CNSS policies, directives and instructions for national security systems, with CNSSI 1253 and its overlays | cnss.gov |
 | CISA | Binding Operational Directives (active) | cisa.gov |
 | CISA | Emergency Directives (active) | cisa.gov |
 | CISA | Known Exploited Vulnerabilities catalog | cisa.gov |
 | CISA | Zero Trust Maturity Model | cisa.gov |
 | Threat Intel | MITRE ATT&CK: Enterprise, ICS and Mobile (STIX data and spreadsheets), philosophy papers | attack.mitre.org, github.com |
 | Frameworks | OWASP Application Security Verification Standard (ASVS), as PDF, Word, CSV and JSON | github.com/OWASP |
+| Policy / Regulatory | OMB memoranda on cybersecurity, privacy and AI now in force, Circular A-130 | whitehouse.gov, archives.gov |
+| Policy / Regulatory | Executive orders on cybersecurity, CUI and classified information | federalregister.gov, govinfo.gov |
+| Policy / Regulatory | CJIS Security Policy, Requirements Companion Document, use cases | le.fbi.gov |
 | Policy / Regulatory | Section 508: ICT standards (36 CFR Part 1194), WCAG 2.0, law, buying, authoring and testing guides, VPAT | ecfr.gov, section508.gov, access-board.gov, w3.org |
 | Policy / Regulatory | HIPAA Security, Breach Notification and Privacy Rules, HHS summaries | ecfr.gov, hhs.gov |
 | Policy / Regulatory | FTC Safeguards Rule (16 CFR Part 314) and FTC guides | ecfr.gov, ftc.gov |
@@ -95,6 +99,10 @@ Notes:
   and includes the SP 800-53A assessment procedures.
 - **OWASP ASVS:** the current stable version in English; a new one replaces it. © OWASP
   Foundation, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- **CNSS:** only what cnss.gov offers to the public; documents marked FOUO are not. The site's
+  certificate comes from the DoD's own authority, so RegRetriever carries the DoD root
+  certificate to check it, and uses it for that site only.
+- **OMB memos and executive orders** that were rescinded or revoked are left out.
 - **Section 508:** the standards build in WCAG 2.0 Level A and AA, so that is the version
   included. The VPAT form is published by the Information Technology Industry Council.
 
@@ -105,13 +113,12 @@ decided.
 
 ### More frameworks
 
-The code base still contains older downloaders for 15 more frameworks. Each one will
+The code base still contains older downloaders for 11 more frameworks. Each one will
 be re-checked against its live site and moved to the source catalog before the app offers
 it. Planned order:
 
-1. **Other public sources:** OMB cybersecurity memoranda, cybersecurity executive orders,
-   CJIS Security Policy, CNSS issuances, NSA cybersecurity advisories, GovRAMP, CIS
-   Controls, CSA Cloud Controls Matrix, GDPR, Common Criteria.
+1. **Other public sources:** NSA cybersecurity advisories, GovRAMP, CIS Controls, CSA Cloud
+   Controls Matrix, GDPR, Common Criteria.
 2. **Documents you supply:** standards behind a paywall or login (ISO/IEC 27000 series, IEC
    62443, PCI DSS, SOC 2, CIS Benchmarks). RegRetriever will never bypass a paywall or
    login. Instead it will recognize these files when you add them to the folder and track
