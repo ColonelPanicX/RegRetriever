@@ -20,9 +20,10 @@ from regretriever import progress
 from regretriever.catalog import Catalog, CatalogError, load_catalog
 from regretriever.catalog import _load_bundled as _bundled_catalog
 from regretriever.downloaders import SERVICES_BY_KEY
-from regretriever.downloaders.base import DownloadResult, browser_session
+from regretriever.downloaders.base import DownloadResult, browser_session, set_browser_fallback
 from regretriever.manifest import Manifest, load_manifest
 from regretriever.manifest import _load_bundled as _bundled_manifest
+from regretriever.settings import Settings
 from regretriever.sources import SOURCES_FILE, FrameworkInfo, write_sources
 from regretriever.state import StateFile
 
@@ -86,6 +87,15 @@ class Framework:
     subdir: str
     expected: int  # documents the source is known to hold (manifest / catalog)
     documents: list[Document] = field(default_factory=list)  # known by name, if any
+
+
+def apply_settings(settings: Settings) -> None:
+    """Make the user's switches take effect for this process."""
+    set_browser_fallback(settings.browser_fallback)
+    if settings.refresh_catalog_on_start:
+        os.environ.pop("REGRETRIEVER_OFFLINE", None)
+    else:
+        os.environ["REGRETRIEVER_OFFLINE"] = "1"
 
 
 def frameworks(online: bool = False) -> list[Framework]:
@@ -325,6 +335,10 @@ class Job(threading.Thread):
 
     def cancel(self) -> None:
         self._cancel.set()
+
+    @property
+    def cancelled(self) -> bool:
+        return self._cancel.is_set()
 
     def run(self) -> None:
         results = JobResults(started=datetime.now().isoformat(timespec="seconds"))

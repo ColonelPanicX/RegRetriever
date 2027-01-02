@@ -28,6 +28,8 @@ from typing import Optional
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
+from regretriever.catalog import is_offline
+
 log = logging.getLogger(__name__)
 
 # ------------------------------------------------------------------
@@ -169,22 +171,15 @@ def _fetch_remote() -> Optional[Manifest]:
 def load_manifest() -> Manifest:
     """Load the authoritative document count manifest.
 
-    Resolution order:
-
-    1. Cache (``~/.regretriever/manifest-cache.json``) — if < 24 h old and
-       ``schema_version`` matches.
-    2. GitHub raw URL — fetched with a 5 s timeout; cached on success.
-    3. Bundled file (``regretriever/data/document-manifest.json``) — always
-       available offline.
+    The bundled copy is always read; then the cache (``~/.regretriever/manifest-cache.json``,
+    if under 24 hours old) or, failing that, GitHub (5 s timeout). The newest by ``updated``
+    date wins, so an older copy never overrides a newer bundled one after an app upgrade.
+    ``REGRETRIEVER_OFFLINE=1`` skips the cache and GitHub.
 
     The function never raises. In the worst case it returns the bundled manifest.
     """
-    cached = _load_cached()
-    if cached is not None:
-        return cached
-
-    remote = _fetch_remote()
-    if remote is not None:
-        return remote
-
-    return _load_bundled()
+    bundled = _load_bundled()
+    if is_offline():
+        return bundled
+    newer = _load_cached() or _fetch_remote()
+    return newer if newer is not None and newer.updated > bundled.updated else bundled

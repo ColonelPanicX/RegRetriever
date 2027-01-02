@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "regretriever"
-version = "0.4.0-alpha.8"
+version = "0.4.0-alpha.9"
 description = "Download cybersecurity compliance documents from their publishers and keep them current"
 readme = "README.md"
 license = "Apache-2.0"
@@ -14,8 +14,6 @@ dependencies = [
     "requests>=2.31",
     "beautifulsoup4>=4.12",
     "playwright>=1.44",
-    "pymupdf>=1.24",
-    "textual>=8.2.3",
 ]
 
 [project.scripts]
@@ -25,6 +23,11 @@ regretriever-gui = "regretriever.gui:main"
 [project.optional-dependencies]
 gui = [
     "PySide6-Essentials>=6.8",
+]
+# The retired text interface and its Markdown converter: python -m regretriever.tui
+legacy = [
+    "pymupdf>=1.24",
+    "textual>=8.2.3",
 ]
 
 [tool.setuptools.packages.find]

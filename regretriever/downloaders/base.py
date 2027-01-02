@@ -7,6 +7,7 @@ import importlib.util
 import os
 import random
 import re
+import sys
 import threading
 import time
 from contextlib import contextmanager
@@ -432,10 +433,10 @@ def launch_browser(p: Any) -> Any:
             return p.chromium.launch(headless=True, args=["--no-sandbox"], **kwargs)
         except Exception:  # noqa: BLE001 - try the next browser
             continue
-    raise BrowserUnavailable(
-        f"{NO_BROWSER}: install Microsoft Edge or Google Chrome, "
-        f"or run `playwright install chromium`"
-    )
+    advice = f"{NO_BROWSER}: install Microsoft Edge or Google Chrome"
+    if not getattr(sys, "frozen", False):  # a packaged copy has no playwright command
+        advice += ", or run `playwright install chromium`"
+    raise BrowserUnavailable(advice)
 
 
 # One browser per run: starting Edge or Chrome takes 3-12 seconds, so code that may need

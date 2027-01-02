@@ -1,6 +1,6 @@
-"""Textual TUI for RegRetriever — the interactive interface.
+"""Textual TUI for RegRetriever: retired, replaced by the command line and the desktop app.
 
-Launched from ``regretriever.cli.main()``.
+Still runs with ``python -m regretriever.tui`` where the ``legacy`` extra is installed.
 """
 
 from __future__ import annotations
@@ -598,3 +598,7 @@ class RegRetrieverApp(App[None]):
 
 def main() -> None:
     RegRetrieverApp().run()
+
+
+if __name__ == "__main__":
+    main()
