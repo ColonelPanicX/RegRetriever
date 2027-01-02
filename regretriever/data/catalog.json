@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "frameworks": {
     "cmmc": {
       "publisher": "DoD CIO (Department of War CIO)",
@@ -19616,6 +19616,273 @@
           "section": "Guidance and technical reports"
         }
       ]
+    },
+    "iso27k": {
+      "publisher": "ISO and IEC",
+      "source_page": "https://www.iso.org/standard/iso-iec-27000-family",
+      "discovery": "none",
+      "supplied": true,
+      "documents": [
+        {
+          "id": "iso27k/iso-iec-27000",
+          "title": "ISO/IEC 27000: overview and vocabulary",
+          "filename": "ISO-IEC-27000.pdf",
+          "url": "https://www.iso.org/standard/iso-iec-27000-family"
+        },
+        {
+          "id": "iso27k/iso-iec-27001",
+          "title": "ISO/IEC 27001: information security management systems, requirements",
+          "filename": "ISO-IEC-27001.pdf",
+          "url": "https://www.iso.org/standard/iso-iec-27000-family"
+        },
+        {
+          "id": "iso27k/iso-iec-27002",
+          "title": "ISO/IEC 27002: information security controls",
+          "filename": "ISO-IEC-27002.pdf",
+          "url": "https://www.iso.org/standard/iso-iec-27000-family"
+        },
+        {
+          "id": "iso27k/iso-iec-27003",
+          "title": "ISO/IEC 27003: guidance on management systems",
+          "filename": "ISO-IEC-27003.pdf",
+          "url": "https://www.iso.org/standard/iso-iec-27000-family"
+        },
+        {
+          "id": "iso27k/iso-iec-27004",
+          "title": "ISO/IEC 27004: monitoring, measurement, analysis and evaluation",
+          "filename": "ISO-IEC-27004.pdf",
+          "url": "https://www.iso.org/standard/iso-iec-27000-family"
+        },
+        {
+          "id": "iso27k/iso-iec-27005",
+          "title": "ISO/IEC 27005: managing information security risks",
+          "filename": "ISO-IEC-27005.pdf",
+          "url": "https://www.iso.org/standard/iso-iec-27000-family"
+        },
+        {
+          "id": "iso27k/iso-iec-27017",
+          "title": "ISO/IEC 27017: controls for cloud services",
+          "filename": "ISO-IEC-27017.pdf",
+          "url": "https://www.iso.org/standard/iso-iec-27000-family"
+        },
+        {
+          "id": "iso27k/iso-iec-27018",
+          "title": "ISO/IEC 27018: protecting personal data in public clouds",
+          "filename": "ISO-IEC-27018.pdf",
+          "url": "https://www.iso.org/standard/iso-iec-27000-family"
+        },
+        {
+          "id": "iso27k/iso-iec-27701",
+          "title": "ISO/IEC 27701: privacy information management",
+          "filename": "ISO-IEC-27701.pdf",
+          "url": "https://www.iso.org/standard/iso-iec-27000-family"
+        }
+      ]
+    },
+    "iec62443": {
+      "publisher": "IEC and ISA",
+      "source_page": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards",
+      "discovery": "none",
+      "supplied": true,
+      "documents": [
+        {
+          "id": "iec62443/iec-62443-1-1",
+          "title": "IEC 62443-1-1: terminology, concepts and models",
+          "filename": "IEC-62443-1-1.pdf",
+          "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards"
+        },
+        {
+          "id": "iec62443/iec-62443-1-5",
+          "title": "IEC 62443-1-5: scheme for security profiles",
+          "filename": "IEC-62443-1-5.pdf",
+          "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards"
+        },
+        {
+          "id": "iec62443/iec-62443-2-1",
+          "title": "IEC 62443-2-1: security program requirements for asset owners",
+          "filename": "IEC-62443-2-1.pdf",
+          "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards"
+        },
+        {
+          "id": "iec62443/iec-62443-2-2",
+          "title": "IEC 62443-2-2: security protection scheme",
+          "filename": "IEC-62443-2-2.pdf",
+          "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards"
+        },
+        {
+          "id": "iec62443/iec-62443-2-3",
+          "title": "IEC 62443-2-3: patch management",
+          "filename": "IEC-62443-2-3.pdf",
+          "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards"
+        },
+        {
+          "id": "iec62443/iec-62443-2-4",
+          "title": "IEC 62443-2-4: security program requirements for service providers",
+          "filename": "IEC-62443-2-4.pdf",
+          "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards"
+        },
+        {
+          "id": "iec62443/iec-62443-3-1",
+          "title": "IEC 62443-3-1: security technologies",
+          "filename": "IEC-62443-3-1.pdf",
+          "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards"
+        },
+        {
+          "id": "iec62443/iec-62443-3-2",
+          "title": "IEC 62443-3-2: security risk assessment for system design",
+          "filename": "IEC-62443-3-2.pdf",
+          "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards"
+        },
+        {
+          "id": "iec62443/iec-62443-3-3",
+          "title": "IEC 62443-3-3: system security requirements and security levels",
+          "filename": "IEC-62443-3-3.pdf",
+          "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards"
+        },
+        {
+          "id": "iec62443/iec-62443-4-1",
+          "title": "IEC 62443-4-1: secure product development lifecycle requirements",
+          "filename": "IEC-62443-4-1.pdf",
+          "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards"
+        },
+        {
+          "id": "iec62443/iec-62443-4-2",
+          "title": "IEC 62443-4-2: technical security requirements for components",
+          "filename": "IEC-62443-4-2.pdf",
+          "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards"
+        },
+        {
+          "id": "iec62443/iec-62443-6-1",
+          "title": "IEC 62443-6-1: evaluation methodology for part 2-4",
+          "filename": "IEC-62443-6-1.pdf",
+          "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards"
+        },
+        {
+          "id": "iec62443/iec-62443-6-2",
+          "title": "IEC 62443-6-2: evaluation methodology for part 4-2",
+          "filename": "IEC-62443-6-2.pdf",
+          "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards"
+        }
+      ]
+    },
+    "pci-dss": {
+      "publisher": "PCI Security Standards Council",
+      "source_page": "https://www.pcisecuritystandards.org/document_library/",
+      "discovery": "none",
+      "supplied": true,
+      "documents": [
+        {
+          "id": "pci-dss/pci-dss",
+          "title": "PCI DSS: requirements and testing procedures",
+          "filename": "PCI-DSS.pdf",
+          "url": "https://www.pcisecuritystandards.org/document_library/"
+        },
+        {
+          "id": "pci-dss/pci-dss-summary-of-changes",
+          "title": "PCI DSS: summary of changes",
+          "filename": "PCI-DSS-Summary-of-Changes.pdf",
+          "url": "https://www.pcisecuritystandards.org/document_library/"
+        },
+        {
+          "id": "pci-dss/pci-dss-roc-template",
+          "title": "PCI DSS: Report on Compliance (ROC) template",
+          "filename": "PCI-DSS-ROC-Template.pdf",
+          "url": "https://www.pcisecuritystandards.org/document_library/"
+        },
+        {
+          "id": "pci-dss/pci-dss-saq-a",
+          "title": "PCI DSS SAQ A: card-not-present merchants, everything outsourced",
+          "filename": "PCI-DSS-SAQ-A.pdf",
+          "url": "https://www.pcisecuritystandards.org/document_library/"
+        },
+        {
+          "id": "pci-dss/pci-dss-saq-a-ep",
+          "title": "PCI DSS SAQ A-EP: e-commerce merchants, payment page partly outsourced",
+          "filename": "PCI-DSS-SAQ-A-EP.pdf",
+          "url": "https://www.pcisecuritystandards.org/document_library/"
+        },
+        {
+          "id": "pci-dss/pci-dss-saq-b",
+          "title": "PCI DSS SAQ B: imprint machines or dial-out terminals",
+          "filename": "PCI-DSS-SAQ-B.pdf",
+          "url": "https://www.pcisecuritystandards.org/document_library/"
+        },
+        {
+          "id": "pci-dss/pci-dss-saq-b-ip",
+          "title": "PCI DSS SAQ B-IP: standalone terminals with an IP connection",
+          "filename": "PCI-DSS-SAQ-B-IP.pdf",
+          "url": "https://www.pcisecuritystandards.org/document_library/"
+        },
+        {
+          "id": "pci-dss/pci-dss-saq-c",
+          "title": "PCI DSS SAQ C: payment applications connected to the internet",
+          "filename": "PCI-DSS-SAQ-C.pdf",
+          "url": "https://www.pcisecuritystandards.org/document_library/"
+        },
+        {
+          "id": "pci-dss/pci-dss-saq-c-vt",
+          "title": "PCI DSS SAQ C-VT: web-based virtual terminals",
+          "filename": "PCI-DSS-SAQ-C-VT.pdf",
+          "url": "https://www.pcisecuritystandards.org/document_library/"
+        },
+        {
+          "id": "pci-dss/pci-dss-saq-d-merchant",
+          "title": "PCI DSS SAQ D for merchants",
+          "filename": "PCI-DSS-SAQ-D-Merchant.pdf",
+          "url": "https://www.pcisecuritystandards.org/document_library/"
+        },
+        {
+          "id": "pci-dss/pci-dss-saq-d-service-provider",
+          "title": "PCI DSS SAQ D for service providers",
+          "filename": "PCI-DSS-SAQ-D-Service-Provider.pdf",
+          "url": "https://www.pcisecuritystandards.org/document_library/"
+        },
+        {
+          "id": "pci-dss/pci-dss-saq-p2pe",
+          "title": "PCI DSS SAQ P2PE: validated point-to-point encryption terminals",
+          "filename": "PCI-DSS-SAQ-P2PE.pdf",
+          "url": "https://www.pcisecuritystandards.org/document_library/"
+        },
+        {
+          "id": "pci-dss/pci-dss-saq-spoc",
+          "title": "PCI DSS SAQ SPoC: PIN entry on phones and tablets",
+          "filename": "PCI-DSS-SAQ-SPoC.pdf",
+          "url": "https://www.pcisecuritystandards.org/document_library/"
+        }
+      ]
+    },
+    "soc2": {
+      "publisher": "AICPA",
+      "source_page": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+      "discovery": "none",
+      "supplied": true,
+      "documents": [
+        {
+          "id": "soc2/aicpa-trust-services-criteria",
+          "title": "Trust Services Criteria (TSP Section 100)",
+          "filename": "AICPA-Trust-Services-Criteria.pdf",
+          "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+        },
+        {
+          "id": "soc2/aicpa-soc-2-description-criteria",
+          "title": "SOC 2 description criteria (DC Section 200)",
+          "filename": "AICPA-SOC-2-Description-Criteria.pdf",
+          "url": "https://www.aicpa-cima.com/resources/download/get-description-criteria-for-your-organizations-soc-2-r-report"
+        },
+        {
+          "id": "soc2/aicpa-soc-2-guide",
+          "title": "SOC 2 reporting guide",
+          "filename": "AICPA-SOC-2-Guide.pdf",
+          "url": "https://www.aicpa-cima.com/cpe-learning/publication/soc-2-reporting-on-an-examination-of-controls-at-a-service-organization-relevant-to-security-availability-processing-integrity-confidentiality-or-privacy-OPL"
+        }
+      ]
+    },
+    "cis-benchmarks": {
+      "publisher": "Center for Internet Security",
+      "source_page": "https://www.cisecurity.org/cis-benchmarks",
+      "discovery": "none",
+      "supplied": true,
+      "documents": []
     }
   }
 }

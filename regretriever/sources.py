@@ -3,7 +3,8 @@ came from.
 
 ``RegRetriever Sources.csv`` sits at the top of the data folder and is rewritten after
 every run. Each row is one document, downloaded or not: the framework, title, file name and
-folder, whether it is on this PC, when it was downloaded, the address it came from, the
+folder, whether it is on this PC, when and how it got there (downloaded, or supplied by the
+user, with the name their file had), the address it came from, the
 publisher page that lists it, and whether RegRetriever converted it (a web page saved as
 PDF, for example). The original is always one click away, and anyone can check exactly
 where each file came from.
@@ -32,6 +33,7 @@ COLUMNS = (
     "Folder",
     "On this PC",
     "Downloaded",
+    "How",
     "Source URL",
     "Source page",
     "Publisher",
@@ -67,6 +69,13 @@ def _day(iso: str) -> str:
         return ""
 
 
+def _how(record: dict) -> str:
+    """How a file got here. Files found on disk without a record say nothing."""
+    if "supplied" in record:
+        return f"Supplied by you ({record['supplied']})"
+    return "Downloaded" if record else ""
+
+
 def _folder(rel: str) -> str:
     """The folder part of a state key, in the platform's own spelling."""
     parent = PurePosixPath(rel).parent
@@ -100,9 +109,14 @@ def build_rows(
         recorded = {
             PurePosixPath(rel).name.lower(): rel for rel in entries if rel.startswith(prefix)
         }
+        supplied = source is not None and source.supplied
+        by_stem = {PurePosixPath(name).stem: rel for name, rel in recorded.items()}
         for doc in docs:
             default = destination(folder / fw.subdir, doc.filename, move=False)
-            rel = recorded.get(doc.filename.lower()) or default.relative_to(folder).as_posix()
+            found = recorded.get(doc.filename.lower())
+            if supplied:  # the user's copy may be of another file type
+                found = found or by_stem.get(Path(doc.filename).stem.lower())
+            rel = found or default.relative_to(folder).as_posix()
             path = folder / rel
             listed.add(rel.lower())
             record = entries.get(rel) or {}
@@ -111,12 +125,13 @@ def build_rows(
                 {
                     "Framework": fw.label,
                     "Title": doc.title,
-                    "File name": doc.filename,
+                    "File name": path.name,
                     "Folder": _folder(rel),
                     "On this PC": "Yes" if present else "No",
                     "Downloaded": _day(record.get("recorded_at", "")) if present else "",
-                    "Source URL": record.get("url") or _public_url(doc.url),
-                    "Source page": doc.page or source_page,
+                    "How": _how(record) if present else ("You supply it" if supplied else ""),
+                    "Source URL": "" if supplied else record.get("url") or _public_url(doc.url),
+                    "Source page": doc.url if supplied else doc.page or source_page,
                     "Publisher": publisher,
                     "Converted": record.get("converted", "") if present else "",
                     "SHA-256": record.get("sha256", "") if present else "",
@@ -138,6 +153,7 @@ def build_rows(
                     "Folder": _folder(rel),
                     "On this PC": "Yes",
                     "Downloaded": _day(record.get("recorded_at", "")),
+                    "How": _how(record),
                     "Source URL": record.get("url", ""),
                     "Source page": source_page,
                     "Publisher": publisher,

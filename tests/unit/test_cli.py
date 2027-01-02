@@ -100,6 +100,19 @@ def test_get_reports_problems_in_the_exit_code(tmp_path, capsys, fake_cmmc):
     assert "failed: x.pdf: HTTP 404 (https://example.org/x.pdf)" in out and "saved:" not in out
 
 
+def test_add_files_your_own_copy_under_its_standard_name(tmp_path, capsys):
+    mine = tmp_path / "bought last year.pdf"
+    mine.write_bytes(b"%PDF-1.7 mine")
+    docs = ["--folder", str(tmp_path / "docs")]
+    assert cli.run(["add", "iso27k", str(mine), "--as", "iso-iec-27001", *docs]) == cli.OK
+    assert (tmp_path / "docs/iso27k/ISO-IEC-27001.pdf").read_bytes() == mine.read_bytes()
+    assert cli.run(["add", "iso27k", str(mine), "--as", "ISO-IEC-27001", *docs]) == cli.USAGE
+    assert "--replace" in capsys.readouterr().err
+    assert cli.run(["add", "iso27k", str(mine), "--as", "ISO-99", *docs]) == cli.USAGE
+    assert cli.run(["get", "iso27k", *docs]) == cli.USAGE
+    assert "regretriever add iso27k" in capsys.readouterr().err
+
+
 @pytest.mark.parametrize(
     "argv", [["get"], ["get", "cmmc", "--all"], ["get", "nope"], ["get", "cmmc", "--only", "zz"]]
 )
@@ -115,13 +128,13 @@ def test_folder_is_remembered(tmp_path, capsys):
     assert capsys.readouterr().out.strip() == str(tmp_path / "docs")
 
 
-def test_command_line_does_not_need_the_desktop_or_legacy_libraries():
+def test_command_line_does_not_need_the_desktop_libraries():
     code = (
         "import sys; from regretriever import cli; cli.run(['folder']);"
-        "print([m for m in ('PySide6', 'textual', 'fitz') if m in sys.modules])"
+        "print('PySide6' in sys.modules)"
     )
     done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
-    assert done.stdout.splitlines()[-1] == "[]"
+    assert done.stdout.splitlines()[-1] == "False"
 
 
 def test_ctrl_c_stops_cleanly_and_keeps_what_is_done(tmp_path, capsys, monkeypatch):

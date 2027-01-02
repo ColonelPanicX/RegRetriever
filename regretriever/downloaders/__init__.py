@@ -7,7 +7,6 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Callable, Optional
 
 from . import (
-    cis_benchmarks,
     cis_controls,
     cisa_bod,
     cisa_ed,
@@ -32,8 +31,6 @@ from . import (
     gdpr,
     govramp,
     hipaa,
-    iec62443,
-    iso27k,
     mitre_attack,
     nispom,
     nist,
@@ -43,9 +40,8 @@ from . import (
     nsa,
     omb,
     owasp_asvs,
-    pci_dss,
     section_508,
-    soc2,
+    supplied,
 )
 from .base import DownloadResult
 
@@ -59,21 +55,8 @@ class ServiceDef:
     label: str
     runner: Callable[[Path, bool, bool, Optional["StateFile"]], DownloadResult]
     subdir: str  # path prefix under output_dir used by this downloader
-    group: str  # top-level menu group this service belongs to
-    acquisition: str = "auto"  # "auto" | "mixed" | "manual"
+    group: str  # the kind of publisher
 
-
-# Ordered display groups for the top-level menu.
-GROUPS: list[str] = [
-    "NIST",
-    "FedRAMP",
-    "CISA",
-    "DoD / Defense",
-    "Threat Intel",
-    "Frameworks",
-    "Policy / Regulatory",
-    "International Standards",
-]
 
 SERVICES: list[ServiceDef] = [
     # ── NIST ──────────────────────────────────────────────────────────────────
@@ -127,7 +110,7 @@ SERVICES: list[ServiceDef] = [
         "CISA",
     ),
     # ── DoD / Defense ─────────────────────────────────────────────────────────
-    ServiceDef("cmmc", "CMMC", cmmc.run, "cmmc", "DoD / Defense", acquisition="mixed"),
+    ServiceDef("cmmc", "CMMC", cmmc.run, "cmmc", "DoD / Defense"),
     ServiceDef("disa", "DISA STIGs", disa.run, "disa-stigs", "DoD / Defense"),
     ServiceDef(
         "dfars-far",
@@ -142,7 +125,6 @@ SERVICES: list[ServiceDef] = [
         dod_zt.run,
         "dod-zt",
         "DoD / Defense",
-        acquisition="mixed",
     ),
     ServiceDef(
         "dod-rmf",
@@ -214,17 +196,22 @@ SERVICES: list[ServiceDef] = [
     ),
     ServiceDef(
         "pci-dss",
-        "PCI DSS v4.0.1",
-        pci_dss.run,
+        "PCI DSS",
+        supplied.runner("pci-dss"),
         "pci-dss",
         "Frameworks",
-        acquisition="mixed",
     ),
-    ServiceDef("soc2", "SOC 2 / AICPA Trust Services Criteria", soc2.run, "soc2", "Frameworks"),
+    ServiceDef(
+        "soc2",
+        "SOC 2 / AICPA Trust Services Criteria",
+        supplied.runner("soc2"),
+        "soc2",
+        "Frameworks",
+    ),
     ServiceDef(
         "cis-benchmarks",
         "CIS Benchmarks",
-        cis_benchmarks.run,
+        supplied.runner("cis-benchmarks"),
         "cis-benchmarks",
         "Frameworks",
     ),
@@ -263,18 +250,16 @@ SERVICES: list[ServiceDef] = [
     ServiceDef(
         "iso27k",
         "ISO/IEC 27000 Series",
-        iso27k.run,
+        supplied.runner("iso27k"),
         "iso27k",
         "International Standards",
-        acquisition="manual",
     ),
     ServiceDef(
         "iec62443",
         "IEC 62443 (IACS Security)",
-        iec62443.run,
+        supplied.runner("iec62443"),
         "iec62443",
         "International Standards",
-        acquisition="manual",
     ),
     ServiceDef(
         "common-criteria",
@@ -293,6 +278,3 @@ SERVICES: list[ServiceDef] = [
 ]
 
 SERVICES_BY_KEY: dict[str, ServiceDef] = {s.key: s for s in SERVICES}
-SERVICES_BY_GROUP: dict[str, list[ServiceDef]] = {
-    g: [s for s in SERVICES if s.group == g] for g in GROUPS
-}

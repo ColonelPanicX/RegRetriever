@@ -33,6 +33,9 @@ you the source material and tells you where it came from. It does not judge comp
 - **Thirty-five frameworks**, each rebuilt and checked against the live publisher sites since
   December 2026 (see the table below). A full run is roughly 1,600 files and 3 GB, most of
   it the DISA STIG library.
+- **Documents you supply.** Standards sold by their publisher or behind a login show as
+  placeholders with a link to where to get them; add your own copy and it is kept with the
+  rest (see [Documents you supply](#documents-you-supply)).
 - **Reliable downloads.** Retries with backoff on rate limits and server errors, a headless
   browser fallback for sites that block plain HTTP clients, and a file check before
   anything is kept. A web page (an error, a bot check) is never saved as a document, and a
@@ -124,26 +127,33 @@ Notes:
 - **Section 508:** the standards build in WCAG 2.0 Level A and AA, so that is the version
   included. The VPAT form is published by the Information Technology Industry Council.
 
+### Documents you supply
+
+| Set | Placeholders |
+|---|---|
+| ISO/IEC 27000 series | 9: ISO/IEC 27000 to 27005, 27017, 27018, 27701 |
+| IEC 62443 | 13 parts, from 62443-1-1 to 62443-6-2 |
+| PCI DSS | 13: the standard, summary of changes, ROC template, self-assessment questionnaires |
+| SOC 2 | 3: Trust Services Criteria, description criteria, reporting guide |
+| CIS Benchmarks | none; add the ones you use |
+
+RegRetriever never bypasses a paywall or login, so it cannot fetch these. Get your own copy
+from the publisher, then press **Add file** next to the document (or use `regretriever add`).
+
+- **Any file name and edition will do.** You say which document it is; the copy gets a standard
+  name, and your original stays where it was. Placeholders name no edition, because that depends
+  on what you bought.
+- **Other files** can be added to each set, or put straight into its folder.
+- The source list marks them "Supplied by you", with the name your file had.
+
 ## Roadmap
 
 Nothing below is promised or dated. The full list of frameworks in scope is still being
 decided.
 
-### More frameworks
-
-The code base still contains older downloaders for 5 more frameworks. Each one will
-be re-checked against its live site and moved to the source catalog before the app offers
-it.
-
-**Documents you supply** come next: standards behind a paywall or login (ISO/IEC 27000 series,
-IEC 62443, PCI DSS, SOC 2, CIS Benchmarks). RegRetriever will never bypass a paywall or login.
-Instead it will recognize these files when you add them to the folder and track them alongside
-everything else.
-
 ### Features
 
-- **Fuller provenance:** publisher, document ID and revision recorded with each file, and
-  documents you supply marked as such.
+- **Fuller provenance:** publisher, document ID and revision recorded with each file.
 - **Check for updates:** pick up new and revised documents at the same URL while keeping
   the previous copy; a notice when a newer RegRetriever is out.
 - **Search** the catalog by title or keyword in the desktop app, as the command line does.
@@ -197,6 +207,7 @@ regretriever search "zero trust"                # find documents by title or fil
 regretriever get cmmc hipaa                     # download two frameworks, or update them
 regretriever get nist-finals --only "*800-53*"  # just the matching documents
 regretriever get --all --folder /srv/docs       # everything, into another folder
+regretriever add iso27k my.pdf --as ISO-IEC-27001  # file your own copy of a standard
 regretriever folder /srv/docs                   # save documents here from now on
 ```
 
@@ -232,7 +243,7 @@ and puts the source address and the date saved in each page's footer.
 
 **The source list** (`RegRetriever Sources.csv`, rewritten after every run) opens in any
 spreadsheet. One row per document: framework, title, file name and folder, whether it is on
-this PC and when it was downloaded, the source URL and the publisher's page for it, whether
+this PC, when and how it got there, the source URL and the publisher's page for it, whether
 RegRetriever converted it (for example "web page saved as PDF"), its SHA-256, and when the
 link was last verified. Use it to check where anything came from, or to go back to the
 original.
@@ -260,18 +271,15 @@ open a pull request.
 
 - **Updated documents:** apart from DFARS / FAR, a file already on disk is not downloaded
   again when the publisher replaces it at the same URL. This is next on the roadmap.
-- **Documents you supply** are not yet recognized; they can still show as missing.
 - **Some DoD sites** (`media.defense.gov`, parts of `dodcio.defense.gov`) refuse automated
   access from some networks. RegRetriever reports these clearly rather than saving a bad
   file.
-- **Normalization:** converting documents to Markdown is not offered. The converter in the
-  retired text interface (`uv sync --extra legacy`, then `python -m regretriever.tui`) will be
-  replaced (see the roadmap).
+- **Normalization:** converting documents to Markdown is not offered yet (see the roadmap).
 
 ## Development
 
 ```bash
-uv sync --all-extras
+uv sync --extra gui
 uv run ruff check regretriever/ scripts/
 uv run black --check regretriever/ scripts/
 uv run mypy regretriever/

@@ -6,6 +6,7 @@ UI-agnostic: no printing, no widgets. The desktop app and the command line both 
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import os
 import subprocess
@@ -19,7 +20,7 @@ from typing import Any, Callable, Optional
 from regretriever import progress
 from regretriever.catalog import Catalog, CatalogError, load_catalog
 from regretriever.catalog import _load_bundled as _bundled_catalog
-from regretriever.downloaders import SERVICES_BY_KEY
+from regretriever.downloaders import SERVICES_BY_KEY, supplied
 from regretriever.downloaders.base import DownloadResult, browser_session, set_browser_fallback
 from regretriever.manifest import Manifest, load_manifest
 from regretriever.manifest import _load_bundled as _bundled_manifest
@@ -68,6 +69,11 @@ CORE: list[tuple[str, str, str]] = [
     ("Policy / Regulatory", "hipaa", "HIPAA rules and guidance"),
     ("Policy / Regulatory", "ftc-safeguards", "FTC Safeguards Rule (GLBA)"),
     ("Policy / Regulatory", "gdpr", "GDPR (EU data protection)"),
+    ("Documents you supply", "iso27k", "ISO/IEC 27000 series"),
+    ("Documents you supply", "iec62443", "IEC 62443 (industrial systems)"),
+    ("Documents you supply", "pci-dss", "PCI DSS (payment cards)"),
+    ("Documents you supply", "soc2", "SOC 2 (AICPA)"),
+    ("Documents you supply", "cis-benchmarks", "CIS Benchmarks"),
 ]
 
 
@@ -77,6 +83,8 @@ class Document:
     filename: str
     section: str = ""  # grouping within a framework, e.g. a NIST series ("SP 800")
     watched: bool = False  # listed by a regulation but not published right now
+    placeholder: str = ""  # set for a document the user supplies: its standard file name
+    get_from: str = ""  # and the page to get it from
 
 
 @dataclass
@@ -87,6 +95,8 @@ class Framework:
     subdir: str
     expected: int  # documents the source is known to hold (manifest / catalog)
     documents: list[Document] = field(default_factory=list)  # known by name, if any
+    supplied: bool = False  # the user adds these documents; RegRetriever cannot fetch them
+    get_from: str = ""  # for a supplied set: the publisher's page
 
 
 def apply_settings(settings: Settings) -> None:
@@ -110,12 +120,26 @@ def frameworks(online: bool = False) -> list[Framework]:
     for group, key, label in CORE:
         svc = SERVICES_BY_KEY[key]
         try:
-            docs = [
-                Document(d.title, d.filename, d.section or "", bool(d.watch))
-                for d in catalog.framework(key).documents
-            ]
+            source = catalog.framework(key)
         except CatalogError:
-            docs = []
+            source = None
+        listed = source.documents if source else ()
+        if source is not None and source.supplied:
+            docs = [
+                Document(
+                    d.title,
+                    d.filename,
+                    d.section or "",
+                    placeholder=d.filename,
+                    get_from=d.url,
+                )
+                for d in listed
+            ]
+            out.append(
+                Framework(group, key, label, svc.subdir, len(docs), docs, True, source.source_page)
+            )
+            continue
+        docs = [Document(d.title, d.filename, d.section or "", bool(d.watch)) for d in listed]
         entry = manifest.frameworks.get(key)
         expected = (entry.total if entry and entry.total else 0) or len(docs)
         out.append(Framework(group, key, label, svc.subdir, expected, docs))
@@ -135,17 +159,40 @@ def files_on_disk(folder: Path, fw: Framework) -> list[Path]:
     return sorted(
         p
         for p in root.rglob("*")
-        if p.is_file() and not p.name.startswith(".") and not p.name.endswith((".part", ".tmp"))
+        if p.is_file()
+        and not p.name.startswith((".", "~$"))
+        and not p.name.endswith((".part", ".tmp"))
     )
 
 
 def documents_for(folder: Path, fw: Framework) -> list[Document]:
     """Every document of *fw* known by name: the catalog's, then any others on disk."""
-    known = {d.filename.lower() for d in fw.documents}
-    extra = [
-        Document(p.name, p.name) for p in files_on_disk(folder, fw) if p.name.lower() not in known
-    ]
-    return fw.documents + extra
+    files = files_on_disk(folder, fw)
+    listed = fw.documents
+    if fw.supplied:  # the user's copy may be of another file type than the placeholder
+        here = {p.stem.lower(): p.name for p in reversed(files)}
+        listed = [
+            dataclasses.replace(d, filename=here.get(Path(d.placeholder).stem.lower(), d.filename))
+            for d in listed
+        ]
+    known = {d.filename.lower() for d in listed}
+    return listed + [Document(p.name, p.name) for p in files if p.name.lower() not in known]
+
+
+def add_document(
+    folder: Path, fw: Framework, source: Path, placeholder: str = "", replace: bool = False
+) -> Path:
+    """File the user's own copy of a document under *fw*. Returns where it went.
+
+    Raises ``supplied.SupplyError`` (``AlreadyThere`` when it would replace a copy) or
+    OSError. Not to be called while a job runs: both write the record of files.
+    """
+    if not fw.supplied:
+        raise supplied.SupplyError(f"{fw.label} is downloaded, not supplied by you.")
+    state = StateFile(folder)
+    path = supplied.add(source, folder / fw.subdir, state, placeholder, replace)
+    update_sources(folder, state)
+    return path
 
 
 # ---------------------------------------------------------------------------
@@ -223,13 +270,18 @@ def update_sources(folder: Path, state: Optional[StateFile] = None) -> str:
 
     Returns "" on success, else a plain-English note saying why it was not updated.
     """
-    infos = [FrameworkInfo(f.key, f.label, f.subdir) for f in frameworks()]
+    known = frameworks()
+    infos = [FrameworkInfo(f.key, f.label, f.subdir) for f in known]
+    state = state or StateFile(folder)
     try:
         catalog: Optional[Catalog] = load_catalog()
     except CatalogError:
         catalog = None
     try:
-        write_sources(folder, infos, catalog, (state or StateFile(folder)).entries())
+        for fw in known:
+            if fw.supplied:
+                supplied.adopt(folder / fw.subdir, state)  # files put there by hand
+        write_sources(folder, infos, catalog, state.entries())
     except OSError as exc:
         return (
             f"The source list ({SOURCES_FILE}) was not updated: {exc}. If it is open in "
