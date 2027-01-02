@@ -1,79 +1,104 @@
-"""CSA Cloud Controls Matrix (CCM) v4.1 downloader.
+"""CSA Cloud Controls Matrix (CCM) and its questionnaire (CAIQ).
 
-Downloads the CCM v4.1 XLSX (primary control set), PDF, and implementation
-guidelines from the Cloud Security Alliance.
+Source (surveyed 01.01.2027, version 4.1): the Cloud Security Alliance. Two bundles need no
+account: the spreadsheets with the implementation guidelines, and the machine-readable
+files. Others (auditing guidelines, AI Controls Matrix) need a login and are not fetched.
 
-Approach: try the CSA direct download URL first, fall back to KNOWN_DOCS.
-CSA resources are publicly accessible without account registration via the
-/download/artifacts/ path.
+A download address stays the same when CSA replaces the file behind it, but redirects to a
+numbered upload. That number is added to the recorded address ("#upload-68180", never sent
+to the site), so a replaced file is downloaded again.
 """
 
 from __future__ import annotations
 
+import base64
+import json
+import re
+from dataclasses import replace
 from pathlib import Path
 from typing import TYPE_CHECKING, Optional
+from urllib.parse import urldefrag
 
 import requests
+
+from regretriever.catalog import DocumentEntry
+
+from .base import DownloadResult, FetchError, browser_headers
+from .pages import Listing, find_links, read_page, run_page_capture
 
 if TYPE_CHECKING:
     from regretriever.state import StateFile
 
-from .base import (
-    REQUEST_TIMEOUT,
-    USER_AGENT,
-    DownloadResult,
-    download_file,
-)
+CATALOG_KEY = "csa-ccm"
+RESEARCH = "https://cloudsecurityalliance.org/research/cloud-controls-matrix"
+DOWNLOADS = "https://cloudsecurityalliance.org/download/artifacts/"
+MATRIX = "CSA-CCM-and-CAIQ-Bundle.zip"
 
-SOURCE_URL = "https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4-1"
-
-# Date the KNOWN_DOCS list was last manually verified
-KNOWN_DOCS_VERIFIED = "2026-03-02"
-
-# Curated fallback — used if live discovery fails.
-# (filename, url)
-KNOWN_DOCS: list[tuple[str, str]] = [
-    (
-        "CSA-CCM-v4.1.xlsx",
-        "https://cloudsecurityalliance.org/download/artifacts/cloud-controls-matrix-v4-1",
-    ),
-]
+_MATRIX_PAGE = re.compile(r"/artifacts/(cloud-controls-matrix-v(\d+)(?:-(\d+))?)/?$")
+_UPLOAD = re.compile(r"/blobs/redirect/([A-Za-z0-9_=-]+?)(?:--|/)")
 
 
-# ---------------------------------------------------------------------------
-# Discovery
-# ---------------------------------------------------------------------------
+def keep(_url: str, _text: str) -> bool:
+    """The links lead to article pages; read_listing() finds the files."""
+    return False
 
 
-def _fetch_docs() -> list[tuple[str, str]]:
-    """Try to resolve the CSA CCM v4.1 artifact download URL.
+def newest_matrix(html: str, page_url: str = RESEARCH) -> Optional[str]:
+    """Download address of the newest CCM version the research page links."""
+    found = []
+    for url, _text in find_links(html, page_url, lambda u, _t: bool(_MATRIX_PAGE.search(u))):
+        match = _MATRIX_PAGE.search(url)
+        if match:
+            found.append((int(match[2]), int(match[3] or 0), match[1]))
+    return DOWNLOADS + max(found)[2] if found else None
 
-    CSA's /download/artifacts/ path performs a redirect to the actual file.
-    Returns [(filename, resolved_url)] on success, raises RuntimeError on failure.
-    """
-    headers = {"User-Agent": USER_AGENT}
-    url = "https://cloudsecurityalliance.org/download/artifacts/cloud-controls-matrix-v4-1"
+
+def upload_number(location: str) -> Optional[str]:
+    """The upload a download address redirects to, or None if there is none to read."""
+    match = _UPLOAD.search(location)
+    if not match:
+        return None
     try:
-        resp = requests.head(url, headers=headers, timeout=REQUEST_TIMEOUT, allow_redirects=True)
-    except requests.RequestException as exc:
-        raise RuntimeError(f"Request failed: {exc}") from exc
-
-    if resp.status_code not in (200, 302):
-        raise RuntimeError(f"HTTP {resp.status_code} from CSA download endpoint")
-
-    final_url = resp.url
-    filename = Path(final_url).name
-    ext = Path(filename).suffix.lower()
-
-    if ext not in {".xlsx", ".pdf", ".zip"}:
-        raise RuntimeError(f"Resolved URL does not appear to be a file: {final_url}")
-
-    return [(filename or "CSA-CCM-v4.1.xlsx", final_url)]
+        token = match[1] + "=" * (-len(match[1]) % 4)
+        return str(int(json.loads(base64.urlsafe_b64decode(token))["_rails"]["data"]))
+    except (ValueError, KeyError, TypeError):
+        return None
 
 
-# ---------------------------------------------------------------------------
-# Entry point
-# ---------------------------------------------------------------------------
+def current_address(url: str) -> Optional[str]:
+    """*url* with the number of the upload now behind it."""
+    try:
+        resp = requests.head(url, headers=browser_headers(), timeout=20, allow_redirects=False)
+    except requests.RequestException:
+        return None
+    upload = upload_number(resp.headers.get("Location", ""))
+    return f"{url}#upload-{upload}" if upload else None
+
+
+def read_listing(catalog_docs: tuple[DocumentEntry, ...]) -> Listing:
+    try:
+        matrix = newest_matrix(*read_page(RESEARCH))
+    except FetchError:  # reported when the page itself is read
+        matrix = None
+    documents, live = [], set()
+    for doc in catalog_docs:
+        url = matrix if matrix and doc.filename == MATRIX else urldefrag(doc.url)[0]
+        address = current_address(url)
+        if address:
+            live.add(doc.filename.lower())
+        documents.append(replace(doc, url=address) if address else doc)
+    missed = [d.title for d in catalog_docs if d.filename.lower() not in live]
+    return Listing(
+        documents=tuple(documents),
+        names=frozenset(d.filename.lower() for d in catalog_docs),
+        live=frozenset(live),
+        notice=(
+            f"Could not ask CSA for its current version of: {'; '.join(missed)}. The source "
+            f"catalog's address was used."
+            if missed
+            else ""
+        ),
+    )
 
 
 def run(
@@ -82,44 +107,13 @@ def run(
     force: bool = False,
     state: Optional["StateFile"] = None,
 ) -> DownloadResult:
-    dest = output_dir / "csa-ccm"
-    result = DownloadResult(framework="csa-ccm")
-
-    docs: list[tuple[str, str]]
-    used_known = False
-    try:
-        docs = _fetch_docs()
-    except RuntimeError as exc:
-        result.notices.append(
-            f"Live discovery failed ({exc}) — using curated fallback list "
-            f"(last verified {KNOWN_DOCS_VERIFIED})."
-        )
-        docs = KNOWN_DOCS
-        used_known = True
-
-    if dry_run:
-        for filename, _url in docs:
-            target = dest / filename
-            if not force and target.exists() and target.stat().st_size > 0:
-                result.skipped.append(filename)
-            else:
-                result.downloaded.append(filename)
-        return result
-
-    dest.mkdir(parents=True, exist_ok=True)
-    session = requests.Session()
-
-    for filename, url in docs:
-        target = dest / filename
-        ok, msg = download_file(session, url, target, force=force, state=state)
-        if msg == "skipped":
-            result.skipped.append(filename)
-        elif ok:
-            result.downloaded.append(filename)
-        else:
-            if used_known:
-                result.errors.append((filename, msg))
-            else:
-                result.errors.append((filename, f"{msg} ({url})"))
-
-    return result
+    return run_page_capture(
+        CATALOG_KEY,
+        output_dir,
+        CATALOG_KEY,
+        keep,
+        read_listing=read_listing,
+        dry_run=dry_run,
+        force=force,
+        state=state,
+    )

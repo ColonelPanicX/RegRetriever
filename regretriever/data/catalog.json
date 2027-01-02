@@ -15024,6 +15024,1016 @@
           "section": "Instructions"
         }
       ]
+    },
+    "govramp": {
+      "publisher": "GovRAMP",
+      "source_page": "https://govramp.org/document-library",
+      "discovery": "scrape",
+      "documents": [
+        {
+          "id": "govramp/govramp-security-assessment-framework",
+          "title": "GovRAMP Security Assessment Framework",
+          "filename": "GovRAMP-Security-Assessment-Framework.pdf",
+          "url": "https://govramp.org/hubfs/GovRAMP%20Security%20Assessment%20Framework%20(July%202026).pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/govramp-system-security-plan-ssp",
+          "title": "GovRAMP System Security Plan (SSP)",
+          "filename": "GovRAMP-System-Security-Plan-SSP.xlsx",
+          "url": "https://govramp.org/hubfs/GovRAMP%20System%20Security%20Plan%20(SSP).xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/govramp-core-controls",
+          "title": "GovRAMP Core Controls",
+          "filename": "GovRAMP-Core-Controls.xlsx",
+          "url": "https://govramp.org/hubfs/GovRAMP%20Core%20Controls.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/govramp-core-control-evidence-package",
+          "title": "GovRAMP Core Control Evidence Package",
+          "filename": "GovRAMP-Core-Control-Evidence-Package.zip",
+          "url": "https://govramp.org/hubfs/GovRAMP%20Core%20Control%20Evidence%20Package.zip",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/govramp-federal-overlay",
+          "title": "GovRAMP Federal Overlay",
+          "filename": "GovRAMP-Federal-Overlay.xlsx",
+          "url": "https://govramp.org/hubfs/GovRAMP%20Federal%20Overlay.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/govramp-cjis-aligned-overlay-control-and-parameters",
+          "title": "GovRAMP CJIS-Aligned Overlay Control and Parameters",
+          "filename": "GovRAMP-CJIS-Aligned-Overlay-Control-and-Parameters.xlsx",
+          "url": "https://govramp.org/hubfs/GovRAMP%20CJIS-Aligned%20Overlay%20Control%20and%20Parameters.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/verification-boundary-guidance",
+          "title": "Verification Boundary Guidance",
+          "filename": "Verification-Boundary-Guidance.pdf",
+          "url": "https://govramp.org/hubfs/Authorization%20Boundary%20Guidance.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/verification-boundary-diagram-checklist-and-example",
+          "title": "Verification Boundary Diagram Checklist and Example",
+          "filename": "Verification-Boundary-Diagram-Checklist-and-Example.pdf",
+          "url": "https://govramp.org/hubfs/GovRAMP%20Authorization%20Boundary%20Diagram%20Checklist%20and%20Example.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/govramp-snapshot-controls-matrix",
+          "title": "GovRAMP Snapshot Controls Matrix",
+          "filename": "GovRAMP-Snapshot-Controls-Matrix.xlsx",
+          "url": "https://govramp.org/hubfs/GovRAMP%20Snapshot%20Controls%20Matrix.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/govramp-progressing-security-snapshot-program-requirements-and-progressing-improvement-guide",
+          "title": "GovRAMP Progressing Security Snapshot Program Requirements and Progressing Improvement Guide",
+          "filename": "GovRAMP-Progressing-Security-Snapshot-Program-Requirements-and-Progressing-Improvement-Guide.pdf",
+          "url": "https://govramp.org/hubfs/Resources%20-%20Updated%20Branding/GovRAMP%20Progressing%20Security%20Snapshot%20Program%20Requirements%20and%20Progressing%20Improvement%20Guide.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/govramp-service-provider-package-low-impact",
+          "title": "GovRAMP Service Provider Package – Low Impact",
+          "filename": "GovRAMP-Service-Provider-Package-Low-Impact.zip",
+          "url": "https://govramp.org/hubfs/Resources%20-%20Updated%20Branding/GovRAMP%20Service%20Provider%20Package%20%E2%80%93%20Low%20Impact.zip",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/govramp-service-provider-package-moderate-impact",
+          "title": "GovRAMP Service Provider Package – Moderate Impact",
+          "filename": "GovRAMP-Service-Provider-Package-Moderate-Impact.zip",
+          "url": "https://govramp.org/hubfs/Resources%20-%20Updated%20Branding/GovRAMP%20Service%20Provider%20Package%20%E2%80%93%20Moderate%20Impact.zip",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/govramp-service-provider-package-moderate-impact-with-cjis-overlay",
+          "title": "GovRAMP Service Provider Package – Moderate Impact with CJIS Overlay",
+          "filename": "GovRAMP-Service-Provider-Package-Moderate-Impact-with-CJIS-Overlay.zip",
+          "url": "https://govramp.org/hubfs/Resources%20-%20Updated%20Branding/GovRAMP%20Service%20Provider%20Package%20%E2%80%93%20Moderate%20Impact%20with%20CJIS%20Overlay.zip",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/govramp-service-provider-package-high-impact",
+          "title": "GovRAMP Service Provider Package – High Impact",
+          "filename": "GovRAMP-Service-Provider-Package-High-Impact.zip",
+          "url": "https://govramp.org/hubfs/Resources%20-%20Updated%20Branding/GovRAMP%20Service%20Provider%20Package%20%E2%80%93%20High%20Impact.zip",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/govramp-3pao-package-low-impact",
+          "title": "GovRAMP 3PAO Package – Low Impact",
+          "filename": "GovRAMP-3PAO-Package-Low-Impact.zip",
+          "url": "https://govramp.org/hubfs/Resources%20-%20Updated%20Branding/GovRAMP%203PAO%20Package%20%E2%80%93%20Low%20Impact.zip",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/govramp-3pao-package-moderate-impact",
+          "title": "GovRAMP 3PAO Package – Moderate Impact",
+          "filename": "GovRAMP-3PAO-Package-Moderate-Impact.zip",
+          "url": "https://govramp.org/hubfs/Resources%20-%20Updated%20Branding/GovRAMP_Moderate-Impact-3PAO-Package.zip",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/govramp-3pao-package-moderate-impact-with-cjis-overlay",
+          "title": "GovRAMP 3PAO Package – Moderate Impact with CJIS Overlay",
+          "filename": "GovRAMP-3PAO-Package-Moderate-Impact-with-CJIS-Overlay.zip",
+          "url": "https://govramp.org/hubfs/Resources%20-%20Updated%20Branding/GovRAMP_Moderate-Impact-3PAO-Package-CJIS.zip",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/govramp-3pao-package-high-impact",
+          "title": "GovRAMP 3PAO Package – High Impact",
+          "filename": "GovRAMP-3PAO-Package-High-Impact.zip",
+          "url": "https://govramp.org/hubfs/Resources%20-%20Updated%20Branding/GovRAMP_High-Impact-3PAO-Package.zip",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/penetration-test-guidance",
+          "title": "Penetration Test Guidance",
+          "filename": "Penetration-Test-Guidance.pdf",
+          "url": "https://govramp.org/hubfs/Resources%20-%20Updated%20Branding/Penetration%20Testing%20Requirements%20Guide.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/continuous-monitoring-guide-and-escalation-process",
+          "title": "Continuous Monitoring Guide and Escalation Process",
+          "filename": "Continuous-Monitoring-Guide-and-Escalation-Process.pdf",
+          "url": "https://govramp.org/hubfs/Continuous%20Monitoring%20Guide%20and%20Escalation%20Process.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/continuous-monitoring-matrix-template-completion-guide",
+          "title": "Continuous Monitoring Matrix Template Completion Guide",
+          "filename": "Continuous-Monitoring-Matrix-Template-Completion-Guide.pdf",
+          "url": "https://govramp.org/hubfs/Continuous%20Monitoring%20Matrix%20Template%20Completion%20Guide.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/vulnerability-scan-requirements-guide",
+          "title": "Vulnerability Scan Requirements Guide",
+          "filename": "Vulnerability-Scan-Requirements-Guide.pdf",
+          "url": "https://govramp.org/hubfs/Resources%20-%20Updated%20Branding/Vulnerability%20Scan%20Requirements%20Guide.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/incident-communications-procedures",
+          "title": "Incident Communications Procedures",
+          "filename": "Incident-Communications-Procedures.pdf",
+          "url": "https://govramp.org/hubfs/Resources%20-%20Updated%20Branding/Incident%20Communications%20Procedures.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/procurement-cloud-security-resource-tool",
+          "title": "Procurement Cloud Security Resource Tool",
+          "filename": "Procurement-Cloud-Security-Resource-Tool.pdf",
+          "url": "https://govramp.org/hubfs/GovRAMP%20Procurement%20Cloud%20Security%20Resource%20Tool.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/govramp-significant-change-request-form",
+          "title": "GovRAMP Significant Change Request Form",
+          "filename": "GovRAMP-Significant-Change-Request-Form.xlsx",
+          "url": "https://govramp.org/hubfs/GovRAMP%20Significant%20Change%20Request%20Form.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/3pao-accreditation-process-guide",
+          "title": "3PAO Accreditation Process Guide",
+          "filename": "3PAO-Accreditation-Process-Guide.pdf",
+          "url": "https://govramp.org/hubfs/3PAO%20Accreditation%20Process%20Guide.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/authorized-verification-annual-assessment-controls-selection-workbook",
+          "title": "Authorized Verification Annual Assessment Controls Selection Workbook",
+          "filename": "Authorized-Verification-Annual-Assessment-Controls-Selection-Workbook.xlsx",
+          "url": "https://govramp.org/hubfs/GovRAMP%20Authorized%20Verification%20Annual%20Assessment%20Controls%20Selection%20Workbook.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/cybersecurity-101-understanding-risk-and-resilience-guide",
+          "title": "Cybersecurity 101: Understanding Risk and Resilience Guide",
+          "filename": "Cybersecurity-101-Understanding-Risk-and-Resilience-Guide.pdf",
+          "url": "https://govramp.org/hubfs/GovRAMP%20Cybersecurity%20101%20Understanding%20Risk%20and%20Resilience.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/govramp-data-classification-tool",
+          "title": "GovRAMP Data Classification Tool",
+          "filename": "GovRAMP-Data-Classification-Tool.pdf",
+          "url": "https://govramp.org/hubfs/GovRAMP%20Data%20Classification%20Tool.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/gr-199-data-classification-determination-tool",
+          "title": "GR-199 — Data Classification Determination Tool",
+          "filename": "GR-199-Data-Classification-Determination-Tool.xlsx",
+          "url": "https://govramp.org/hubfs/GR-199%20-%20Data%20Classification%20Determination%20Tool%20-%206.1.2026.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/govramp-ready-minimum-mandatory-requirements-for-moderate-and-high-impact-levels",
+          "title": "GovRAMP Ready Minimum Mandatory Requirements for Moderate and High Impact Levels",
+          "filename": "GovRAMP-Ready-Minimum-Mandatory-Requirements-for-Moderate-and-High-Impact-Levels.xlsx",
+          "url": "https://govramp.org/hubfs/Resources%20-%20Updated%20Branding/GovRAMP%20Ready%20Minimum%20Mandatory%20Requirements%20for%20Moderate%20and%20High%20Impact%20Levels.xlsx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/govramp-service-provider-sponsor-requirements",
+          "title": "GovRAMP Service Provider Sponsor Requirements",
+          "filename": "GovRAMP-Service-Provider-Sponsor-Requirements.pdf",
+          "url": "https://govramp.org/hubfs/Resources%20-%20Updated%20Branding/GovRAMP%20Service%20Provider%20Sponsor%20Requirements.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "govramp/govramp-ai-self-reporting-addendum",
+          "title": "GovRAMP AI Self-Reporting Addendum",
+          "filename": "GovRAMP-AI-Self-Reporting-Addendum.docx",
+          "url": "https://govramp.org/hubfs/Resources%20-%20Updated%20Branding/GovRAMP%20AI%20Self-Reporting%20Addendum.docx",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "state and local government",
+            "cloud"
+          ],
+          "verified": "2027-01-01"
+        }
+      ]
+    },
+    "cis-controls": {
+      "publisher": "Center for Internet Security",
+      "source_page": "https://cas8.docs.cisecurity.org/en/latest/",
+      "discovery": "scrape",
+      "documents": [
+        {
+          "id": "cis-controls/about",
+          "title": "About the CIS Controls",
+          "filename": "CIS-Controls-About.pdf",
+          "url": "https://cas8.docs.cisecurity.org/en/latest/source/About%20the%20CIS%20Controls/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [
+            "controls",
+            "safeguards"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "cis-controls/specification",
+          "title": "About the CIS Controls Assessment Specification",
+          "filename": "CIS-Controls-Assessment-Specification-About.pdf",
+          "url": "https://cas8.docs.cisecurity.org/en/latest/source/About%20the%20CIS%20Controls%20Assessment%20Specification/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [
+            "controls",
+            "safeguards"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "cis-controls/terms",
+          "title": "CIS Controls terms of use",
+          "filename": "CIS-Controls-Terms-of-Use.pdf",
+          "url": "https://cas8.docs.cisecurity.org/en/latest/source/terms-of-use/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [
+            "controls",
+            "safeguards"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "cis-controls/control-01",
+          "title": "CIS Control 1: Inventory and Control of Enterprise Assets",
+          "filename": "CIS-Control-01-Inventory-and-Control-of-Enterprise-Assets.pdf",
+          "url": "https://cas8.docs.cisecurity.org/en/latest/source/Controls1/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [
+            "controls",
+            "safeguards"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "cis-controls/control-02",
+          "title": "CIS Control 2: Inventory and Control of Software Assets",
+          "filename": "CIS-Control-02-Inventory-and-Control-of-Software-Assets.pdf",
+          "url": "https://cas8.docs.cisecurity.org/en/latest/source/Controls2/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [
+            "controls",
+            "safeguards"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "cis-controls/control-03",
+          "title": "CIS Control 3: Data Protection",
+          "filename": "CIS-Control-03-Data-Protection.pdf",
+          "url": "https://cas8.docs.cisecurity.org/en/latest/source/Controls3/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [
+            "controls",
+            "safeguards"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "cis-controls/control-04",
+          "title": "CIS Control 4: Secure Configuration of Enterprise Assets and Software",
+          "filename": "CIS-Control-04-Secure-Configuration-of-Enterprise-Assets-and-Software.pdf",
+          "url": "https://cas8.docs.cisecurity.org/en/latest/source/Controls4/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [
+            "controls",
+            "safeguards"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "cis-controls/control-05",
+          "title": "CIS Control 5: Account Management",
+          "filename": "CIS-Control-05-Account-Management.pdf",
+          "url": "https://cas8.docs.cisecurity.org/en/latest/source/Controls5/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [
+            "controls",
+            "safeguards"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "cis-controls/control-06",
+          "title": "CIS Control 6: Access Control Management",
+          "filename": "CIS-Control-06-Access-Control-Management.pdf",
+          "url": "https://cas8.docs.cisecurity.org/en/latest/source/Controls6/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [
+            "controls",
+            "safeguards"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "cis-controls/control-07",
+          "title": "CIS Control 7: Continuous Vulnerability Management",
+          "filename": "CIS-Control-07-Continuous-Vulnerability-Management.pdf",
+          "url": "https://cas8.docs.cisecurity.org/en/latest/source/Controls7/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [
+            "controls",
+            "safeguards"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "cis-controls/control-08",
+          "title": "CIS Control 8: Audit Log Management",
+          "filename": "CIS-Control-08-Audit-Log-Management.pdf",
+          "url": "https://cas8.docs.cisecurity.org/en/latest/source/Controls8/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [
+            "controls",
+            "safeguards"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "cis-controls/control-09",
+          "title": "CIS Control 9: Email and Web Browser Protections",
+          "filename": "CIS-Control-09-Email-and-Web-Browser-Protections.pdf",
+          "url": "https://cas8.docs.cisecurity.org/en/latest/source/Controls9/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [
+            "controls",
+            "safeguards"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "cis-controls/control-10",
+          "title": "CIS Control 10: Malware Defenses",
+          "filename": "CIS-Control-10-Malware-Defenses.pdf",
+          "url": "https://cas8.docs.cisecurity.org/en/latest/source/Controls10/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [
+            "controls",
+            "safeguards"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "cis-controls/control-11",
+          "title": "CIS Control 11: Data Recovery",
+          "filename": "CIS-Control-11-Data-Recovery.pdf",
+          "url": "https://cas8.docs.cisecurity.org/en/latest/source/Controls11/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [
+            "controls",
+            "safeguards"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "cis-controls/control-12",
+          "title": "CIS Control 12: Network Infrastructure Management",
+          "filename": "CIS-Control-12-Network-Infrastructure-Management.pdf",
+          "url": "https://cas8.docs.cisecurity.org/en/latest/source/Controls12/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [
+            "controls",
+            "safeguards"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "cis-controls/control-13",
+          "title": "CIS Control 13: Network Monitoring and Defense",
+          "filename": "CIS-Control-13-Network-Monitoring-and-Defense.pdf",
+          "url": "https://cas8.docs.cisecurity.org/en/latest/source/Controls13/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [
+            "controls",
+            "safeguards"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "cis-controls/control-14",
+          "title": "CIS Control 14: Security Awareness and Skills Training",
+          "filename": "CIS-Control-14-Security-Awareness-and-Skills-Training.pdf",
+          "url": "https://cas8.docs.cisecurity.org/en/latest/source/Controls14/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [
+            "controls",
+            "safeguards"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "cis-controls/control-15",
+          "title": "CIS Control 15: Service Provider Management",
+          "filename": "CIS-Control-15-Service-Provider-Management.pdf",
+          "url": "https://cas8.docs.cisecurity.org/en/latest/source/Controls15/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [
+            "controls",
+            "safeguards"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "cis-controls/control-16",
+          "title": "CIS Control 16: Application Software Security",
+          "filename": "CIS-Control-16-Application-Software-Security.pdf",
+          "url": "https://cas8.docs.cisecurity.org/en/latest/source/Controls16/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [
+            "controls",
+            "safeguards"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "cis-controls/control-17",
+          "title": "CIS Control 17: Incident Response Management",
+          "filename": "CIS-Control-17-Incident-Response-Management.pdf",
+          "url": "https://cas8.docs.cisecurity.org/en/latest/source/Controls17/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [
+            "controls",
+            "safeguards"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "cis-controls/control-18",
+          "title": "CIS Control 18: Penetration Testing",
+          "filename": "CIS-Control-18-Penetration-Testing.pdf",
+          "url": "https://cas8.docs.cisecurity.org/en/latest/source/Controls18/",
+          "mirrors": [],
+          "fetch": "page-pdf",
+          "keywords": [
+            "controls",
+            "safeguards"
+          ],
+          "verified": "2027-01-01"
+        }
+      ]
+    },
+    "csa-ccm": {
+      "publisher": "Cloud Security Alliance",
+      "source_page": "https://cloudsecurityalliance.org/research/cloud-controls-matrix",
+      "discovery": "scrape",
+      "documents": [
+        {
+          "id": "csa-ccm/bundle",
+          "title": "Cloud Controls Matrix (CCM) and CAIQ, with implementation guidelines",
+          "filename": "CSA-CCM-and-CAIQ-Bundle.zip",
+          "url": "https://cloudsecurityalliance.org/download/artifacts/cloud-controls-matrix-v4-1#upload-68180",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "cloud",
+            "controls"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "csa-ccm/machine-readable",
+          "title": "CCM and CAIQ machine-readable files (JSON, YAML, OSCAL)",
+          "filename": "CSA-CCM-Machine-Readable-Bundle.zip",
+          "url": "https://cloudsecurityalliance.org/download/artifacts/ccm-machine-readable-bundle-json-yaml-oscal#upload-69964",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "cloud",
+            "oscal"
+          ],
+          "verified": "2027-01-01"
+        }
+      ]
+    },
+    "gdpr": {
+      "publisher": "European Union, Publications Office",
+      "source_page": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+      "discovery": "scrape",
+      "documents": [
+        {
+          "id": "gdpr/consolidated",
+          "title": "GDPR, consolidated text (corrections included)",
+          "filename": "GDPR-Consolidated.pdf",
+          "url": "https://publications.europa.eu/resource/cellar/5f2552c2-cc45-11e6-ad7c-01aa75ed71a1.0022.02/DOC_1#02016R0679-20160504",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "privacy",
+            "eu"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "gdpr/adopted",
+          "title": "GDPR as adopted: Regulation (EU) 2016/679",
+          "filename": "GDPR-Regulation-EU-2016-679.pdf",
+          "url": "https://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0006.01/DOC_1",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "privacy",
+            "eu"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "gdpr/procedures",
+          "title": "Regulation (EU) 2025/2518: GDPR enforcement procedures",
+          "filename": "GDPR-Enforcement-Procedures-EU-2025-2518.pdf",
+          "url": "https://publications.europa.eu/resource/cellar/96d99c7a-d704-11f0-8da2-01aa75ed71a1.0006.01/DOC_1",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "privacy",
+            "eu"
+          ],
+          "verified": "2027-01-01"
+        }
+      ]
+    },
+    "common-criteria": {
+      "publisher": "Common Criteria Recognition Arrangement",
+      "source_page": "https://www.commoncriteriaportal.org/cc/index.cfm",
+      "discovery": "scrape",
+      "documents": [
+        {
+          "id": "common-criteria/cc2022-part-1",
+          "title": "CC:2022 Part 1: Introduction and general model",
+          "filename": "CC2022-Part-1-Introduction-and-General-Model.pdf",
+          "url": "https://www.commoncriteriaportal.org/files/ccfiles/CC2022PART1R1.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "product evaluation"
+          ],
+          "verified": "2027-01-01",
+          "section": "CC:2022 (current)"
+        },
+        {
+          "id": "common-criteria/cc2022-part-2",
+          "title": "CC:2022 Part 2: Security functional components",
+          "filename": "CC2022-Part-2-Security-Functional-Components.pdf",
+          "url": "https://www.commoncriteriaportal.org/files/ccfiles/CC2022PART2R1.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "product evaluation"
+          ],
+          "verified": "2027-01-01",
+          "section": "CC:2022 (current)"
+        },
+        {
+          "id": "common-criteria/cc2022-part-3",
+          "title": "CC:2022 Part 3: Security assurance components",
+          "filename": "CC2022-Part-3-Security-Assurance-Components.pdf",
+          "url": "https://www.commoncriteriaportal.org/files/ccfiles/CC2022PART3R1.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "product evaluation"
+          ],
+          "verified": "2027-01-01",
+          "section": "CC:2022 (current)"
+        },
+        {
+          "id": "common-criteria/cc2022-part-4",
+          "title": "CC:2022 Part 4: Framework for evaluation methods and activities",
+          "filename": "CC2022-Part-4-Evaluation-Methods-and-Activities.pdf",
+          "url": "https://www.commoncriteriaportal.org/files/ccfiles/CC2022PART4R1.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "product evaluation"
+          ],
+          "verified": "2027-01-01",
+          "section": "CC:2022 (current)"
+        },
+        {
+          "id": "common-criteria/cc2022-part-5",
+          "title": "CC:2022 Part 5: Pre-defined packages of security requirements",
+          "filename": "CC2022-Part-5-Predefined-Packages.pdf",
+          "url": "https://www.commoncriteriaportal.org/files/ccfiles/CC2022PART5R1.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "product evaluation"
+          ],
+          "verified": "2027-01-01",
+          "section": "CC:2022 (current)"
+        },
+        {
+          "id": "common-criteria/cem2022",
+          "title": "CEM:2022: Common Evaluation Methodology",
+          "filename": "CEM2022-Evaluation-Methodology.pdf",
+          "url": "https://www.commoncriteriaportal.org/files/ccfiles/CEM2022R1.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "product evaluation"
+          ],
+          "verified": "2027-01-01",
+          "section": "CC:2022 (current)"
+        },
+        {
+          "id": "common-criteria/cc2022-errata",
+          "title": "Errata and interpretation for CC:2022 and CEM:2022",
+          "filename": "CC2022-Errata-and-Interpretation.pdf",
+          "url": "https://www.commoncriteriaportal.org/files/ccfiles/CCMB-2025-001-v1_2-Errata_Interpretation_CC_CEM_2022.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "product evaluation"
+          ],
+          "verified": "2027-01-01",
+          "section": "CC:2022 (current)"
+        },
+        {
+          "id": "common-criteria/cc2022-xml",
+          "title": "CC:2022 components (XML)",
+          "filename": "CC2022-Components.xml",
+          "url": "https://www.commoncriteriaportal.org/files/ccfiles/cc_2022.xml",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "product evaluation"
+          ],
+          "verified": "2027-01-01",
+          "section": "CC:2022 (current)"
+        },
+        {
+          "id": "common-criteria/cc2022-transition",
+          "title": "Transition policy to CC:2022 and CEM:2022",
+          "filename": "CC2022-Transition-Policy.pdf",
+          "url": "https://www.commoncriteriaportal.org/files/ccfiles/CC2022CEM2022TransitionPolicy.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "product evaluation"
+          ],
+          "verified": "2027-01-01",
+          "section": "CC:2022 (current)"
+        },
+        {
+          "id": "common-criteria/crypto-sfr",
+          "title": "Specification of functional requirements for cryptography",
+          "filename": "CC-Cryptography-Functional-Requirements.pdf",
+          "url": "https://www.commoncriteriaportal.org/files/ccfiles/CCDB-018-v1.0-2025-Jan-31-Final-Specification_of_Functional_Requirements_for_Cryptography.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "product evaluation"
+          ],
+          "verified": "2027-01-01",
+          "section": "CC:2022 (current)"
+        },
+        {
+          "id": "common-criteria/cloud-guidance",
+          "title": "Guidance for cloud evaluations",
+          "filename": "CC-Guidance-for-Cloud-Evaluations.pdf",
+          "url": "https://www.commoncriteriaportal.org/files/ccfiles/CCiTC_Guidance_For_Cloud_Evals_v1.1a.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "product evaluation"
+          ],
+          "verified": "2027-01-01",
+          "section": "CC:2022 (current)"
+        },
+        {
+          "id": "common-criteria/cc31-part-1",
+          "title": "CC v3.1 R5 Part 1: Introduction and general model",
+          "filename": "CC31R5-Part-1-Introduction-and-General-Model.pdf",
+          "url": "https://www.commoncriteriaportal.org/files/ccfiles/CCPART1V3.1R5.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "product evaluation"
+          ],
+          "verified": "2027-01-01",
+          "section": "CC v3.1 Release 5 (transition to 12/31/2027)"
+        },
+        {
+          "id": "common-criteria/cc31-part-2",
+          "title": "CC v3.1 R5 Part 2: Security functional components",
+          "filename": "CC31R5-Part-2-Security-Functional-Components.pdf",
+          "url": "https://www.commoncriteriaportal.org/files/ccfiles/CCPART2V3.1R5.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "product evaluation"
+          ],
+          "verified": "2027-01-01",
+          "section": "CC v3.1 Release 5 (transition to 12/31/2027)"
+        },
+        {
+          "id": "common-criteria/cc31-part-3",
+          "title": "CC v3.1 R5 Part 3: Security assurance components",
+          "filename": "CC31R5-Part-3-Security-Assurance-Components.pdf",
+          "url": "https://www.commoncriteriaportal.org/files/ccfiles/CCPART3V3.1R5.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "product evaluation"
+          ],
+          "verified": "2027-01-01",
+          "section": "CC v3.1 Release 5 (transition to 12/31/2027)"
+        },
+        {
+          "id": "common-criteria/cem31",
+          "title": "CEM v3.1 R5: Common Evaluation Methodology",
+          "filename": "CEM31R5-Evaluation-Methodology.pdf",
+          "url": "https://www.commoncriteriaportal.org/files/ccfiles/CEMV3.1R5.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "product evaluation"
+          ],
+          "verified": "2027-01-01",
+          "section": "CC v3.1 Release 5 (transition to 12/31/2027)"
+        },
+        {
+          "id": "common-criteria/cc31-exact-conformance",
+          "title": "CC and CEM addenda: Exact conformance",
+          "filename": "CC31R5-Addenda-Exact-Conformance.pdf",
+          "url": "https://www.commoncriteriaportal.org/files/ccfiles/CCDB-013-v2.0-2021-Sep-30-Final-CCaddenda-Exact_Conformance.pdf",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "product evaluation"
+          ],
+          "verified": "2027-01-01",
+          "section": "CC v3.1 Release 5 (transition to 12/31/2027)"
+        }
+      ]
     }
   }
 }

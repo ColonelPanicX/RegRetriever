@@ -1,61 +1,75 @@
-"""Common Criteria (ISO/IEC 15408) downloader.
+"""Common Criteria (ISO/IEC 15408) and its evaluation methodology (CEM).
 
-The Common Criteria for Information Technology Security Evaluation (CC) is
-published by the Common Criteria Recognition Arrangement (CCRA) and freely
-available from the Common Criteria Portal at commoncriteriaportal.org.
-
-This downloader retrieves the core CC v3.1 Revision 5 documents:
-  - Part 1: Introduction and General Model
-  - Part 2: Security Functional Components
-  - Part 3: Security Assurance Components
-  - CEM: Common Evaluation Methodology
-
-These are the normative documents that define the CC evaluation framework used
-by NIAP (US), ANSSI (France), BSI (Germany), CESG (UK), and other national
-schemes under the CCRA mutual recognition agreement.
-
-Source: https://www.commoncriteriaportal.org/cc/
+Source (surveyed 01.01.2027): the Common Criteria Portal's publications page. CC:2022 is
+current. Version 3.1 Release 5 is kept too: the portal's transition policy accepts
+evaluations against protection profiles written for it until 12/31/2027. Files whose name
+carries a release are saved under fixed names, so a newer release replaces the old one.
 """
 
 from __future__ import annotations
 
+import re
+from dataclasses import replace
 from pathlib import Path
 from typing import TYPE_CHECKING, Optional
+from urllib.parse import unquote
 
-import requests
+from regretriever.catalog import DocumentEntry
+
+from .base import DownloadResult, FetchError
+from .pages import Listing, find_links, read_page, run_page_capture
 
 if TYPE_CHECKING:
     from regretriever.state import StateFile
 
-from .base import DownloadResult, download_file
+CATALOG_KEY = "common-criteria"
+PORTAL = "https://www.commoncriteriaportal.org/cc/index.cfm"
 
-SOURCE_URL = "https://www.commoncriteriaportal.org/cc/"
-
-# CC v3.1 Revision 5 — freely available from the CC Portal
-# (local_filename, download_url)
-KNOWN_DOCS: list[tuple[str, str]] = [
-    (
-        "CC-v3.1-Rev5-Part1-Introduction-and-General-Model.pdf",
-        "https://www.commoncriteriaportal.org/files/ccfiles/CCPART1V3.1R5.pdf",
+# Our file name -> the portal's, with its release number in groups.
+RELEASED: dict[str, "re.Pattern[str]"] = {
+    "CC2022-Part-1-Introduction-and-General-Model.pdf": re.compile(r"/CC2022PART1R(\d+)\.pdf$"),
+    "CC2022-Part-2-Security-Functional-Components.pdf": re.compile(r"/CC2022PART2R(\d+)\.pdf$"),
+    "CC2022-Part-3-Security-Assurance-Components.pdf": re.compile(r"/CC2022PART3R(\d+)\.pdf$"),
+    "CC2022-Part-4-Evaluation-Methods-and-Activities.pdf": re.compile(r"/CC2022PART4R(\d+)\.pdf$"),
+    "CC2022-Part-5-Predefined-Packages.pdf": re.compile(r"/CC2022PART5R(\d+)\.pdf$"),
+    "CEM2022-Evaluation-Methodology.pdf": re.compile(r"/CEM2022R(\d+)\.pdf$"),
+    "CC2022-Errata-and-Interpretation.pdf": re.compile(
+        r"-v(\d+)_(\d+)-(?:Final-)?Errata_Interpretation_CC_CEM_2022[^/]*\.pdf$"
     ),
-    (
-        "CC-v3.1-Rev5-Part2-Security-Functional-Components.pdf",
-        "https://www.commoncriteriaportal.org/files/ccfiles/CCPART2V3.1R5.pdf",
-    ),
-    (
-        "CC-v3.1-Rev5-Part3-Security-Assurance-Components.pdf",
-        "https://www.commoncriteriaportal.org/files/ccfiles/CCPART3V3.1R5.pdf",
-    ),
-    (
-        "CC-v3.1-Rev5-CEM-Common-Evaluation-Methodology.pdf",
-        "https://www.commoncriteriaportal.org/files/ccfiles/CEMV3.1R5.pdf",
-    ),
-]
+}
 
 
-# ---------------------------------------------------------------------------
-# Entry point
-# ---------------------------------------------------------------------------
+def keep(_url: str, _text: str) -> bool:
+    """The page also links superseded releases; read_listing() picks the current ones."""
+    return False
+
+
+def newest_releases(html: str, page_url: str = PORTAL) -> dict[str, str]:
+    """Our file name -> address of the newest release the page links."""
+    links = [url for url, _text in find_links(html, page_url, lambda _u, _t: True)]
+    newest = {}
+    for name, pattern in RELEASED.items():
+        found = []
+        for url in links:
+            match = pattern.search(unquote(url))
+            if match:
+                found.append((tuple(int(n) for n in match.groups()), url))
+        if found:
+            newest[name] = max(found)[1]
+    return newest
+
+
+def read_listing(catalog_docs: tuple[DocumentEntry, ...]) -> Listing:
+    try:
+        newest = newest_releases(*read_page(PORTAL))
+    except FetchError:  # reported when the page itself is read
+        newest = {}
+    live = frozenset(name.lower() for name in newest)
+    return Listing(
+        documents=tuple(replace(d, url=newest.get(d.filename, d.url)) for d in catalog_docs),
+        names=live,
+        live=live,
+    )
 
 
 def run(
@@ -64,28 +78,13 @@ def run(
     force: bool = False,
     state: Optional["StateFile"] = None,
 ) -> DownloadResult:
-    result = DownloadResult(framework="common-criteria")
-    dest_dir = output_dir / "common-criteria"
-    session = requests.Session()
-
-    for filename, url in KNOWN_DOCS:
-        dest = dest_dir / filename
-
-        if dry_run:
-            if state is not None and state.is_fresh(dest, url):
-                result.skipped.append(filename)
-            elif dest.exists() and dest.stat().st_size > 0:
-                result.skipped.append(filename)
-            else:
-                result.downloaded.append(filename)
-            continue
-
-        ok, msg = download_file(session, url, dest, force=force, state=state)
-        if ok and msg == "skipped":
-            result.skipped.append(filename)
-        elif ok:
-            result.downloaded.append(filename)
-        else:
-            result.errors.append((filename, msg, url))
-
-    return result
+    return run_page_capture(
+        CATALOG_KEY,
+        output_dir,
+        CATALOG_KEY,
+        keep,
+        read_listing=read_listing,
+        dry_run=dry_run,
+        force=force,
+        state=state,
+    )
