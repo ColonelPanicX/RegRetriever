@@ -13410,6 +13410,282 @@
           "verified": "2027-01-01"
         }
       ]
+    },
+    "nist-oscal": {
+      "publisher": "National Institute of Standards and Technology",
+      "source_page": "https://github.com/usnistgov/oscal-content",
+      "discovery": "scrape",
+      "documents": [
+        {
+          "id": "nist-oscal/sp-800-53",
+          "title": "SP 800-53 Rev. 5 controls with SP 800-53A assessment procedures (OSCAL)",
+          "filename": "NIST_SP-800-53_rev5_catalog.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.6.0/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "oscal",
+            "controls",
+            "800-53a",
+            "assessment"
+          ],
+          "verified": "2027-01-01",
+          "section": "Control catalogs"
+        },
+        {
+          "id": "nist-oscal/sp-800-171",
+          "title": "SP 800-171 Rev. 3: protecting CUI, with assessment procedures (OSCAL)",
+          "filename": "NIST_SP800-171_rev3_catalog.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.6.0/nist.gov/SP800-171/rev3/json/NIST_SP800-171_rev3_catalog.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "oscal",
+            "cui",
+            "800-171a"
+          ],
+          "verified": "2027-01-01",
+          "section": "Control catalogs"
+        },
+        {
+          "id": "nist-oscal/sp-800-172",
+          "title": "SP 800-172 Rev. 3: enhanced requirements for CUI, with assessment procedures (OSCAL)",
+          "filename": "NIST_SP800-172_rev3_catalog.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.6.0/nist.gov/SP800-172/rev3/json/NIST_SP800-172_rev3_catalog.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "oscal",
+            "cui",
+            "800-172a"
+          ],
+          "verified": "2027-01-01",
+          "section": "Control catalogs"
+        },
+        {
+          "id": "nist-oscal/csf",
+          "title": "Cybersecurity Framework (CSF) 2.0 (OSCAL)",
+          "filename": "NIST_CSF_v2.0_catalog.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.6.0/nist.gov/CSF/v2.0/json/NIST_CSF_v2.0_catalog.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "oscal",
+            "csf"
+          ],
+          "verified": "2027-01-01",
+          "section": "Control catalogs"
+        },
+        {
+          "id": "nist-oscal/sp-800-218",
+          "title": "SP 800-218 Secure Software Development Framework (SSDF) 1.1 (OSCAL)",
+          "filename": "NIST_SP800-218_ver1_catalog.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.6.0/nist.gov/SP800-218/ver1/json/NIST_SP800-218_ver1_catalog.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "oscal",
+            "ssdf",
+            "software"
+          ],
+          "verified": "2027-01-01",
+          "section": "Control catalogs"
+        },
+        {
+          "id": "nist-oscal/ai-rmf",
+          "title": "AI Risk Management Framework (AI RMF) 1.0 (OSCAL)",
+          "filename": "NIST_AI-RMF_v1_catalog.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.6.0/nist.gov/AI100-1/ver1/json/NIST_AI-RMF_v1_catalog.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "oscal",
+            "ai",
+            "ai-rmf"
+          ],
+          "verified": "2027-01-01",
+          "section": "Control catalogs"
+        },
+        {
+          "id": "nist-oscal/low-profile",
+          "title": "Low baseline: list of controls (OSCAL profile)",
+          "filename": "NIST_SP-800-53_rev5_LOW-baseline_profile.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.6.0/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_LOW-baseline_profile.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "oscal",
+            "baseline"
+          ],
+          "verified": "2027-01-01",
+          "section": "SP 800-53B baselines"
+        },
+        {
+          "id": "nist-oscal/low-resolved",
+          "title": "Low baseline with the full text of its controls (OSCAL)",
+          "filename": "NIST_SP-800-53_rev5_LOW-baseline-resolved-profile_catalog.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.6.0/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_LOW-baseline-resolved-profile_catalog.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "oscal",
+            "baseline"
+          ],
+          "verified": "2027-01-01",
+          "section": "SP 800-53B baselines"
+        },
+        {
+          "id": "nist-oscal/moderate-profile",
+          "title": "Moderate baseline: list of controls (OSCAL profile)",
+          "filename": "NIST_SP-800-53_rev5_MODERATE-baseline_profile.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.6.0/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_MODERATE-baseline_profile.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "oscal",
+            "baseline"
+          ],
+          "verified": "2027-01-01",
+          "section": "SP 800-53B baselines"
+        },
+        {
+          "id": "nist-oscal/moderate-resolved",
+          "title": "Moderate baseline with the full text of its controls (OSCAL)",
+          "filename": "NIST_SP-800-53_rev5_MODERATE-baseline-resolved-profile_catalog.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.6.0/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_MODERATE-baseline-resolved-profile_catalog.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "oscal",
+            "baseline"
+          ],
+          "verified": "2027-01-01",
+          "section": "SP 800-53B baselines"
+        },
+        {
+          "id": "nist-oscal/high-profile",
+          "title": "High baseline: list of controls (OSCAL profile)",
+          "filename": "NIST_SP-800-53_rev5_HIGH-baseline_profile.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.6.0/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_HIGH-baseline_profile.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "oscal",
+            "baseline"
+          ],
+          "verified": "2027-01-01",
+          "section": "SP 800-53B baselines"
+        },
+        {
+          "id": "nist-oscal/high-resolved",
+          "title": "High baseline with the full text of its controls (OSCAL)",
+          "filename": "NIST_SP-800-53_rev5_HIGH-baseline-resolved-profile_catalog.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.6.0/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_HIGH-baseline-resolved-profile_catalog.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "oscal",
+            "baseline"
+          ],
+          "verified": "2027-01-01",
+          "section": "SP 800-53B baselines"
+        },
+        {
+          "id": "nist-oscal/privacy-profile",
+          "title": "Privacy baseline: list of controls (OSCAL profile)",
+          "filename": "NIST_SP-800-53_rev5_PRIVACY-baseline_profile.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.6.0/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_PRIVACY-baseline_profile.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "oscal",
+            "baseline"
+          ],
+          "verified": "2027-01-01",
+          "section": "SP 800-53B baselines"
+        },
+        {
+          "id": "nist-oscal/privacy-resolved",
+          "title": "Privacy baseline with the full text of its controls (OSCAL)",
+          "filename": "NIST_SP-800-53_rev5_PRIVACY-baseline-resolved-profile_catalog.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.6.0/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_PRIVACY-baseline-resolved-profile_catalog.json",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "oscal",
+            "baseline"
+          ],
+          "verified": "2027-01-01",
+          "section": "SP 800-53B baselines"
+        }
+      ]
+    },
+    "owasp-asvs": {
+      "publisher": "OWASP Foundation",
+      "source_page": "https://github.com/OWASP/ASVS",
+      "discovery": "scrape",
+      "documents": [
+        {
+          "id": "owasp-asvs/asvs-pdf",
+          "title": "OWASP Application Security Verification Standard (ASVS) (PDF)",
+          "filename": "OWASP_Application_Security_Verification_Standard_en.pdf",
+          "url": "https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/OWASP_Application_Security_Verification_Standard_5.0.0_en.pdf",
+          "mirrors": [
+            "https://github.com/OWASP/ASVS/releases/download/v5.0.0_release/OWASP_Application_Security_Verification_Standard_5.0.0_en.pdf"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "application security",
+            "requirements"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "owasp-asvs/asvs-docx",
+          "title": "OWASP Application Security Verification Standard (ASVS) (Word)",
+          "filename": "OWASP_Application_Security_Verification_Standard_en.docx",
+          "url": "https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.docx",
+          "mirrors": [
+            "https://github.com/OWASP/ASVS/releases/download/v5.0.0_release/OWASP_Application_Security_Verification_Standard_5.0.0_en.docx"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "application security",
+            "requirements"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "owasp-asvs/asvs-csv",
+          "title": "OWASP Application Security Verification Standard (ASVS) (CSV)",
+          "filename": "OWASP_Application_Security_Verification_Standard_en.csv",
+          "url": "https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv",
+          "mirrors": [
+            "https://github.com/OWASP/ASVS/releases/download/v5.0.0_release/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "application security",
+            "requirements"
+          ],
+          "verified": "2027-01-01"
+        },
+        {
+          "id": "owasp-asvs/asvs-json",
+          "title": "OWASP Application Security Verification Standard (ASVS) (JSON)",
+          "filename": "OWASP_Application_Security_Verification_Standard_en.json",
+          "url": "https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+          "mirrors": [
+            "https://github.com/OWASP/ASVS/releases/download/v5.0.0_release/OWASP_Application_Security_Verification_Standard_5.0.0_en.json"
+          ],
+          "fetch": "http",
+          "keywords": [
+            "application security",
+            "requirements"
+          ],
+          "verified": "2027-01-01"
+        }
+      ]
     }
   }
 }

@@ -4,7 +4,7 @@
   "frameworks": {
     "nist-finals":       { "total": 689, "automated": 689, "manual": 0 },
     "nist-drafts":       { "total": 95, "automated": 95, "manual": 0 },
-    "nist-oscal":        { "total": 24,  "automated": 24,  "manual": 0 },
+    "nist-oscal":        { "total": 14,  "automated": 14,  "manual": 0 },
     "nist-privacy":      { "total": 1, "automated": 1, "manual": 0 },
     "fedramp":           { "total": 35, "automated": 35, "manual": 0 },
     "govramp":           { "total": 5,   "automated": 5,   "manual": 0 },
@@ -27,7 +27,7 @@
     "nispom":            { "total": 2,  "automated": 2,  "manual": 0 },
     "cnss":              { "total": 2,   "automated": 2,   "manual": 0 },
     "mitre-attack":      { "total": 8,   "automated": 8,   "manual": 0 },
-    "owasp-asvs":        { "total": 1,   "automated": 1,   "manual": 0 },
+    "owasp-asvs":        { "total": 4,   "automated": 4,   "manual": 0 },
     "csa-ccm":           { "total": 1,   "automated": 1,   "manual": 0 },
     "cis-controls":      { "total": 1,   "automated": 1,   "manual": 0 },
     "pci-dss":           { "total": 9,   "automated": 7,   "manual": 2 },

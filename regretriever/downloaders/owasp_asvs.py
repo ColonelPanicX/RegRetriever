@@ -1,92 +1,88 @@
-"""OWASP Application Security Verification Standard (ASVS) downloader.
+"""OWASP Application Security Verification Standard (ASVS): the current stable version.
 
-Downloads release assets (PDF, CSV, DOCX) for the latest stable ASVS
-release from the OWASP/ASVS GitHub repository.
+Source (surveyed 01.01.2027, ASVS 5.0.0): the README of the OWASP/ASVS repository, which
+links the latest stable version. GitHub's "latest release" is not used: since 2026 it is an
+automatic preview that OWASP says not to rely on.
 
-The GitHub Releases API is used to discover the current version and its
-assets. Set the GITHUB_TOKEN environment variable to raise the
-unauthenticated rate limit from 60 to 5,000 requests/hour if needed.
+The English standard is saved as PDF, Word, CSV and JSON, under fixed names, so a new
+version replaces the old one. Left out: translations, the other spellings of the same data
+(XML, flat and "legacy" files, CycloneDX) and superseded versions.
+
+License: CC BY-SA 4.0, OWASP Foundation.
 """
 
 from __future__ import annotations
 
-import os
+import re
+from dataclasses import replace
 from pathlib import Path
 from typing import TYPE_CHECKING, Optional
 
-import requests
+from regretriever.catalog import DocumentEntry
+
+from .base import DownloadResult, FetchError, fetch_text
+from .pages import Listing, run_page_capture
 
 if TYPE_CHECKING:
     from regretriever.state import StateFile
 
-from .base import (
-    REQUEST_TIMEOUT,
-    USER_AGENT,
-    DownloadResult,
-    download_file,
+CATALOG_KEY = "owasp-asvs"
+README = "https://raw.githubusercontent.com/OWASP/ASVS/master/README.md"
+REPO = "https://github.com/OWASP/ASVS"
+STEM = "OWASP_Application_Security_Verification_Standard"
+
+# The English PDF of a version: .../raw/v5.0.0/5.0/<STEM>_5.0.0_en.pdf
+_PDF = re.compile(
+    rf"{re.escape(REPO)}/raw/v(\d+(?:\.\d+)+)/([\d.]+)/{STEM}_(\d+(?:\.\d+)+)_en\.pdf"
 )
 
-SOURCE_URL = "https://github.com/OWASP/ASVS"
-RELEASES_API_URL = "https://api.github.com/repos/OWASP/ASVS/releases/latest"
 
-# File extensions to download from the release assets.
-DOWNLOAD_EXTENSIONS = {".pdf", ".csv", ".docx"}
-
-# Date the KNOWN_DOCS list was last manually verified against the latest release.
-KNOWN_DOCS_VERIFIED = "2026-03-01"
-
-# Curated fallback — used if the GitHub API is unavailable.
-# (filename, url)
-KNOWN_DOCS: list[tuple[str, str]] = [
-    (
-        "OWASP_Application_Security_Verification_Standard_5.0.0_en.pdf",
-        "https://github.com/OWASP/ASVS/releases/download/v5.0.0/OWASP_Application_Security_Verification_Standard_5.0.0_en.pdf",
-    ),
-]
+def keep(_url: str, _text: str) -> bool:
+    """The README's links carry the version in the file name; read_listing() handles them."""
+    return False
 
 
-# ---------------------------------------------------------------------------
-# GitHub API helpers
-# ---------------------------------------------------------------------------
-
-
-def _api_headers() -> dict[str, str]:
-    headers = {"User-Agent": USER_AGENT, "Accept": "application/vnd.github+json"}
-    token = os.environ.get("GITHUB_TOKEN")
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-    return headers
-
-
-def _fetch_latest_assets() -> list[tuple[str, str]]:
-    """Return (filename, download_url) for all matching release assets.
-
-    Raises RuntimeError on API errors.
-    """
-    try:
-        resp = requests.get(RELEASES_API_URL, headers=_api_headers(), timeout=REQUEST_TIMEOUT)
-    except requests.RequestException as exc:
-        raise RuntimeError(f"GitHub API request failed: {exc}") from exc
-
-    if resp.status_code == 403:
-        raise RuntimeError(
-            "GitHub API rate-limited. "
-            "Set GITHUB_TOKEN env var to increase the unauthenticated limit."
+def current_urls(readme: str) -> dict[str, tuple[str, str]]:
+    """``{file type: (url, mirror)}`` for the newest stable version the README links."""
+    found = [m.groups() for m in _PDF.finditer(readme) if m[1] == m[3]]
+    if not found:
+        return {}
+    version, folder, _same = max(found, key=lambda f: [int(n) for n in f[0].split(".")])
+    urls = {}
+    for kind in ("pdf", "docx", "csv", "json"):
+        name = f"{STEM}_{version}_en.{kind}"
+        place = folder if kind == "pdf" else f"{folder}/docs_en"
+        urls[kind] = (
+            f"{REPO}/raw/v{version}/{place}/{name}",
+            f"{REPO}/releases/download/v{version}_release/{name}",
         )
-    if resp.status_code != 200:
-        raise RuntimeError(f"GitHub API returned {resp.status_code} for OWASP/ASVS releases")
-
-    data = resp.json()
-    return [
-        (asset["name"], asset["browser_download_url"])
-        for asset in data.get("assets", [])
-        if Path(asset["name"]).suffix.lower() in DOWNLOAD_EXTENSIONS
-    ]
+    return urls
 
 
-# ---------------------------------------------------------------------------
-# Entry point
-# ---------------------------------------------------------------------------
+def read_listing(catalog_docs: tuple[DocumentEntry, ...]) -> Listing:
+    """The current address of each file, over the catalog's last known one."""
+    problem = ""
+    urls: dict[str, tuple[str, str]] = {}
+    try:
+        urls = current_urls(fetch_text(None, README))
+    except FetchError as exc:
+        problem = f" ({exc})"
+    names = frozenset(d.filename.lower() for d in catalog_docs)
+    if not urls:
+        return Listing(
+            documents=catalog_docs,
+            names=names,
+            live=frozenset(),
+            notice=(
+                "Could not find the current stable ASVS version, so the source catalog's "
+                f"addresses were used. A newer version may exist.{problem}"
+            ),
+        )
+    documents = []
+    for doc in catalog_docs:
+        url, mirror = urls[Path(doc.filename).suffix.lstrip(".").lower()]
+        documents.append(replace(doc, url=url, mirrors=(mirror,)))
+    return Listing(documents=tuple(documents), names=names, live=names)
 
 
 def run(
@@ -95,48 +91,13 @@ def run(
     force: bool = False,
     state: Optional["StateFile"] = None,
 ) -> DownloadResult:
-    dest = output_dir / "owasp-asvs"
-    result = DownloadResult(framework="owasp-asvs")
-
-    # Discover assets via GitHub API, fall back to KNOWN_DOCS on failure.
-    docs: list[tuple[str, str]]
-    used_known = False
-    try:
-        docs = _fetch_latest_assets()
-        if not docs:
-            raise RuntimeError("No matching release assets found")
-    except RuntimeError as exc:
-        result.notices.append(
-            f"GitHub API unavailable ({exc}) — using curated fallback list "
-            f"(last verified {KNOWN_DOCS_VERIFIED})."
-        )
-        docs = KNOWN_DOCS
-        used_known = True
-
-    if dry_run:
-        for filename, _url in docs:
-            target = dest / filename
-            if not force and target.exists() and target.stat().st_size > 0:
-                result.skipped.append(filename)
-            else:
-                result.downloaded.append(filename)
-        return result
-
-    dest.mkdir(parents=True, exist_ok=True)
-    session = requests.Session()
-
-    for filename, url in docs:
-        target = dest / filename
-        ok, msg = download_file(session, url, target, force=force, state=state)
-        if msg == "skipped":
-            result.skipped.append(filename)
-        elif ok:
-            result.downloaded.append(filename)
-        else:
-            if used_known:
-                result.errors.append((filename, msg))
-            else:
-                # API asset URL failed — surface as error with the URL for reference.
-                result.errors.append((filename, f"{msg} ({url})"))
-
-    return result
+    return run_page_capture(
+        CATALOG_KEY,
+        output_dir,
+        CATALOG_KEY,
+        keep,
+        read_listing=read_listing,
+        dry_run=dry_run,
+        force=force,
+        state=state,
+    )
