@@ -16034,6 +16034,3588 @@
           "section": "CC v3.1 Release 5 (transition to 12/31/2027)"
         }
       ]
+    },
+    "nsa": {
+      "publisher": "National Security Agency",
+      "source_page": "https://www.nsa.gov/Cybersecurity/Cybersecurity-Advisories-Guidance/",
+      "discovery": "scrape",
+      "documents": [
+        {
+          "id": "nsa/immediate-actions-to-push-toward-post-quantum",
+          "title": "CSA: Immediate Actions to Push Toward Post-Quantum",
+          "filename": "Immediate-Actions-to-Push-Toward-Post-Quantum.pdf",
+          "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF#2026-12-02",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/common-access-card-cac-best-practices-for-dow-affiliates",
+          "title": "Common Access Card (CAC) Best Practices for DoW Affiliates",
+          "filename": "Common-Access-Card-CAC-Best-Practices-for-DoW-Affiliates.pdf",
+          "url": "https://media.defense.gov/2026/Nov/18/2004028337/-1/-1/0/Common%20Access%20Card%20CAC%20Best%20Practices%20for%20DoW%20Affiliates.PDF#2026-11-23",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/post-quantum-questions-to-ask-your-vendors",
+          "title": "CSI: Post-quantum questions to ask your vendors",
+          "filename": "Post-quantum-questions-to-ask-your-vendors.pdf",
+          "url": "https://media.defense.gov/2026/Nov/04/2004022835/-1/-1/0/POST_QUANTUM_QUESTIONS_TO_ASK_YOUR_VENDORS.PDF#2026-11-04",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/post-quantum-questions-to-ask-your-vendors-quick-reference-list",
+          "title": "CSI: Post-quantum questions to ask your vendors quick-reference list",
+          "filename": "Post-quantum-questions-to-ask-your-vendors-quick-reference-list.pdf",
+          "url": "https://media.defense.gov/2026/Nov/04/2004022978/-1/-1/0/POST_QUANTUM_QUESTIONS_QUICK_REFERENCE_LIST.PDF#2026-11-04",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/key-practices-for-incident-readiness-and-response-in-super-intelligence-training-and-evaluation",
+          "title": "Key Practices for Incident Readiness and Response in Super Intelligence Training and Evaluation",
+          "filename": "Key-Practices-for-Incident-Readiness-and-Response-in-Super-Intelligence-Training-and-Evaluation.pdf",
+          "url": "https://media.defense.gov/2026/Oct/16/2004015654/-1/-1/0/KEY_PRACTICES_INCIDENT_READINESS_RESPONSE_IN_SI_TRAINING_EVALUATION.PDF#2026-10-16",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/commercial-national-security-algorithm-suite-2-0-and-quantum-computing-faq",
+          "title": "CSI:Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (October 2026 Update)",
+          "filename": "Commercial-National-Security-Algorithm-Suite-2-0-and-Quantum-Computing-FAQ.pdf",
+          "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF#2026-10-13.October-2026",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/hardening-dow-critical-ot-environments-with-zt-principles",
+          "title": "CSI: Hardening DoW Critical OT Environments With ZT Principles",
+          "filename": "Hardening-DoW-Critical-OT-Environments-With-ZT-Principles.pdf",
+          "url": "https://media.defense.gov/2026/Oct/08/2004013274/-1/-1/0/CSI_Hardening_OT_with_ZT.PDF#2026-10-08",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Zero trust"
+        },
+        {
+          "id": "nsa/chinese-government-linked-cyber-threat-actors-combine-automated-and-hands-on-hacking-tools-to-steal-sensitive",
+          "title": "CSA: Chinese Government-linked Cyber Threat Actors Combine Automated and Hands-on Hacking Tools to Steal Sensitive Data",
+          "filename": "Chinese-Government-linked-Cyber-Threat-Actors-Combine-Automated-and-Hands-on-Hacking-Tools-to-Steal-Sensitive.pdf",
+          "url": "https://media.defense.gov/2026/Oct/08/2004013557/-1/-1/0/CSA_CHINESE_GOV_LINKED_ACTORS_HACKING_TOOLS.PDF#2026-10-08",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/detecting-and-mitigating-active-directory-compromises",
+          "title": "CTR: Detecting and Mitigating Active Directory Compromises (September 2026 Update)",
+          "filename": "Detecting-and-Mitigating-Active-Directory-Compromises.pdf",
+          "url": "https://media.defense.gov/2024/Sep/25/2003553985/-1/-1/0/CTR-Detecting-and-Mitigating-AD-Compromises.PDF#2026-09-15.September-2026",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/china-based-artificial-intelligence-companies-conducting-industrial-scale-distillation-campaigns-against-us",
+          "title": "CSA: China-Based Artificial Intelligence Companies Conducting Industrial-Scale Distillation Campaigns Against U.S. AI Companies",
+          "filename": "China-Based-Artificial-Intelligence-Companies-Conducting-Industrial-Scale-Distillation-Campaigns-Against-US.pdf",
+          "url": "https://media.defense.gov/2026/Sep/08/2003992823/-1/-1/0/CSA_CHINA_BASED_AI_COMPANIES_MALICIOUS_DISTILLATION_AGAINST_US.PDF#2026-09-08",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/china-linked-hacking-group-qtfy-targets-military-and-critical-infrastructure-with-malicious-distributed",
+          "title": "Joint CSA: China-Linked Hacking Group QTFY Targets Military and Critical Infrastructure with Malicious Distributed Systems",
+          "filename": "China-Linked-Hacking-Group-QTFY-Targets-Military-and-Critical-Infrastructure-with-Malicious-Distributed.pdf",
+          "url": "https://media.defense.gov/2026/Aug/26/2003986916/-1/-1/0/JCSA_CHINA_QTFY_MALICIOUS_SYSTEMS.PDF#2026-08-26",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/defending-against-an-active-threat-to-siemens-s7-series-plcs",
+          "title": "CSA: Defending Against an Active Threat to Siemens S7 Series PLCs",
+          "filename": "Defending-Against-an-Active-Threat-to-Siemens-S7-Series-PLCs.pdf",
+          "url": "https://media.defense.gov/2026/Aug/18/2003983494/-1/-1/0/CSA_Active_Threat_to_Siemens_S7_Series_PLCs.PDF#2026-08-19",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/stopransomware-gunra-ransomware",
+          "title": "Joint CSA: #StopRansomware: Gunra Ransomware",
+          "filename": "StopRansomware-Gunra-Ransomware.pdf",
+          "url": "https://media.defense.gov/2026/Aug/10/2003976697/-1/-1/0/CSA_STOPRANSOMWARE_GUNRA_RANSOMWARE.PDF#2026-08-10",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/2026-minimum-elements-for-a-software-bill-of-materials-sbom",
+          "title": "CSI: 2026 Minimum Elements for a Software Bill of Materials (SBOM)",
+          "filename": "2026-Minimum-Elements-for-a-Software-Bill-of-Materials-SBOM.pdf",
+          "url": "https://media.defense.gov/2026/Jul/29/2003971159/-1/-1/0/CSI_2026_cisa_sbom_minimum_elements_508c.PDF#2026-07-29",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/russian-state-supported-cyber-actors-conduct-phishing-campaign-targeting-users-of-zimbra-collaboration-suite",
+          "title": "Joint CSA: Russian State-Supported Cyber Actors Conduct Phishing Campaign Targeting Users of Zimbra Collaboration Suite",
+          "filename": "Russian-State-Supported-Cyber-Actors-Conduct-Phishing-Campaign-Targeting-Users-of-Zimbra-Collaboration-Suite.pdf",
+          "url": "https://media.defense.gov/2026/Jul/22/2003965244/-1/-1/0/CSA_RUSSIA_PHISHING_TARGET_ZIMBRA.PDF#2026-07-23",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/iranian-affiliated-cyber-actors-exploit-programmable-logic-controllers-across-us-critical-infrastructure",
+          "title": "Joint CSA: Iranian-Affiliated Cyber Actors Exploit Programmable Logic Controllers Across US Critical Infrastructure",
+          "filename": "Iranian-Affiliated-Cyber-Actors-Exploit-Programmable-Logic-Controllers-Across-US-Critical-Infrastructure.pdf",
+          "url": "https://media.defense.gov/2026/Apr/07/2003907538/-1/-1/0/AA-26-097A_IRANIAN_AFFILIATED_CYBER_ACTORS_EXPLOIT_PLCS_ACROSS_US.PDF#2026-07-22",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/establishing-a-coordinated-vulnerability-disclosure-program-to-work-with-security-researchers",
+          "title": "Joint CSI: Establishing a Coordinated Vulnerability Disclosure Program to Work With Security Researchers",
+          "filename": "Establishing-a-Coordinated-Vulnerability-Disclosure-Program-to-Work-With-Security-Researchers.pdf",
+          "url": "https://media.defense.gov/2026/Jul/14/2003961238/-1/-1/0/260714-D-AB123-1001.PDF#2026-07-15",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/improve-router-hygiene-to-protect-against-russian-state-sponsored-targets",
+          "title": "Joint CSA: Improve Router Hygiene To Protect Against Russian State-Sponsored Targets",
+          "filename": "Improve-Router-Hygiene-To-Protect-Against-Russian-State-Sponsored-Targets.pdf",
+          "url": "https://media.defense.gov/2026/Jul/09/2003959498/-1/-1/0/CSA_IMPROVE_ROUTER_HYGIENE.PDF#2026-07-13",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/reducing-the-risk-of-simple-network-management-protocol-snmp-abuse",
+          "title": "CSI: Reducing the Risk of Simple Network Management Protocol (SNMP) Abuse",
+          "filename": "Reducing-the-Risk-of-Simple-Network-Management-Protocol-SNMP-Abuse.pdf",
+          "url": "https://media.defense.gov/2026/Jul/09/2003959459/-1/-1/0/CSI_REDUCING_RISK_OF_SNMP_ABUSE.PDF#2026-07-09",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/cisa-and-partners-urge-hardening-automatic-tank-gauge-systems",
+          "title": "Fact Sheet: CISA and Partners Urge Hardening Automatic Tank Gauge Systems",
+          "filename": "CISA-and-Partners-Urge-Hardening-Automatic-Tank-Gauge-Systems.pdf",
+          "url": "https://media.defense.gov/2026/Jun/03/2003943334/-1/-1/0/CISA_AND_PARTNERS_URGE_HARDENING_ATG_SYSTEMS.PDF#2026-06-03",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/model-context-protocol-mcp-security-design-considerations-for-ai-driven-automation",
+          "title": "CSI: Model Context Protocol (MCP): Security Design Considerations for AI-Driven Automation",
+          "filename": "Model-Context-Protocol-MCP-Security-Design-Considerations-for-AI-Driven-Automation.pdf",
+          "url": "https://media.defense.gov/2026/Jun/02/2003943289/-1/-1/0/CSI_MCP_SECURITY.PDF#2026-05-20",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/careful-adoption-of-agentic-ai-services",
+          "title": "Careful Adoption of Agentic AI Services",
+          "filename": "Careful-Adoption-of-Agentic-AI-Services.pdf",
+          "url": "https://media.defense.gov/2026/Apr/30/2003922823/-1/-1/0/CAREFUL%20ADOPTION%20OF%20AGENTIC%20AI%20SERVICES_FINAL.PDF#2026-04-30",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/defending-against-china-nexus-covert-networks-of-compromised-devices",
+          "title": "Joint CSA: Defending Against China-Nexus Covert Networks of Compromised Devices",
+          "filename": "Defending-Against-China-Nexus-Covert-Networks-of-Compromised-Devices.pdf",
+          "url": "https://media.defense.gov/2026/Apr/22/2003916747/-1/-1/0/NCSC-ADVISORY-DEFENDING-AGAINST-CHINA-NEXUS-COVERT-NETWORKS-OF-COMPROMISED-DEVICES.PDF#2026-04-23",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/russian-gru-exploiting-vulnerable-routers-to-steal-sensitive-data",
+          "title": "Public Service Announcement: Russian GRU Exploiting Vulnerable Routers to Steal Sensitive Data",
+          "filename": "Russian-GRU-Exploiting-Vulnerable-Routers-to-Steal-Sensitive-Data.pdf",
+          "url": "https://media.defense.gov/2026/Apr/07/2003907743/-1/-1/0/I-260407-PSA.PDF#2026-04-07",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/securing-space-cyber-security-for-low-earth-orbit-satellite-communications",
+          "title": "CSI: Securing Space Cyber Security For Low Earth Orbit Satellite Communications",
+          "filename": "Securing-Space-Cyber-Security-For-Low-Earth-Orbit-Satellite-Communications.pdf",
+          "url": "https://media.defense.gov/2026/Mar/24/2003902673/-1/-1/0/SECURING%20SPACE%20CYBER%20SECURITY%20FOR%20LOW%20EARTH%20ORBIT%20SATELLITE%20COMMUNICATIONS.PDF#2026-03-24",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/ai-ml-supply-chain-risks-and-mitigations",
+          "title": "CSI: AI ML Supply Chain Risks and Mitigations",
+          "filename": "AI-ML-Supply-Chain-Risks-and-Mitigations.pdf",
+          "url": "https://media.defense.gov/2026/Mar/04/2003882809/-1/-1/0/AI_ML_SUPPLY_CHAIN_RISKS_AND_MITIGATIONS.PDF#2026-03-13",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/cisco-sd-wan-threat-hunt-guide",
+          "title": "Cisco SD-WAN Threat Hunt Guide",
+          "filename": "Cisco-SD-WAN-Threat-Hunt-Guide.pdf",
+          "url": "https://media.defense.gov/2026/Feb/25/2003880299/-1/-1/0/CISCO_SD-WAN_THREAT_HUNT_GUIDE.PDF#2026-02-25",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/exploitation-of-sd-wan-appliances",
+          "title": "CSA: Exploitation of SD-WAN Appliances",
+          "filename": "Exploitation-of-SD-WAN-Appliances.pdf",
+          "url": "https://media.defense.gov/2026/Feb/25/2003880301/-1/-1/0/CSA_Exploitation_of_SD-WAN_Appliances.PDF#2026-02-25",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/zero-trust-implementation-guideline-phase-two",
+          "title": "CTR: Zero Trust Implementation Guideline Phase Two",
+          "filename": "Zero-Trust-Implementation-Guideline-Phase-Two.pdf",
+          "url": "https://media.defense.gov/2026/Jan/30/2003868302/-1/-1/0/CTR_ZIG_PHASE_TWO.PDF#2026-01-30",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Zero trust"
+        },
+        {
+          "id": "nsa/zero-trust-implementation-guideline-phase-one",
+          "title": "CTR: Zero Trust Implementation Guideline Phase One",
+          "filename": "Zero-Trust-Implementation-Guideline-Phase-One.pdf",
+          "url": "https://media.defense.gov/2026/Jan/30/2003868308/-1/-1/0/CTR_ZIG_PHASE_ONE.PDF#2026-01-30",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Zero trust"
+        },
+        {
+          "id": "nsa/zero-trust-implementation-guideline-primer",
+          "title": "CTR: Zero Trust Implementation Guideline Primer",
+          "filename": "Zero-Trust-Implementation-Guideline-Primer.pdf",
+          "url": "https://media.defense.gov/2026/Jan/08/2003852320/-1/-1/0/CTR_ZERO_TRUST_IMPLEMENTATION_GUIDELINE_PRIMER.PDF#2026-01-14",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Zero trust"
+        },
+        {
+          "id": "nsa/zero-trust-implementation-guideline-discovery-phase",
+          "title": "CTR: Zero Trust Implementation Guideline Discovery Phase",
+          "filename": "Zero-Trust-Implementation-Guideline-Discovery-Phase.pdf",
+          "url": "https://media.defense.gov/2026/Jan/08/2003852321/-1/-1/0/CTR_ZIG_DISCOVERY_PHASE.PDF#2026-01-14",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Zero trust"
+        },
+        {
+          "id": "nsa/malware-analysis-report-brickstorm-backdoor",
+          "title": "Technical Report: Malware Analysis Report: BRICKSTORM Backdoor",
+          "filename": "Malware-Analysis-Report-BRICKSTORM-Backdoor.pdf",
+          "url": "https://media.defense.gov/2025/Dec/04/2003834878/-1/-1/0/malware-analysis-report-brickstorm-backdoor.PDF#2025-12-19",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/guidance-for-managing-uefi-secure-boot",
+          "title": "CSI: Guidance for Managing UEFI Secure Boot",
+          "filename": "Guidance-for-Managing-UEFI-Secure-Boot.pdf",
+          "url": "https://media.defense.gov/2025/Dec/11/2003841096/-1/-1/0/CSI_UEFI_SECURE_BOOT.PDF#2025-12-11",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/pro-russia-hacktivists-conduct-opportunistic-attacks-against-us-and-global-critical-infrastructure",
+          "title": "Pro-Russia Hacktivists Conduct Opportunistic Attacks Against US and Global Critical Infrastructure",
+          "filename": "Pro-Russia-Hacktivists-Conduct-Opportunistic-Attacks-Against-US-and-Global-Critical-Infrastructure.pdf",
+          "url": "https://media.defense.gov/2025/Dec/09/2003840175/-1/-1/0/Joint_CSA_Pro-Russia_Hacktivists_Conduct_Attacks_against_Critical_Infrastructure.PDF#2025-12-09",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/principles-for-the-secure-integration-of-artificial-intelligence-in-operational-technology",
+          "title": "CSI: Principles for the Secure Integration of Artificial Intelligence in Operational Technology",
+          "filename": "Principles-for-the-Secure-Integration-of-Artificial-Intelligence-in-Operational-Technology.pdf",
+          "url": "https://media.defense.gov/2025/Dec/03/2003834257/-1/-1/0/JOINT_GUIDANCE_PRINCIPLES_FOR_THE_SECURE_INTEGRATION_OF_AI_IN_OT.PDF#2025-12-03",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/bulletproof-defense-mitigating-risks-from-bulletproof-hosting-providers",
+          "title": "CSI: Bulletproof Defense: Mitigating Risks from Bulletproof Hosting Providers",
+          "filename": "Bulletproof-Defense-Mitigating-Risks-from-Bulletproof-Hosting-Providers.pdf",
+          "url": "https://media.defense.gov/2025/Nov/19/2003826020/-1/-1/0/CSI_BULLETPROOF_DEFENSE_MITIGATING_RISKS_FROM_BULLETPROOF_HOSTING_PROVIDERS.PDF#2025-11-19",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/microsoft-exchange-server-security-best-practices",
+          "title": "Joint CSI: Microsoft Exchange Server Security Best Practices",
+          "filename": "Microsoft-Exchange-Server-Security-Best-Practices.pdf",
+          "url": "https://media.defense.gov/2025/Nov/03/2003818714/-1/-1/0/CSI_MICROSOFT_EXCHANGE_SERVER_SECURITY_BEST_PRACTICES.PDF#2025-10-30",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/joint-guidance-a-shared-vision-of-software-bill-of-materials-for-cybersecurity",
+          "title": "Joint Guidance: A Shared Vision of Software Bill Of Materials For Cybersecurity",
+          "filename": "Joint-Guidance-A-Shared-Vision-of-Software-Bill-Of-Materials-For-Cybersecurity.pdf",
+          "url": "https://media.defense.gov/2025/Sep/03/2003791481/-1/-1/0/JOINT-GUIDANCE-A-SHARED-VISION-OF-SOFTWARE-BILL-OF-MATERIALS-FOR-CYBERSECURITY.PDF#2025-09-03",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/countering-china-state-actors-compromise-of-networks",
+          "title": "CSA: Countering China State Actors Compromise of Networks",
+          "filename": "Countering-China-State-Actors-Compromise-of-Networks.pdf",
+          "url": "https://media.defense.gov/2025/Aug/22/2003786665/-1/-1/0/CSA_COUNTERING_CHINA_STATE_ACTORS_COMPROMISE_OF_NETWORKS.PDF#2025-08-27",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/ctr-joint-guide-foundations-for-ot-cybersecurity-asset-inventory-guidance-for-owners-and-operators",
+          "title": "CTR Joint Guide Foundations for OT Cybersecurity Asset Inventory Guidance for Owners and Operators",
+          "filename": "CTR-Joint-Guide-Foundations-for-OT-Cybersecurity-Asset-Inventory-Guidance-for-Owners-and-Operators.pdf",
+          "url": "https://media.defense.gov/2025/Aug/13/2003779777/-1/-1/0/JOINT-GUIDE-FOUNDATIONS-FOR-OT-CYBERSECURITY-ASSET-INVENTORY-GUIDANCE.PDF#2025-08-13",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/iranian-cyber-actors-may-target-vulnerable-us-networks-and-entities-of-interest",
+          "title": "Iranian Cyber Actors May Target Vulnerable U.S. Networks and Entities of Interest",
+          "filename": "Iranian-Cyber-Actors-May-Target-Vulnerable-US-Networks-and-Entities-of-Interest.pdf",
+          "url": "https://media.defense.gov/2025/Jun/30/2003745375/-1/-1/0/JOINT-FACT-SHEET-IRANIAN-CYBER-ACTORS-MAY-TARGET-VULNERABLE-US-NETWORKS-AND-ENTITIES-OF-INTEREST-508C.PDF#2025-06-30",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/memory-safe-languages-reducing-vulnerabilities-in-modern-software-development",
+          "title": "CSI: Memory Safe Languages: Reducing Vulnerabilities in Modern Software Development",
+          "filename": "Memory-Safe-Languages-Reducing-Vulnerabilities-in-Modern-Software-Development.pdf",
+          "url": "https://media.defense.gov/2025/Jun/23/2003742198/-1/-1/0/CSI_MEMORY_SAFE_LANGUAGES_REDUCING_VULNERABILITIES_IN_MODERN_SOFTWARE_DEVELOPMENT.PDF#2025-06-24",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/implementing-siem-and-soar-platforms-practitioners-guidance",
+          "title": "Implementing SIEM and SOAR Platforms: Practitioners Guidance",
+          "filename": "Implementing-SIEM-and-SOAR-Platforms-Practitioners-Guidance.pdf",
+          "url": "https://media.defense.gov/2025/May/27/2003722066/-1/-1/0/Implementing-SIEM-and-SOAR-platforms-Practitioner-guidance.PDF#2025-05-27",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/implementing-siem-and-soar-platforms-executive-guidance",
+          "title": "Implementing SIEM and SOAR Platforms: Executive Guidance",
+          "filename": "Implementing-SIEM-and-SOAR-Platforms-Executive-Guidance.pdf",
+          "url": "https://media.defense.gov/2025/May/27/2003722068/-1/-1/0/Implementing-SIEM-and-SOAR-platforms-Executive-guidance.PDF#2025-05-27",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/priority-logs-for-siem-ingestion-practitioner-guidance",
+          "title": "Priority Logs For SIEM Ingestion Practitioner Guidance",
+          "filename": "Priority-Logs-For-SIEM-Ingestion-Practitioner-Guidance.pdf",
+          "url": "https://media.defense.gov/2025/May/27/2003722069/-1/-1/0/Priority-logs-for-SIEM-ingestion-Practitioner-guidance.PDF#2025-05-27",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/ai-data-security-best-practices-for-securing-data-used-to-train-operate-ai-systems",
+          "title": "CSI: AI Data Security: Best Practices for Securing Data Used to Train & Operate AI Systems",
+          "filename": "AI-Data-Security-Best-Practices-for-Securing-Data-Used-to-Train-Operate-AI-Systems.pdf",
+          "url": "https://media.defense.gov/2025/May/22/2003720601/-1/-1/0/CSI_AI_DATA_SECURITY.PDF#2025-05-22",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/russian-gru-targeting-western-logistics-entities-and-technology-companies",
+          "title": "Cybersecurity Advisory (CSA): Russian GRU Targeting Western Logistics Entities and Technology Companies",
+          "filename": "Russian-GRU-Targeting-Western-Logistics-Entities-and-Technology-Companies.pdf",
+          "url": "https://media.defense.gov/2025/May/21/2003719846/-1/-1/0/CSA_Russian_GRU_Target_Logistics_v1-1.PDF#2025-05-21",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/selecting-a-protective-dns-service",
+          "title": "Info Sheet: Selecting a Protective DNS Service (June 2026 Update)",
+          "filename": "Selecting-a-Protective-DNS-Service.pdf",
+          "url": "https://media.defense.gov/2025/Mar/24/2003675043/-1/-1/0/CSI_Selecting%20a%20Protective%20DNS%20Service-v1.5.PDF#2025-04-29.June-2026",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/operational-technology-assurance-partnership-smart-controller-security-within-national-security-systems",
+          "title": "Operational Technology Assurance Partnership: Smart Controller Security within National Security Systems",
+          "filename": "Operational-Technology-Assurance-Partnership-Smart-Controller-Security-within-National-Security-Systems.pdf",
+          "url": "https://media.defense.gov/2025/Apr/22/2003695617/-1/-1/0/CTR-OTAP-Smart-Controller-Security-in-NSS.PDF#2025-04-23",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/badbazaar-and-moonshine-spyware-targeting-uyghur-taiwanese-and-tibetan-groups-and-civil-society-actors",
+          "title": "CSA: BADBAZAAR and MOONSHINE: Spyware targeting Uyghur, Taiwanese and Tibetan groups and civil society actors",
+          "filename": "BADBAZAAR-and-MOONSHINE-Spyware-targeting-Uyghur-Taiwanese-and-Tibetan-groups-and-civil-society-actors.pdf",
+          "url": "https://media.defense.gov/2025/Apr/09/2003685830/-1/-1/0/NCSC-ADVISORY-BADBAZAAR-AND-MOONSHINE-GUIDANCE.PDF#2025-04-09",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/badbazaar-and-moonshine-technical-analysis-and-mitigations",
+          "title": "CSA: BADBAZAAR and MOONSHINE: Technical analysis and mitigations",
+          "filename": "BADBAZAAR-and-MOONSHINE-Technical-analysis-and-mitigations.pdf",
+          "url": "https://media.defense.gov/2025/Apr/09/2003685832/-1/-1/0/NCSC-ADVISORY-BADBAZAAR-AND-MOONSHINE-TECHNICAL-ANALYSIS-AND-MITIGATIONS.PDF#2025-04-09",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/fast-flux-a-national-security-threat",
+          "title": "CSA: Fast Flux: A National Security Threat",
+          "filename": "Fast-Flux-A-National-Security-Threat.pdf",
+          "url": "https://media.defense.gov/2025/Apr/02/2003681172/-1/-1/0/CSA-FAST-FLUX.PDF#2025-04-03",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/security-considerations-for-edge-devices",
+          "title": "CSI: Security Considerations for Edge Devices",
+          "filename": "Security-Considerations-for-Edge-Devices.pdf",
+          "url": "https://media.defense.gov/2025/Feb/03/2003636950/-1/-1/0/SECURITY-CONSIDERATIONS-FOR-EDGE-DEVICES.PDF#2025-02-04",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/security-considerations-for-edge-devices-executive-guidance",
+          "title": "CSI: Security Considerations for Edge Devices: Executive Guidance",
+          "filename": "Security-Considerations-for-Edge-Devices-Executive-Guidance.pdf",
+          "url": "https://media.defense.gov/2025/Feb/03/2003636713/-1/-1/0/CSI_MITIGATION-STRATEGIES-FOR-EDGE-DEVICES-EXECUTIVE-GUIDANCE.PDF#2025-02-03",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/security-considerations-for-edge-devices-practitioner-guidance",
+          "title": "CSI: Security Considerations for Edge Devices: Practitioner Guidance",
+          "filename": "Security-Considerations-for-Edge-Devices-Practitioner-Guidance.pdf",
+          "url": "https://media.defense.gov/2025/Feb/03/2003636716/-1/-1/0/CSI_MITIGATION-STRATEGIES-FOR-EDGE-DEVICES-PRACTITIONER-GUIDANCE.PDF#2025-02-03",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/content-credentials-strengthening-multimedia-integrity-in-the-generative-ai-era",
+          "title": "CSI: Content Credentials: Strengthening Multimedia Integrity in the Generative AI Era",
+          "filename": "Content-Credentials-Strengthening-Multimedia-Integrity-in-the-Generative-AI-Era.pdf",
+          "url": "https://media.defense.gov/2025/Jan/29/2003634788/-1/-1/0/CSI-CONTENT-CREDENTIALS.PDF#2025-01-29",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/closing-the-software-understanding-gap",
+          "title": "CSI: Closing the Software Understanding Gap",
+          "filename": "Closing-the-Software-Understanding-Gap.pdf",
+          "url": "https://media.defense.gov/2025/Jan/16/2003629074/-1/-1/0/Joint-Guide-Closing-the-Software-Understanding-Gap.PDF#2025-01-16",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/secure-by-demand-priority-considerations-for-operational-technology-owners-and-operators-when-selecting",
+          "title": "CSI: Secure by Demand: Priority Considerations for Operational Technology Owners and Operators when Selecting Digital Products",
+          "filename": "Secure-by-Demand-Priority-Considerations-for-Operational-Technology-Owners-and-Operators-when-Selecting.pdf",
+          "url": "https://media.defense.gov/2025/Jan/13/2003626906/-1/-1/0/JOINT-GUIDE-SECURE-BY-DEMAND-PRIORITY-CONSIDERATIONS-OT-OWNERS-OPERATORS.PDF#2025-01-13",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/dod-microelectronics-field-programmable-gate-array-security-guidance",
+          "title": "CTR: DoD Microelectronics: Field Programmable Gate Array Security Guidance",
+          "filename": "DoD-Microelectronics-Field-Programmable-Gate-Array-Security-Guidance.pdf",
+          "url": "https://media.defense.gov/2025/Jan/07/2003625567/-1/-1/0/CTR_FPGA_SECURITY_GUIDANCE.PDF#2025-01-06",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/irgc-affiliated-cyber-actors-exploit-plcs-in-multiple-sectors-including-us-water-and-wastewater-systems",
+          "title": "CSA: IRGC-Affiliated Cyber Actors Exploit PLCs in Multiple Sectors, Including U.S. Water and Wastewater Systems Facilities (December 2024 update)",
+          "filename": "IRGC-Affiliated-Cyber-Actors-Exploit-PLCs-in-Multiple-Sectors-Including-US-Water-and-Wastewater-Systems.pdf",
+          "url": "https://media.defense.gov/2023/Dec/04/2003350920/-1/-1/0/CSA-IRGC-AFFILIATED-CYBER-ACTORS-EXPLOIT-PLCS-IN-MULTIPLE-SECTORS.PDF#2024-12-18.December-2024",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/enhanced-visibility-and-hardening-guidance-for-communications-infrastructure",
+          "title": "Cybersecurity Information Sheet (CSI): Enhanced Visibility and Hardening Guidance for Communications Infrastructure",
+          "filename": "Enhanced-Visibility-and-Hardening-Guidance-for-Communications-Infrastructure.pdf",
+          "url": "https://media.defense.gov/2024/Dec/03/2003596322/-1/-1/0/JOINT-GUIDANCE-ENHANCED-VISIBILITY-HARDENING-GUIDE-FOR-COMMS-INFRASTRUCTURE.PDF#2024-12-03",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/2023-top-routinely-exploited-vulnerabilities",
+          "title": "CSA: 2023 Top Routinely Exploited Vulnerabilities",
+          "filename": "2023-Top-Routinely-Exploited-Vulnerabilities.pdf",
+          "url": "https://media.defense.gov/2024/Nov/12/2003581596/-1/-1/0/CSA-2023-TOP-ROUTINELY-EXPLOITED-VULNERABILITIES.PDF#2024-11-12",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/trusted-platform-module-tpm-use-cases",
+          "title": "CSI: Trusted Platform Module (TPM) Use Cases",
+          "filename": "Trusted-Platform-Module-TPM-Use-Cases.pdf",
+          "url": "https://media.defense.gov/2024/Nov/06/2003579882/-1/-1/0/CSI-TPM-USE-CASES.PDF#2024-11-07",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/iranian-cyber-actors-brute-force-and-credential-access-activity-compromises-critical-infrastructure",
+          "title": "CSA: Iranian Cyber Actors’ Brute Force and Credential Access Activity Compromises Critical Infrastructure Organizations",
+          "filename": "Iranian-Cyber-Actors-Brute-Force-and-Credential-Access-Activity-Compromises-Critical-Infrastructure.pdf",
+          "url": "https://media.defense.gov/2024/Oct/16/2003565317/-1/-1/0/CSA-IRAN-CYBER-BRUTE-FORCE-CRITICAL-INFRASTRUCTURE-ORGS.PDF#2024-10-16",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/update-on-svr-cyber-operations-and-vulnerability-exploitation",
+          "title": "CSA: Update on SVR Cyber Operations and Vulnerability Exploitation",
+          "filename": "Update-on-SVR-Cyber-Operations-and-Vulnerability-Exploitation.pdf",
+          "url": "https://media.defense.gov/2024/Oct/09/2003562611/-1/-1/0/CSA-UPDATE-ON-SVR-CYBER-OPS.PDF#2024-10-10",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/principles-of-operational-technology-cyber-security",
+          "title": "CSI: Principles of Operational Technology Cyber Security",
+          "filename": "Principles-of-Operational-Technology-Cyber-Security.pdf",
+          "url": "https://media.defense.gov/2024/Oct/01/2003556960/-1/-1/0/PRINCIPLES_OF_OPERATIONAL_TECHNOLOGY_CYBER_SECURITY.PDF#2024-10-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/peoples-republic-of-china-linked-actors-compromise-routers-and-iot-devices-for-botnet-operations",
+          "title": "CSA: People’s Republic of China-Linked Actors Compromise Routers and IoT Devices for Botnet Operations",
+          "filename": "Peoples-Republic-of-China-Linked-Actors-Compromise-Routers-and-IoT-Devices-for-Botnet-Operations.pdf",
+          "url": "https://media.defense.gov/2024/Sep/18/2003547016/-1/-1/0/CSA-PRC-LINKED-ACTORS-BOTNET.PDF#2024-09-18",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/russian-military-cyber-actors-target-us-and-global-critical-infrastructure",
+          "title": "CSA: Russian Military Cyber Actors Target U.S. and Global Critical Infrastructure",
+          "filename": "Russian-Military-Cyber-Actors-Target-US-and-Global-Critical-Infrastructure.pdf",
+          "url": "https://media.defense.gov/2024/Sep/05/2003537870/-1/-1/0/CSA-Russian-Military-Cyber-Target-US-Global-CI.PDF#2024-09-05",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/protecting-vsat-communications",
+          "title": "CSA: Protecting VSAT Communications (August 2024 Update)",
+          "filename": "Protecting-VSAT-Communications.pdf",
+          "url": "https://media.defense.gov/2022/May/10/2002993519/-1/-1/0/CSA_PROTECTING_VSAT_COMMUNICATIONS_05102022.PDF#2024-08-26.August-2024",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/best-practices-for-event-logging-and-threat-detection",
+          "title": "CSI: Best Practices for Event Logging and Threat Detection",
+          "filename": "Best-Practices-for-Event-Logging-and-Threat-Detection.pdf",
+          "url": "https://media.defense.gov/2024/Aug/21/2003530453/-1/-1/0/JOINT-CSI-BEST-PRACTICES-EVENT-LOGGING-THREAT-DETECTION.PDF#2024-08-21",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/recommendations-for-increasing-us-participation-leadership-in-standards-development",
+          "title": "ESF: Recommendations for Increasing U.S. Participation & Leadership in Standards Development",
+          "filename": "Recommendations-for-Increasing-US-Participation-Leadership-in-Standards-Development.pdf",
+          "url": "https://media.defense.gov/2024/Jul/30/2003514270/-1/-1/0/ESF_ISG_PAPER.PDF#2024-07-30",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/north-korea-cyber-group-conducts-global-espionage-campaign-to-advance-regimes-military-and-nuclear-programs",
+          "title": "CSA: North Korea Cyber Group Conducts Global Espionage Campaign to Advance Regime’s Military and Nuclear Programs",
+          "filename": "North-Korea-Cyber-Group-Conducts-Global-Espionage-Campaign-to-Advance-Regimes-Military-and-Nuclear-Programs.pdf",
+          "url": "https://media.defense.gov/2024/Jul/25/2003510137/-1/-1/0/Joint-CSA-North-Korea-Cyber-Espionage-Advance-Military-Nuclear-Programs.PDF#2024-07-25",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/advancing-zero-trust-maturity-throughout-the-automation-and-orchestration-pillar",
+          "title": "CSI: Advancing Zero Trust Maturity Throughout the Automation and Orchestration Pillar",
+          "filename": "Advancing-Zero-Trust-Maturity-Throughout-the-Automation-and-Orchestration-Pillar.pdf",
+          "url": "https://media.defense.gov/2024/Jul/10/2003500250/-1/-1/0/CSI-ZT-AUTOMATION-ORCHESTRATION-PILLAR.PDF#2024-07-10",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Zero trust"
+        },
+        {
+          "id": "nsa/prc-mss-tradecraft-in-action",
+          "title": "CSA: PRC MSS Tradecraft in Action",
+          "filename": "PRC-MSS-Tradecraft-in-Action.pdf",
+          "url": "https://media.defense.gov/2024/Jul/08/2003499023/-1/-1/0/CSA_PRC_MSS_TRADECRAFT_IN_ACTION.PDF#2024-07-08",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/advancing-zero-trust-maturity-throughout-the-visibility-and-analytics-pillar",
+          "title": "CSI: Advancing Zero Trust Maturity Throughout the Visibility and Analytics Pillar",
+          "filename": "Advancing-Zero-Trust-Maturity-Throughout-the-Visibility-and-Analytics-Pillar.pdf",
+          "url": "https://media.defense.gov/2024/May/30/2003475230/-1/-1/0/CSI-VISIBILITY-AND-ANALYTICS-PILLAR.PDF#2024-05-30",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Zero trust"
+        },
+        {
+          "id": "nsa/advancing-zero-trust-maturity-throughout-the-application-and-workload-pillar",
+          "title": "CSI: Advancing Zero Trust Maturity Throughout the Application and Workload Pillar",
+          "filename": "Advancing-Zero-Trust-Maturity-Throughout-the-Application-and-Workload-Pillar.pdf",
+          "url": "https://media.defense.gov/2024/May/22/2003470825/-1/-1/0/CSI-APPLICATION-AND-WORKLOAD-PILLAR.PDF#2024-05-22",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Zero trust"
+        },
+        {
+          "id": "nsa/dod-microelectronics-field-programmable-gate-array-best-practices-threat-catalog",
+          "title": "CTR: DoD Microelectronics: Field Programmable Gate Array Best Practices – Threat Catalog (May 2024 Update)",
+          "filename": "DoD-Microelectronics-Field-Programmable-Gate-Array-Best-Practices-Threat-Catalog.pdf",
+          "url": "https://media.defense.gov/2022/Dec/08/2003127935/-1/-1/0/CTR_DOD_MICROELECTRONICS-FPGA_BEST_PRACTICES_THREAT_CATALOG.PDF#2024-05-13.May-2024",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/dod-microelectronics-field-programmable-gate-array-level-of-assurance-1-best-practices",
+          "title": "CTR: DoD Microelectronics: Field Programmable Gate Array Level of Assurance 1 Best Practices (May 2024 Update)",
+          "filename": "DoD-Microelectronics-Field-Programmable-Gate-Array-Level-of-Assurance-1-Best-Practices.pdf",
+          "url": "https://media.defense.gov/2022/Dec/08/2003127936/-1/-1/0/CTR_DOD_MICROELECTRONICS-FPGA_LOA1_BEST_PRACTICES.PDF#2024-05-13.May-2024",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/dod-microelectronics-field-programmable-gate-array-overall-assurance-process",
+          "title": "CTR: DoD Microelectronics: Field Programmable Gate Array Overall Assurance Process (May 2024 Update)",
+          "filename": "DoD-Microelectronics-Field-Programmable-Gate-Array-Overall-Assurance-Process.pdf",
+          "url": "https://media.defense.gov/2022/Dec/08/2003127937/-1/-1/0/CTR_DOD_MICROELECTRONICS-FPGA_OVERALL_ASSURANCE_PROCESS.PDF#2024-05-13.May-2024",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/north-korean-actors-exploit-weak-dmarc-security-policies-to-mask-spearphishing-efforts",
+          "title": "CSA: North Korean Actors Exploit Weak DMARC Security Policies to Mask Spearphishing Efforts",
+          "filename": "North-Korean-Actors-Exploit-Weak-DMARC-Security-Policies-to-Mask-Spearphishing-Efforts.pdf",
+          "url": "https://media.defense.gov/2024/May/02/2003455483/-1/-1/0/CSA-NORTH-KOREAN-ACTORS-EXPLOIT-WEAK-DMARC.PDF#2024-05-02",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/defending-ot-operations-against-ongoing-pro-russia-hacktivist-activity",
+          "title": "Fact Sheet: Defending OT Operations Against Ongoing Pro-Russia Hacktivist Activity",
+          "filename": "Defending-OT-Operations-Against-Ongoing-Pro-Russia-Hacktivist-Activity.pdf",
+          "url": "https://media.defense.gov/2024/May/01/2003454817/-1/-1/0/DEFENDING-OT-OPERATIONS-AGAINST-ONGOING-PRO-RUSSIA-HACKTIVIST-ACTIVITY.PDF#2024-05-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/deploying-ai-systems-securely",
+          "title": "CSI: Deploying AI Systems Securely",
+          "filename": "Deploying-AI-Systems-Securely.pdf",
+          "url": "https://media.defense.gov/2024/Apr/15/2003439257/-1/-1/0/CSI-DEPLOYING-AI-SYSTEMS-SECURELY.PDF#2024-04-15",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/advancing-zero-trust-maturity-throughout-the-data-pillar",
+          "title": "CSI: Advancing Zero Trust Maturity Throughout the Data Pillar",
+          "filename": "Advancing-Zero-Trust-Maturity-Throughout-the-Data-Pillar.pdf",
+          "url": "https://media.defense.gov/2024/Apr/09/2003434442/-1/-1/0/CSI_DATA_PILLAR_ZT.PDF#2024-04-09",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Zero trust"
+        },
+        {
+          "id": "nsa/prc-state-sponsored-cyber-activity-actions-for-critical-infrastructure-leaders",
+          "title": "PRC State-Sponsored Cyber Activity: Actions for Critical Infrastructure Leaders",
+          "filename": "PRC-State-Sponsored-Cyber-Activity-Actions-for-Critical-Infrastructure-Leaders.pdf",
+          "url": "https://media.defense.gov/2024/Mar/19/2003416053/-1/-1/0/FACT-SHEET-FOR-LEADERS-PRC-STATE-SPONSORED-CYBER-ACTIVITY.PDF#2024-03-19",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/enforce-secure-automated-deployment-practices-through-infrastructure-as-code",
+          "title": "CSI: Enforce Secure Automated Deployment Practices through Infrastructure as Code",
+          "filename": "Enforce-Secure-Automated-Deployment-Practices-through-Infrastructure-as-Code.pdf",
+          "url": "https://media.defense.gov/2024/Mar/07/2003407857/-1/-1/0/CSI-CloudTop10-Infrastructure-as-Code.PDF#2024-03-07",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/use-secure-cloud-key-management-practices",
+          "title": "CSI: Use Secure Cloud Key Management Practices",
+          "filename": "Use-Secure-Cloud-Key-Management-Practices.pdf",
+          "url": "https://media.defense.gov/2024/Mar/07/2003407858/-1/-1/0/CSI-CloudTop10-Key-Management.PDF#2024-03-07",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/mitigate-risks-from-managed-service-providers-in-cloud-environments",
+          "title": "CSI: Mitigate Risks from Managed Service Providers in Cloud Environments",
+          "filename": "Mitigate-Risks-from-Managed-Service-Providers-in-Cloud-Environments.pdf",
+          "url": "https://media.defense.gov/2024/Mar/07/2003407859/-1/-1/0/CSI-CloudTop10-Managed-Service-Providers.PDF#2024-03-07",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/nsas-top-ten-cloud-security-mitigation-strategies",
+          "title": "CSI: NSA’s Top Ten Cloud Security Mitigation Strategies",
+          "filename": "NSAs-Top-Ten-Cloud-Security-Mitigation-Strategies.pdf",
+          "url": "https://media.defense.gov/2024/Mar/07/2003407860/-1/-1/0/CSI-CloudTop10-Mitigation-Strategies.PDF#2024-03-07",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/implement-network-segmentation-and-encryption-in-cloud-environments",
+          "title": "CSI: Implement Network Segmentation and Encryption in Cloud Environments",
+          "filename": "Implement-Network-Segmentation-and-Encryption-in-Cloud-Environments.pdf",
+          "url": "https://media.defense.gov/2024/Mar/07/2003407861/-1/-1/0/CSI-CloudTop10-Network-Segmentation.PDF#2024-03-07",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/secure-data-in-the-cloud",
+          "title": "CSI: Secure Data in the Cloud",
+          "filename": "Secure-Data-in-the-Cloud.pdf",
+          "url": "https://media.defense.gov/2024/Mar/07/2003407862/-1/-1/0/CSI-CloudTop10-Secure-Data.PDF#2024-03-07",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/uphold-the-cloud-shared-responsibility-model",
+          "title": "CSI: Uphold the Cloud Shared Responsibility Model",
+          "filename": "Uphold-the-Cloud-Shared-Responsibility-Model.pdf",
+          "url": "https://media.defense.gov/2024/Mar/07/2003407863/-1/-1/0/CSI-CloudTop10-Shared-Responsibility-Model.PDF#2024-03-07",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/manage-cloud-logs-for-effective-threat-hunting",
+          "title": "CSI: Manage Cloud Logs for Effective Threat Hunting",
+          "filename": "Manage-Cloud-Logs-for-Effective-Threat-Hunting.pdf",
+          "url": "https://media.defense.gov/2024/Mar/07/2003407864/-1/-1/0/CSI_CloudTop10-Logs-for-Effective-Threat-Hunting.PDF#2024-03-07",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/account-for-complexities-introduced-by-hybrid-cloud-and-multi-cloud-environments",
+          "title": "CSI: Account for Complexities Introduced by Hybrid Cloud and Multi-Cloud Environments",
+          "filename": "Account-for-Complexities-Introduced-by-Hybrid-Cloud-and-Multi-Cloud-Environments.pdf",
+          "url": "https://media.defense.gov/2024/Mar/07/2003407865/-1/-1/0/CSI-CloudTop10-Hybrid-Multi-Cloud.PDF#2024-03-07",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/use-secure-cloud-identity-and-access-management-practices",
+          "title": "CSI: Use Secure Cloud Identity and Access Management Practices",
+          "filename": "Use-Secure-Cloud-Identity-and-Access-Management-Practices.pdf",
+          "url": "https://media.defense.gov/2024/Mar/07/2003407866/-1/-1/0/CSI-CloudTop10-Identity-Access-Management.PDF#2024-03-07",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/advancing-zero-trust-maturity-throughout-the-network-and-environment-pillar",
+          "title": "CSI: Advancing Zero Trust Maturity Throughout the Network and Environment Pillar",
+          "filename": "Advancing-Zero-Trust-Maturity-Throughout-the-Network-and-Environment-Pillar.pdf",
+          "url": "https://media.defense.gov/2024/Mar/05/2003405462/-1/-1/0/CSI-ZERO-TRUST-NETWORK-ENVIRONMENT-PILLAR.PDF#2024-03-05",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Zero trust"
+        },
+        {
+          "id": "nsa/russian-cyber-actors-use-compromised-routers-to-facilitate-cyber-operations",
+          "title": "CSA: Russian Cyber Actors Use Compromised Routers to Facilitate Cyber Operations",
+          "filename": "Russian-Cyber-Actors-Use-Compromised-Routers-to-Facilitate-Cyber-Operations.pdf",
+          "url": "https://media.defense.gov/2024/Feb/27/2003400753/-1/-1/0/CSA-Russian-Actors-Use-Routers-Facilitate-Cyber_Operations.PDF#2024-02-27",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/svr-adapt-tactics-for-initial-cloud-access",
+          "title": "CSA: SVR Adapt Tactics for Initial Cloud Access",
+          "filename": "SVR-Adapt-Tactics-for-Initial-Cloud-Access.pdf",
+          "url": "https://media.defense.gov/2024/Feb/26/2003399756/-1/-1/0/CSA-SVR-ADAPT-TACTICS-FOR-INITIAL-CLOUD-ACCESS.PDF#2024-02-26",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/prc-state-sponsored-actors-compromise-and-maintain-persistent-access-to-us-critical-infrastructure",
+          "title": "CSA: PRC State-Sponsored Actors Compromise and Maintain Persistent Access to U.S. Critical Infrastructure",
+          "filename": "PRC-State-Sponsored-Actors-Compromise-and-Maintain-Persistent-Access-to-US-Critical-Infrastructure.pdf",
+          "url": "https://media.defense.gov/2024/Feb/07/2003389935/-1/-1/0/CSA-PRC-Compromise-US-Critical-Infrastructure.PDF#2024-02-07",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/joint-guidance-identifying-and-mitigating-living-off-the-land-techniques",
+          "title": "CTR: Joint Guidance: Identifying and Mitigating Living Off the Land Techniques",
+          "filename": "Joint-Guidance-Identifying-and-Mitigating-Living-Off-the-Land-Techniques.pdf",
+          "url": "https://media.defense.gov/2024/Feb/07/2003389936/-1/-1/0/JOINT-GUIDANCE-IDENTIFYING-AND-MITIGATING-LOTL.PDF#2024-02-07",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/engaging-with-artificial-intelligence",
+          "title": "CSI: Engaging with Artificial Intelligence",
+          "filename": "Engaging-with-Artificial-Intelligence.pdf",
+          "url": "https://media.defense.gov/2024/Jan/23/2003380135/-1/-1/0/CSI-ENGAGING-WITH-ARTIFICIAL-INTELLIGENCE.PDF#2024-01-23",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/recommendations-for-software-bill-of-materials-sbom-management",
+          "title": "CSI: Recommendations for Software Bill of Materials (SBOM) Management (Jan 2024 Update)",
+          "filename": "Recommendations-for-Software-Bill-of-Materials-SBOM-Management.pdf",
+          "url": "https://media.defense.gov/2023/Dec/14/2003359097/-1/-1/0/CSI-SCRM-SBOM-Management-v1.1.PDF#2024-01-04.Jan-2024",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/russian-foreign-intelligence-service-svr-exploiting-jetbrains-teamcity-cve-globally",
+          "title": "CSA: Russian Foreign Intelligence Service (SVR) Exploiting JetBrains TeamCity CVE Globally",
+          "filename": "Russian-Foreign-Intelligence-Service-SVR-Exploiting-JetBrains-TeamCity-CVE-Globally.pdf",
+          "url": "https://media.defense.gov/2023/Dec/13/2003358237/-1/-1/0/JCSA-SVR-EXPLOIT-JETBRAINS-TEAMCITY-CVE.PDF#2023-12-13",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/managing-risk-from-software-defined-networking-controllers",
+          "title": "CSI: Managing Risk from Software Defined Networking Controllers",
+          "filename": "Managing-Risk-from-Software-Defined-Networking-Controllers.pdf",
+          "url": "https://media.defense.gov/2023/Dec/12/2003357491/-1/-1/0/CSI_MANAGING_RISK_FROM_SDN_CONTROLLERS.PDF#2023-12-12",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/securing-the-software-supply-chain-recommended-practices-for-managing-open-source-software-and-software-bill",
+          "title": "ESF: Securing the Software Supply Chain: Recommended Practices for Managing Open Source Software and Software Bill of Materials",
+          "filename": "Securing-the-Software-Supply-Chain-Recommended-Practices-for-Managing-Open-Source-Software-and-Software-Bill.pdf",
+          "url": "https://media.defense.gov/2023/Dec/11/2003355557/-1/-1/0/ESF_SECURING_THE_SOFTWARE_SUPPLY_CHAIN%20RECOMMENDED%20PRACTICES%20FOR%20MANAGING%20OPEN%20SOURCE%20SOFTWARE%20AND%20SOFTWARE%20BILL%20OF%20MATERIALS.PDF#2023-12-11",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/russian-fsb-cyber-actor-star-blizzard-continues-worldwide-spear-phishing-campaigns",
+          "title": "CSA: Russian FSB cyber actor Star Blizzard continues worldwide spear-phishing campaigns",
+          "filename": "Russian-FSB-cyber-actor-Star-Blizzard-continues-worldwide-spear-phishing-campaigns.pdf",
+          "url": "https://media.defense.gov/2023/Dec/07/2003353251/-1/-1/0/ADVISORY-RUSSIAN-FSB-CYBER-ACTOR-STAR-BLIZZARD-CONTINUES-WORLDWIDE-SPEAR-SPHISHING-CAMPAIGNS.PDF#2023-12-07",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/the-case-for-memory-safe-roadmaps",
+          "title": "CSI: The Case for Memory Safe Roadmaps",
+          "filename": "The-Case-for-Memory-Safe-Roadmaps.pdf",
+          "url": "https://media.defense.gov/2023/Dec/06/2003352724/-1/-1/0/THE-CASE-FOR-MEMORY-SAFE-ROADMAPS-TLP-CLEAR.PDF#2023-12-06",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/dod-microelectronics-nsa-evaluation-of-commercially-available-embedded-fpgas",
+          "title": "CTR: DoD Microelectronics: NSA Evaluation of Commercially Available Embedded FPGAs",
+          "filename": "DoD-Microelectronics-NSA-Evaluation-of-Commercially-Available-Embedded-FPGAs.pdf",
+          "url": "https://media.defense.gov/2023/Oct/26/2003328220/-1/-1/0/CTR-Commercial-eFPGA-Evaluation-Report-v1.1.PDF#2023-12-04",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/guidelines-for-secure-ai-system-development",
+          "title": "Guidelines for Secure AI System Development",
+          "filename": "Guidelines-for-Secure-AI-System-Development.pdf",
+          "url": "https://media.defense.gov/2023/Nov/27/2003346994/-1/-1/0/GUIDELINES-FOR-SECURE-AI-SYSTEM-DEVELOPMENT.PDF#2023-11-27",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/securing-the-software-supply-chain-recommended-practices-for-software-bill-of-materials-consumption",
+          "title": "ESF: Securing the Software Supply Chain: Recommended Practices for Software Bill of Materials Consumption",
+          "filename": "Securing-the-Software-Supply-Chain-Recommended-Practices-for-Software-Bill-of-Materials-Consumption.pdf",
+          "url": "https://media.defense.gov/2023/Nov/09/2003338086/-1/-1/0/SECURING%20THE%20SOFTWARE%20SUPPLY%20CHAIN%20RECOMMENDED%20PRACTICES%20FOR%20SOFTWARE%20BILL%20OF%20MATERIALS%20CONSUMPTION.PDF#2023-11-09",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/stopransomware-guide",
+          "title": "CSI: #StopRansomware Guide",
+          "filename": "StopRansomware-Guide.pdf",
+          "url": "https://media.defense.gov/2023/May/23/2003227891/-1/-1/0/CSI-StopRansomware-Guide.PDF#2023-10-19",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/advancing-zero-trust-maturity-throughout-the-device-pillar",
+          "title": "CSI: Advancing Zero Trust Maturity Throughout the Device Pillar",
+          "filename": "Advancing-Zero-Trust-Maturity-Throughout-the-Device-Pillar.pdf",
+          "url": "https://media.defense.gov/2023/Oct/19/2003323562/-1/-1/0/CSI-DEVICE-PILLAR-ZERO-TRUST.PDF#2023-10-19",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Zero trust"
+        },
+        {
+          "id": "nsa/phishing-guidance-stopping-the-attack-cycle-at-phase-one",
+          "title": "CSI: Phishing Guidance: Stopping the Attack Cycle at Phase One",
+          "filename": "Phishing-Guidance-Stopping-the-Attack-Cycle-at-Phase-One.pdf",
+          "url": "https://media.defense.gov/2023/Oct/18/2003322402/-1/-1/0/CSI-PHISHING-GUIDANCE.PDF#2023-10-18",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/shifting-the-balance-of-cybersecurity-risk-principles-and-approaches-for-security-by-design-software",
+          "title": "Shifting the Balance of Cybersecurity Risk: Principles and Approaches for Security by Design Software",
+          "filename": "Shifting-the-Balance-of-Cybersecurity-Risk-Principles-and-Approaches-for-Security-by-Design-Software.pdf",
+          "url": "https://media.defense.gov/2023/Apr/13/2003198917/-1/-1/0/Shifting-the-Balance-of-Cybersecurity-Risk-Principles-and-Approaches-for-Secure-by-Design-Software.PDF#2023-10-16",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/improving-security-of-open-source-software-in-operational-technology-and-industrial-control",
+          "title": "CSI: Improving Security of Open Source Software in Operational Technology and Industrial Control",
+          "filename": "Improving-Security-of-Open-Source-Software-in-Operational-Technology-and-Industrial-Control.pdf",
+          "url": "https://media.defense.gov/2023/Oct/10/2003316369/-1/-1/0/CSI-IMPROVING-OSS-IN-OT-ICS.PDF#2023-10-10",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/dod-microelectronics-field-programmable-gate-array-level-of-assurance-quick-start-guide",
+          "title": "CTR: DoD Microelectronics: Field Programmable Gate Array Level of Assurance Quick Start Guide",
+          "filename": "DoD-Microelectronics-Field-Programmable-Gate-Array-Level-of-Assurance-Quick-Start-Guide.pdf",
+          "url": "https://media.defense.gov/2023/Oct/06/2003315336/-1/-1/0/CTR_DOD_MICROELECTRONICS-FPGA_LOA_QUICK_START_GUIDE.PDF#2023-10-06",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/nsa-and-cisa-red-and-blue-teams-share-top-ten-cybersecurity-misconfigurations",
+          "title": "Joint CSA: NSA and CISA Red and Blue Teams Share Top Ten Cybersecurity Misconfigurations",
+          "filename": "NSA-and-CISA-Red-and-Blue-Teams-Share-Top-Ten-Cybersecurity-Misconfigurations.pdf",
+          "url": "https://media.defense.gov/2023/Oct/05/2003314578/-1/-1/0/JOINT_CSA_TOP_TEN_MISCONFIGURATIONS_TLP-CLEAR.PDF#2023-10-05",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/identity-and-access-management-developer-and-vendor-challenges",
+          "title": "ESF: Identity and Access Management: Developer and Vendor Challenges",
+          "filename": "Identity-and-Access-Management-Developer-and-Vendor-Challenges.pdf",
+          "url": "https://media.defense.gov/2023/Oct/04/2003313510/-1/-1/0/ESF%20CTR%20IAM%20MFA%20SSO%20CHALLENGES.PDF#2023-10-04",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/procurement-and-acceptance-testing-guide-for-servers-laptops-and-desktop-computers",
+          "title": "CSI: Procurement and Acceptance Testing Guide for Servers, Laptops, and Desktop Computers",
+          "filename": "Procurement-and-Acceptance-Testing-Guide-for-Servers-Laptops-and-Desktop-Computers.pdf",
+          "url": "https://media.defense.gov/2023/Sep/28/2003310132/-1/-1/0/CSI_PROCUREMENT_ACCEPTANCE_TESTING_GUIDE.PDF#2023-09-28",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/peoples-republic-of-china-linked-cyber-actors-hide-in-router-firmware",
+          "title": "CSA: People's Republic of China-Linked Cyber Actors Hide in Router Firmware",
+          "filename": "Peoples-Republic-of-China-Linked-Cyber-Actors-Hide-in-Router-Firmware.pdf",
+          "url": "https://media.defense.gov/2023/Sep/27/2003309107/-1/-1/0/CSA_BLACKTECH_HIDE_IN_ROUTERS_TLP-CLEAR.PDF#2023-09-27",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/contextualizing-deepfake-threats-to-organizations",
+          "title": "CSI: Contextualizing Deepfake Threats to Organizations",
+          "filename": "Contextualizing-Deepfake-Threats-to-Organizations.pdf",
+          "url": "https://media.defense.gov/2023/Sep/12/2003298925/-1/-1/0/CSI-DEEPFAKE-THREATS.PDF#2023-09-12",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/infamous-chisel-malware-analysis-report",
+          "title": "CSA: Infamous Chisel Malware Analysis Report",
+          "filename": "Infamous-Chisel-Malware-Analysis-Report.pdf",
+          "url": "https://media.defense.gov/2023/Aug/31/2003292099/-1/-1/0/INFAMOUS_CHISEL_20230831.PDF#2023-08-31",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/quantum-readiness-migration-to-post-quantum-cryptography",
+          "title": "CSI: Quantum-Readiness: Migration to Post-Quantum Cryptography",
+          "filename": "Quantum-Readiness-Migration-to-Post-Quantum-Cryptography.pdf",
+          "url": "https://media.defense.gov/2023/Aug/21/2003284212/-1/-1/0/CSI-QUANTUM-READINESS.PDF#2023-08-21",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/2022-top-routinely-exploited-vulnerabilities",
+          "title": "CSA: 2022 Top Routinely Exploited Vulnerabilities",
+          "filename": "2022-Top-Routinely-Exploited-Vulnerabilities.pdf",
+          "url": "https://media.defense.gov/2023/Aug/03/2003273618/-1/-1/0/JOINT-CSA-2022-TOP-ROUTINELY-EXPLOITED-VULNERABILITIES.PDF#2023-08-03",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/cisco-firepower-hardening-guide",
+          "title": "CTR: Cisco Firepower Hardening Guide",
+          "filename": "Cisco-Firepower-Hardening-Guide.pdf",
+          "url": "https://media.defense.gov/2023/Aug/02/2003272858/-1/-1/0/CTR_CISCO_FIREPOWER_HARDENING_GUIDE.PDF#2023-08-02",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/preventing-web-application-access-control-abuse",
+          "title": "CSA: Preventing Web Application Access Control Abuse",
+          "filename": "Preventing-Web-Application-Access-Control-Abuse.pdf",
+          "url": "https://media.defense.gov/2023/Jul/27/2003269443/-1/-1/0/JOINT-CSA-PREVENTING-WEB-APPLICATION-ACCESS-CONTROL-ABUSE.PDF#2023-07-27",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/5g-network-slicing-security-considerations-for-design-deployment-and-maintenance",
+          "title": "ESF: 5G Network Slicing: Security Considerations for Design, Deployment, and Maintenance",
+          "filename": "5G-Network-Slicing-Security-Considerations-for-Design-Deployment-and-Maintenance.pdf",
+          "url": "https://media.defense.gov/2023/Jul/17/2003260829/-1/-1/0/ESF%205G%20NETWORK%20SLICING-SECURITY%20CONSIDERATIONS%20FOR%20DESIGN%2C%20DEPLOYMENT%2C%20AND%20MAINTENANCE_FINAL.PDF#2023-07-17",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/dod-microelectronics-field-programmable-gate-array-level-of-assurance-3-best-practices",
+          "title": "CTR: DoD Microelectronics: Field Programmable Gate Array Level of Assurance 3 Best Practices",
+          "filename": "DoD-Microelectronics-Field-Programmable-Gate-Array-Level-of-Assurance-3-Best-Practices.pdf",
+          "url": "https://media.defense.gov/2023/Jun/29/2003250481/-1/-1/0/CTR_DOD_MICROELECTRONICS_FPGA_LOA3_BEST_PRACTICES.PDF#2023-06-29",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/dod-microelectronics-third-party-ip-review-process-for-level-of-assurance-3",
+          "title": "CTR: DoD Microelectronics: Third-Party IP Review Process for Level of Assurance 3",
+          "filename": "DoD-Microelectronics-Third-Party-IP-Review-Process-for-Level-of-Assurance-3.pdf",
+          "url": "https://media.defense.gov/2023/Jun/29/2003250482/-1/-1/0/CTR_DOD_MICROELECTRONICS-THIRD_PARTY_IP_REVIEW_PROCESS_FOR_LOA3.PDF#2023-06-29",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/defending-continuous-integration-continuous-delivery-ci-cd-environments",
+          "title": "CSI: Defending Continuous Integration/Continuous Delivery (CI/CD) Environments",
+          "filename": "Defending-Continuous-Integration-Continuous-Delivery-CI-CD-Environments.pdf",
+          "url": "https://media.defense.gov/2023/Jun/28/2003249466/-1/-1/0/CSI_DEFENDING_CI_CD_ENVIRONMENTS.PDF#2023-06-28",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/blacklotus-mitigation-guide",
+          "title": "CSI: BlackLotus Mitigation Guide",
+          "filename": "BlackLotus-Mitigation-Guide.pdf",
+          "url": "https://media.defense.gov/2023/Jun/22/2003245723/-1/-1/0/CSI_BlackLotus_Mitigation_Guide.PDF#2023-06-22",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/harden-baseboard-management-controllers",
+          "title": "CSI: Harden Baseboard Management Controllers",
+          "filename": "Harden-Baseboard-Management-Controllers.pdf",
+          "url": "https://media.defense.gov/2023/Jun/14/2003241405/-1/-1/0/CSI_HARDEN_BMCS.PDF#2023-06-14",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/guide-to-securing-remote-access-software",
+          "title": "CSI: Guide to Securing Remote Access Software",
+          "filename": "Guide-to-Securing-Remote-Access-Software.pdf",
+          "url": "https://media.defense.gov/2023/Jun/06/2003236498/-1/-1/0/CSIGuide-to-Securing-Remote-Access-Software.PDF#2023-06-06",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/north-korea-using-social-engineering-to-enable-hacking-of-think-tanks-academia-and-media",
+          "title": "CSA: North Korea Using Social Engineering to Enable Hacking of Think Tanks, Academia, and Media",
+          "filename": "North-Korea-Using-Social-Engineering-to-Enable-Hacking-of-Think-Tanks-Academia-and-Media.pdf",
+          "url": "https://media.defense.gov/2023/Jun/01/2003234055/-1/-1/0/JOINT_CSA_DPRK_SOCIAL_ENGINEERING.PDF#2023-06-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/peoples-republic-of-china-state-sponsored-cyber-actor-living-off-the-land-to-evade-detection",
+          "title": "CSA: People’s Republic of China State-Sponsored Cyber Actor Living off the Land to Evade Detection",
+          "filename": "Peoples-Republic-of-China-State-Sponsored-Cyber-Actor-Living-off-the-Land-to-Evade-Detection.pdf",
+          "url": "https://media.defense.gov/2023/May/24/2003229517/-1/-1/0/CSA_PRC_State_Sponsored_Cyber_Living_off_the_Land_v1.1.PDF#2023-05-24",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/hunting-russian-intelligence-snake-malware",
+          "title": "CSA: Hunting Russian Intelligence “Snake” Malware",
+          "filename": "Hunting-Russian-Intelligence-Snake-Malware.pdf",
+          "url": "https://media.defense.gov/2023/May/09/2003218554/-1/-1/0/JOINT_CSA_HUNTING_RU_INTEL_SNAKE_MALWARE_20230509.PDF#2023-05-09",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/software-memory-safety",
+          "title": "CSI: Software Memory Safety (April 2023 Update)",
+          "filename": "Software-Memory-Safety.pdf",
+          "url": "https://media.defense.gov/2023/Apr/27/2003210083/-1/-1/0/CSI_SOFTWARE_MEMORY_SAFETY_V1.1.PDF#2023-04-27.April-2023",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/cybersecurity-best-practices-for-smart-cities",
+          "title": "CSI: Cybersecurity Best Practices for Smart Cities",
+          "filename": "Cybersecurity-Best-Practices-for-Smart-Cities.pdf",
+          "url": "https://media.defense.gov/2023/Apr/19/2003203386/-1/-1/0/CYBERSECURITY-BEST-PRACTICES-FOR-SMART-CITIES_508C.PDF#2023-04-19",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/apt28-exploits-known-vulnerability-to-carry-out-reconnaissance-and-deploy-malware-on-cisco-routers",
+          "title": "CSA: APT28 Exploits Known Vulnerability to Carry Out Reconnaissance and Deploy Malware on Cisco Routers",
+          "filename": "APT28-Exploits-Known-Vulnerability-to-Carry-Out-Reconnaissance-and-Deploy-Malware-on-Cisco-Routers.pdf",
+          "url": "https://media.defense.gov/2023/Apr/18/2003202295/-1/-1/0/CSA_APT28_EXPLOITS_KNOWN_VULNERABILITY.PDF#2023-04-18",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/advancing-zero-trust-maturity-throughout-the-user-pillar",
+          "title": "CSI: Advancing Zero Trust Maturity throughout the User Pillar (April 2023 Update)",
+          "filename": "Advancing-Zero-Trust-Maturity-throughout-the-User-Pillar.pdf",
+          "url": "https://media.defense.gov/2023/Mar/14/2003178390/-1/-1/0/CSI_Zero_Trust_User_Pillar_v1.1.PDF#2023-04-03.April-2023",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Zero trust"
+        },
+        {
+          "id": "nsa/identity-and-access-management-recommended-best-practices-for-administrators",
+          "title": "ESF: Identity and Access Management Recommended Best Practices for Administrators",
+          "filename": "Identity-and-Access-Management-Recommended-Best-Practices-for-Administrators.pdf",
+          "url": "https://media.defense.gov/2023/Mar/21/2003183448/-1/-1/0/ESF%20IDENTITY%20AND%20ACCESS%20MANAGEMENT%20RECOMMENDED%20BEST%20PRACTICES%20FOR%20ADMINISTRATORS%20PP-23-0248_508C.PDF#2023-03-21",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/identity-and-access-management-educational-aid-talking-points",
+          "title": "ESF: Identity and Access Management Educational Aid Talking Points",
+          "filename": "Identity-and-Access-Management-Educational-Aid-Talking-Points.pdf",
+          "url": "https://media.defense.gov/2023/Mar/21/2003183449/-1/-1/0/IAM_EDUCATIONAL_AID_TALKING_POINTS_508C.PDF#2023-03-21",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/identity-and-access-management-educational-aid",
+          "title": "ESF: Identity and Access Management Educational Aid",
+          "filename": "Identity-and-Access-Management-Educational-Aid.pdf",
+          "url": "https://media.defense.gov/2023/Mar/21/2003183450/-1/-1/0/IDENTITY%20AND%20ACCESS%20MANAGEMENT%20EDUCATIONAL%20AID.PDF#2023-03-21",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/uefi-secure-boot-customization",
+          "title": "CTR: UEFI Secure Boot Customization (March 2023 Update)",
+          "filename": "UEFI-Secure-Boot-Customization.pdf",
+          "url": "https://media.defense.gov/2023/Mar/20/2003182401/-1/-1/0/CTR-UEFI-SECURE-BOOT-CUSTOMIZATION-20230317.PDF#2023-03-20.March-2023",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/dod-microelectronics-third-party-ip-review-process-for-level-of-assurance-2",
+          "title": "CTR: DoD Microelectronics: Third-Party IP Review Process for Level of Assurance 2",
+          "filename": "DoD-Microelectronics-Third-Party-IP-Review-Process-for-Level-of-Assurance-2.pdf",
+          "url": "https://media.defense.gov/2023/Feb/27/2003168052/-1/-1/0/CTR_DOD_MICROELECTRONICS_THIRD_PARTY_IP_REVIEW_PROCESS_FOR_LOA2.PDF#2023-02-27",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/dod-microelectronics-field-programmable-gate-array-level-of-assurance-2-best-practices",
+          "title": "CTR: DoD Microelectronics: Field Programmable Gate Array Level of Assurance 2 Best Practices",
+          "filename": "DoD-Microelectronics-Field-Programmable-Gate-Array-Level-of-Assurance-2-Best-Practices.pdf",
+          "url": "https://media.defense.gov/2023/Feb/27/2003168056/-1/-1/0/CTR_DOD_MICROELECTRONICS_FPGA_LOA2_BEST_PRACTICES.PDF#2023-02-27",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/best-practices-for-securing-your-home-network",
+          "title": "CSI: Best Practices for Securing Your Home Network",
+          "filename": "Best-Practices-for-Securing-Your-Home-Network.pdf",
+          "url": "https://media.defense.gov/2023/Feb/22/2003165170/-1/-1/0/CSI_BEST_PRACTICES_FOR_SECURING_YOUR_HOME_NETWORK.PDF#2023-02-22",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/ransomware-attacks-on-critical-infrastructure-fund-dprk-malicious-cyber-activities",
+          "title": "CSA: Ransomware Attacks on Critical Infrastructure Fund DPRK Malicious Cyber Activities",
+          "filename": "Ransomware-Attacks-on-Critical-Infrastructure-Fund-DPRK-Malicious-Cyber-Activities.pdf",
+          "url": "https://media.defense.gov/2023/Feb/09/2003159161/-1/-1/0/CSA_Ransomware_Attacks_on_CI_Fund_DPRK_Activities_v1.2.PDF#2023-02-09",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/protecting-against-malicious-use-of-remote-monitoring-and-management-software",
+          "title": "CSA: Protecting Against Malicious Use of Remote Monitoring and Management Software",
+          "filename": "Protecting-Against-Malicious-Use-of-Remote-Monitoring-and-Management-Software.pdf",
+          "url": "https://media.defense.gov/2023/Jan/25/2003149873/-1/-1/0/JOINT_CSA_RMM.PDF#2023-01-25",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/ipv6-security-guidance",
+          "title": "CSI: IPv6 Security Guidance",
+          "filename": "IPv6-Security-Guidance.pdf",
+          "url": "https://media.defense.gov/2023/Jan/18/2003145994/-1/-1/0/CSI_IPv6_security_guidance_.PDF#2023-01-18",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/apt5-citrix-adc-threat-hunting-guidance",
+          "title": "CSA: APT5: Citrix ADC Threat Hunting Guidance",
+          "filename": "APT5-Citrix-ADC-Threat-Hunting-Guidance.pdf",
+          "url": "https://media.defense.gov/2022/Dec/13/2003131586/-1/-1/0/CSA-APT5-CITRIXADC-V1.PDF#2022-12-13",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/potential-threats-to-5g-network-slicing",
+          "title": "ESF: Potential Threats to 5G Network Slicing",
+          "filename": "Potential-Threats-to-5G-Network-Slicing.pdf",
+          "url": "https://media.defense.gov/2022/Dec/13/2003132073/-1/-1/0/POTENTIAL%20THREATS%20TO%205G%20NETWORK%20SLICING_508C_FINAL.PDF#2022-12-13",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/dod-microelectronics-third-party-ip-review-process-for-level-of-assurance-1",
+          "title": "CTR: DoD Microelectronics: Third-Party IP Review Process for Level of Assurance 1",
+          "filename": "DoD-Microelectronics-Third-Party-IP-Review-Process-for-Level-of-Assurance-1.pdf",
+          "url": "https://media.defense.gov/2022/Dec/08/2003127959/-1/-1/0/CTR_DOD_MICROELECTRONICS-THIRD_PARTY_IP_REVIEW_PROCESS_FOR_LOA1.PDF#2022-12-08",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/securing-the-software-supply-chain-for-customers-slick-sheet",
+          "title": "ESF: Securing the Software Supply Chain for Customers Slick sheet",
+          "filename": "Securing-the-Software-Supply-Chain-for-Customers-Slick-sheet.pdf",
+          "url": "https://media.defense.gov/2022/Nov/17/2003116444/-1/-1/0/ESF_SECURING_THE_SOFTWARE_SUPPLY_CHAIN_CUSTOMER_SLICKSHEET.PDF#2022-11-17",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/securing-the-software-supply-chain-for-customers",
+          "title": "ESF: Securing the Software Supply Chain for Customers",
+          "filename": "Securing-the-Software-Supply-Chain-for-Customers.pdf",
+          "url": "https://media.defense.gov/2022/Nov/17/2003116445/-1/-1/0/ESF_SECURING_THE_SOFTWARE_SUPPLY_CHAIN_CUSTOMER.PDF#2022-11-17",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/securing-the-software-supply-chain-recommended-practices-guide-for-suppliers",
+          "title": "Securing the Software Supply Chain: Recommended Practices Guide for Suppliers",
+          "filename": "Securing-the-Software-Supply-Chain-Recommended-Practices-Guide-for-Suppliers.pdf",
+          "url": "https://media.defense.gov/2022/Oct/31/2003105368/-1/-1/0/SECURING_THE_SOFTWARE_SUPPLY_CHAIN_SUPPLIERS.PDF#2022-10-31",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/securing-the-software-supply-chain-recommended-practices-guide-for-suppliers-slicksheet",
+          "title": "ESF: Securing the Software Supply Chain: Recommended Practices Guide for Suppliers Slicksheet",
+          "filename": "Securing-the-Software-Supply-Chain-Recommended-Practices-Guide-for-Suppliers-Slicksheet.pdf",
+          "url": "https://media.defense.gov/2022/Oct/31/2003105572/-1/-1/0/ESF_SECURING_THE_SOFTWARE_SUPPLY_CHAIN_SUPPLIERS_SLICKSHEET.PDF#2022-10-31",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/top-common-vulnerabilities-and-exposures-cves-actively-exploited-by-peoples-republic-of-china-state-sponsored",
+          "title": "CSA: Top Common Vulnerabilities and Exposures (CVEs) Actively Exploited by People’s Republic of China State-Sponsored Cyber Actors (October 2022)",
+          "filename": "Top-Common-Vulnerabilities-and-Exposures-CVEs-Actively-Exploited-by-Peoples-Republic-of-China-State-Sponsored.pdf",
+          "url": "https://media.defense.gov/2022/Oct/06/2003092365/-1/-1/0/Joint_CSA_Top_CVEs_Exploited_by_PRC_cyber_actors_.PDF#2022-10-06",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/impacket-custom-exfiltration-tools-used-to-steal-sensitive-information-from-defense-industrial-base",
+          "title": "CSA: Impacket, Custom Exfiltration Tools Used to Steal Sensitive Information from Defense Industrial Base Organization",
+          "filename": "Impacket-Custom-Exfiltration-Tools-Used-to-Steal-Sensitive-Information-from-Defense-Industrial-Base.pdf",
+          "url": "https://media.defense.gov/2022/Oct/04/2003090705/-1/-1/0/CSA_impacket-and-exfiltration-tool-used-to-steal-sensitive-information-from-defense-industrial-base-organization_.PDF#2022-10-04",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/control-system-defense-know-the-opponent",
+          "title": "CSA: Control System Defense: Know the Opponent",
+          "filename": "Control-System-Defense-Know-the-Opponent.pdf",
+          "url": "https://media.defense.gov/2022/Sep/22/2003083007/-1/-1/0/CSA_ICS_Know_the_Opponent_.PDF#2022-09-22",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/iranian-islamic-revolutionary-guard-corps-affiliated-cyber-actors-exploiting-vulnerabilities-for-data",
+          "title": "CSA: Iranian Islamic Revolutionary Guard Corps-Affiliated Cyber Actors Exploiting Vulnerabilities for Data Extortion and Disc Encryption for Ransom Operations",
+          "filename": "Iranian-Islamic-Revolutionary-Guard-Corps-Affiliated-Cyber-Actors-Exploiting-Vulnerabilities-for-Data.pdf",
+          "url": "https://media.defense.gov/2022/Sep/14/2003076379/-1/-1/0/CSA_IRGC.PDF#2022-09-14",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/securing-the-software-supply-chain-for-developers",
+          "title": "Securing the Software Supply Chain for Developers",
+          "filename": "Securing-the-Software-Supply-Chain-for-Developers.pdf",
+          "url": "https://media.defense.gov/2022/Sep/01/2003068942/-1/-1/0/ESF_SECURING_THE_SOFTWARE_SUPPLY_CHAIN_DEVELOPERS.PDF#2022-09-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/kubernetes-hardening-guide",
+          "title": "Technical Report: Kubernetes Hardening Guide (August 2022 Update)",
+          "filename": "Kubernetes-Hardening-Guide.pdf",
+          "url": "https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF#2022-08-29.August-2022",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/dod-microelectronics-levels-of-assurance-definitions-and-applications",
+          "title": "CTR: DoD Microelectronics: Levels of Assurance Definitions and Applications",
+          "filename": "DoD-Microelectronics-Levels-of-Assurance-Definitions-and-Applications.pdf",
+          "url": "https://media.defense.gov/2022/Jul/14/2003034921/-1/-1/0/CTR_DOD_MICROELECTRONICS_LEVELS_OF_ASSURANCE_DEFINITIONS_AND_APPLICATIONS_20220714.PDF#2022-07-14",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/keeping-powershell-security-measures-to-use-and-embrace",
+          "title": "CSI: Keeping PowerShell: Security Measures to Use and Embrace",
+          "filename": "Keeping-PowerShell-Security-Measures-to-Use-and-Embrace.pdf",
+          "url": "https://media.defense.gov/2022/Jun/22/2003021689/-1/-1/0/CSI_KEEPING_POWERSHELL_SECURITY_MEASURES_TO_USE_AND_EMBRACE_20220622.PDF#2022-06-22",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/network-infrastructure-security-guide",
+          "title": "CTR: Network Infrastructure Security Guide (October 2023 Update)",
+          "filename": "Network-Infrastructure-Security-Guide.pdf",
+          "url": "https://media.defense.gov/2022/Jun/15/2003018261/-1/-1/0/CTR_NSA_NETWORK_INFRASTRUCTURE_SECURITY_GUIDE_20220615.PDF#2022-06-15.October-2023",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/peoples-republic-of-china-state-sponsored-cyber-actors-exploit-network-providers-and-devices",
+          "title": "CSA: People’s Republic of China State-Sponsored Cyber Actors Exploit Network Providers and Devices (June 2022)",
+          "filename": "Peoples-Republic-of-China-State-Sponsored-Cyber-Actors-Exploit-Network-Providers-and-Devices.pdf",
+          "url": "https://media.defense.gov/2022/Jun/07/2003013376/-1/-1/0/CSA_PRC_SPONSORED_CYBER_ACTORS_EXPLOIT_NETWORK_PROVIDERS_DEVICES_TLPWHITE.PDF#2022-06-07",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/weak-security-controls-and-practices-routinely-exploited-for-initial-access",
+          "title": "CSA: Weak Security Controls and Practices Routinely Exploited for Initial Access",
+          "filename": "Weak-Security-Controls-and-Practices-Routinely-Exploited-for-Initial-Access.pdf",
+          "url": "https://media.defense.gov/2022/May/17/2002998718/-1/-1/0/CSA_WEAK_SECURITY_CONTROLS_PRACTICES_EXPLOITED_FOR_INITIAL_ACCESS.PDF#2022-05-17",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/protecting-against-cyber-threats-to-managed-service-providers-and-their-customers",
+          "title": "CSA: Protecting Against Cyber Threats to Managed Service Providers and their Customers",
+          "filename": "Protecting-Against-Cyber-Threats-to-Managed-Service-Providers-and-their-Customers.pdf",
+          "url": "https://media.defense.gov/2022/May/11/2002994383/-1/-1/0/CSA_Protecting_Against_Cyber_Threats_to_MSPs_and_their_Customers_05112022.PDF#2022-05-11",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/2021-routinely-exploited-cves",
+          "title": "CSA: 2021 Routinely Exploited CVEs",
+          "filename": "2021-Routinely-Exploited-CVEs.pdf",
+          "url": "https://media.defense.gov/2022/Apr/27/2002984949/-1/-1/0/JOINT_CSA_2021_ROUTINELY_EXPLOITED_CVES_20220427.PDF#2022-04-27",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/russian-state-sponsored-and-criminal-cyber-threats-to-critical-infrastructure",
+          "title": "CSA: Russian State Sponsored and Criminal Cyber Threats to Critical Infrastructure",
+          "filename": "Russian-State-Sponsored-and-Criminal-Cyber-Threats-to-Critical-Infrastructure.pdf",
+          "url": "https://media.defense.gov/2022/Apr/20/2002980529/-1/-1/0/JOINT_CSA_RUSSIAN_STATE-SPONSORED_AND_CRIMINAL_CYBER_THREATS_TO_CRITICAL_INFRASTRUCTURE_20220420.PDF#2022-04-20",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/apt-cyber-tools-targeting-ics-scada-devices",
+          "title": "CSA: APT Cyber Tools Targeting ICS/SCADA Devices",
+          "filename": "APT-Cyber-Tools-Targeting-ICS-SCADA-Devices.pdf",
+          "url": "https://media.defense.gov/2022/Apr/13/2002976115/-1/-1/0/CSA_APT_Cyber_Tools_Targeting_ICS_SCADA_Devices_OPCUA_20220525.PDF#2022-04-13",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/conti-ransomware",
+          "title": "CSA: Conti Ransomware (March 2022 Update)",
+          "filename": "Conti-Ransomware.pdf",
+          "url": "https://media.defense.gov/2021/Sep/22/2002859507/-1/-1/0/CSA_Conti_Ransomware_20220309.PDF#2022-03-09.March-2022",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/iranian-government-sponsored-actors-conduct-cyber-operations",
+          "title": "CSA: Iranian Government-Sponsored Actors Conduct Cyber Operations",
+          "filename": "Iranian-Government-Sponsored-Actors-Conduct-Cyber-Operations.pdf",
+          "url": "https://media.defense.gov/2022/Feb/24/2002944274/-1/-1/0/CSA_AA22-055A_Iranian_Government-Sponsored_Actors_Conduct_Cyber_Operations.PDF#2022-02-24",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/new-sandworm-malware-cyclops-blink-replaces-vpnfilter",
+          "title": "CSA: New Sandworm malware Cyclops Blink replaces VPNFilter",
+          "filename": "New-Sandworm-malware-Cyclops-Blink-replaces-VPNFilter.pdf",
+          "url": "https://media.defense.gov/2022/Feb/23/2002943421/-1/-1/0/CSA_NEW_SANDWORM_MALWARE_CYCLOPS_BLINK_REPLACES_VPNFILTER_20220223.PDF#2022-02-23",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/cisco-password-types-best-practices",
+          "title": "CSI: Cisco Password Types: Best Practices",
+          "filename": "Cisco-Password-Types-Best-Practices.pdf",
+          "url": "https://media.defense.gov/2022/Feb/17/2002940795/-1/-1/0/CSI_CISCO_PASSWORD_TYPES_BEST_PRACTICES_20220217.PDF#2022-02-17",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/russian-state-sponsored-cyber-actors-target-cdc-networks",
+          "title": "CSA: Russian State Sponsored Cyber Actors Target CDC Networks",
+          "filename": "Russian-State-Sponsored-Cyber-Actors-Target-CDC-Networks.pdf",
+          "url": "https://media.defense.gov/2022/Feb/15/2002939184/-1/-1/0/AA22-047A_Russian_State_Sponsored_Cyber_Actors_Target_CDC_Networks_20220216.PDF#2022-02-16",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/2021-trends-show-increased-globalized-threat-of-ransomware",
+          "title": "CSA: 2021 Trends Show Increased Globalized Threat of Ransomware",
+          "filename": "2021-Trends-Show-Increased-Globalized-Threat-of-Ransomware.pdf",
+          "url": "https://media.defense.gov/2022/Feb/09/2002935687/-1/-1/0/2021_TRENDS_SHOW_INCREASED_GLOBALIZED_THREAT_OF_RANSOMWARE_20220209.PDF#2022-02-09",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/configuring-adobe-acrobat-reader",
+          "title": "CTR: Configuring Adobe Acrobat Reader",
+          "filename": "Configuring-Adobe-Acrobat-Reader.pdf",
+          "url": "https://media.defense.gov/2022/Jan/20/2002924940/-1/-1/0/CTR_CONFIGURING_ADOBE_ACROBAT_READER_20220120.PDF#2022-01-20",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/understanding-mitigating-russian-cyber-threats-to-us-critical-infrastructure",
+          "title": "CSA: Understanding Mitigating Russian Cyber Threats to US Critical Infrastructure",
+          "filename": "Understanding-Mitigating-Russian-Cyber-Threats-to-US-Critical-Infrastructure.pdf",
+          "url": "https://media.defense.gov/2022/Jan/11/2002919950/-1/-1/0/JOINT_CSA_UNDERSTANDING_MITIGATING_RUSSIAN_CYBER_THREATS_TO_US_CRITICAL_INFRASTRUCTURE_20220111.PDF#2022-01-11",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/mitigating-log4shell-and-other-log4j-related-vulnerabilities",
+          "title": "CSA: Mitigating Log4Shell and Other Log4j-Related Vulnerabilities",
+          "filename": "Mitigating-Log4Shell-and-Other-Log4j-Related-Vulnerabilities.pdf",
+          "url": "https://media.defense.gov/2021/Dec/22/2002914139/-1/-1/0/JOINT_CSA_MITIGATING_LOG4SHELL_OTHER_LOG4J_VULNERABILITIES_20211222_.PDF#2021-12-22",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/security-guidance-for-5g-cloud-infrastructures-part-iv-ensure-integrity-of-cloud-infrastructure",
+          "title": "Security Guidance For 5G Cloud Infrastructures Part IV: Ensure Integrity of Cloud Infrastructure",
+          "filename": "Security-Guidance-For-5G-Cloud-Infrastructures-Part-IV-Ensure-Integrity-of-Cloud-Infrastructure.pdf",
+          "url": "https://media.defense.gov/2021/Dec/16/2002910260/-1/-1/0/SECURITY_GUIDANCE_FOR_5G_CLOUD_INFRASTRUCTURES_PART_IV_20211216.PDF#2021-12-16",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/security-guidance-for-5g-cloud-infrastructures-part-iii-data-protection",
+          "title": "Security Guidance for 5G Cloud Infrastructures Part III: Data Protection",
+          "filename": "Security-Guidance-for-5G-Cloud-Infrastructures-Part-III-Data-Protection.pdf",
+          "url": "https://media.defense.gov/2021/Dec/01/2002901540/-1/-1/0/SECURITY_GUIDANCE_FOR_5G_CLOUD_INFRASTRUCTURES_PART_III_508%20COMPLIANT.PDF#2021-12-02",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/security-guidance-for-5g-cloud-infrastructures-part-ii-securely-isolate-network-resources",
+          "title": "Security Guidance for 5G Cloud Infrastructures Part II: Securely Isolate Network Resources",
+          "filename": "Security-Guidance-for-5G-Cloud-Infrastructures-Part-II-Securely-Isolate-Network-Resources.pdf",
+          "url": "https://media.defense.gov/2021/Nov/18/2002895143/-1/-1/0/SECURITY_GUIDANCE_FOR_5G_CLOUD_INFRASTRUCTURES_PART_II_20211118.PDF#2021-11-18",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/security-guidance-for-5g-cloud-infrastructures-part-i-prevent-and-detect-lateral-movement",
+          "title": "Security Guidance for 5G Cloud Infrastructures Part I: Prevent and Detect Lateral Movement",
+          "filename": "Security-Guidance-for-5G-Cloud-Infrastructures-Part-I-Prevent-and-Detect-Lateral-Movement.pdf",
+          "url": "https://media.defense.gov/2021/Oct/28/2002881720/-1/-1/0/SECURITY_GUIDANCE_FOR_5G_CLOUD_INFRASTRUCTURES_PART_I_20211028.PDF#2021-10-28",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/blackmatter-ransomware",
+          "title": "CSA: BlackMatter Ransomware",
+          "filename": "BlackMatter-Ransomware.pdf",
+          "url": "https://media.defense.gov/2021/Oct/18/2002875430/-1/-1/0/CSA_BLACKMATTER_RANSOMWARE_211018.PDF#2021-10-18",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/ongoing-cyber-threats-to-us-water-and-wastewater-systems",
+          "title": "CSA: Ongoing Cyber Threats to U.S. Water and Wastewater Systems",
+          "filename": "Ongoing-Cyber-Threats-to-US-Water-and-Wastewater-Systems.pdf",
+          "url": "https://media.defense.gov/2021/Oct/14/2002873650/-1/-1/0/CSA_ONGOING_CYBER_THREATS_TO_U.S._WATER_AND_WASTEWATER_SYSTEMS_20211014.PDF#2021-10-14",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/avoid-dangers-of-wildcard-tls-certificates-and-the-alpaca-weakness",
+          "title": "CSI: Avoid Dangers of Wildcard TLS Certificates and the ALPACA Weakness",
+          "filename": "Avoid-Dangers-of-Wildcard-TLS-Certificates-and-the-ALPACA-Weakness.pdf",
+          "url": "https://media.defense.gov/2021/Oct/07/2002869955/-1/-1/0/CSI_AVOID%20DANGERS%20OF%20WILDCARD%20TLS%20CERTIFICATES%20AND%20THE%20ALPACA%20TECHNIQUE_211007.PDF#2021-10-07",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/selecting-and-hardening-remote-access-vpn-solutions",
+          "title": "CSI: Selecting and Hardening Remote Access VPN Solutions",
+          "filename": "Selecting-and-Hardening-Remote-Access-VPN-Solutions.pdf",
+          "url": "https://media.defense.gov/2021/Sep/28/2002863184/-1/-1/0/CSI_SELECTING-HARDENING-REMOTE-ACCESS-VPNS-20210928.PDF#2021-09-28",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/mobile-device-best-practices",
+          "title": "Info Sheet: Mobile Device Best Practices (September 2021)",
+          "filename": "Mobile-Device-Best-Practices.pdf",
+          "url": "https://media.defense.gov/2021/Sep/16/2002855921/-1/-1/0/MOBILE_DEVICE_BEST_PRACTICES_FINAL_V3%20-%20COPY.PDF#2021-09-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/keeping-safe-on-social-media",
+          "title": "CSI: Keeping Safe on Social Media (August 2021 Update)",
+          "filename": "Keeping-Safe-on-Social-Media.pdf",
+          "url": "https://media.defense.gov/2021/Aug/06/2002824387/-1/-1/0/CSI_KEEPING_SAFE_ON_SOCIAL_MEDIA_20210806.PDF#2021-08-06.August-2021",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/securing-wireless-devices-in-public-settings",
+          "title": "CSI: Securing Wireless Devices in Public Settings (July 2021)",
+          "filename": "Securing-Wireless-Devices-in-Public-Settings.pdf",
+          "url": "https://media.defense.gov/2021/Jul/29/2002815141/-1/-1/0/CSI_SECURING_WIRELESS_DEVICES_IN_PUBLIC.PDF#2021-07-29",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/chinese-state-sponsored-cyber-ttps",
+          "title": "CSA: Chinese State Sponsored Cyber TTPs",
+          "filename": "Chinese-State-Sponsored-Cyber-TTPs.pdf",
+          "url": "https://media.defense.gov/2021/Jul/19/2002805003/-1/-1/0/CSA_CHINESE_STATE-SPONSORED_CYBER_TTPS.PDF#2021-07-19",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/russian-gru-global-brute-force-campaign",
+          "title": "CSA: Russian GRU Global Brute Force Campaign",
+          "filename": "Russian-GRU-Global-Brute-Force-Campaign.pdf",
+          "url": "https://media.defense.gov/2021/Jul/01/2002753896/-1/-1/0/CSA_GRU_GLOBAL_BRUTE_FORCE_CAMPAIGN_UOO158036-21.PDF#2021-07-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/deploying-secure-unified-communications-voice-and-video-over-ip-systems-abridged",
+          "title": "CSI: Deploying Secure Unified Communications/Voice and Video over IP Systems (Abridged) (June 2021)",
+          "filename": "Deploying-Secure-Unified-Communications-Voice-and-Video-over-IP-Systems-Abridged.pdf",
+          "url": "https://media.defense.gov/2021/Jun/17/2002744049/-1/-1/0/CSI_DEPLOYING%20SECURE%20VVOIP%20SYSTEMS.PDF#2021-06-17",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/deploying-secure-unified-communications-voice-and-video-over-ip-systems",
+          "title": "CTR: Deploying Secure Unified Communications/Voice and Video over IP Systems (June 2021)",
+          "filename": "Deploying-Secure-Unified-Communications-Voice-and-Video-over-IP-Systems.pdf",
+          "url": "https://media.defense.gov/2021/Jun/17/2002744054/-1/-1/0/CTR_DEPLOYING%20SECURE%20VVOIP%20SYSTEMS.PDF#2021-06-17",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/potential-threat-vectors-to-5g-infrastructure",
+          "title": "Potential Threat Vectors To 5G Infrastructure",
+          "filename": "Potential-Threat-Vectors-To-5G-Infrastructure.pdf",
+          "url": "https://media.defense.gov/2021/May/10/2002637751/-1/-1/0/POTENTIAL%20THREAT%20VECTORS%20TO%205G%20INFRASTRUCTURE.PDF#2021-05-10",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/further-ttps-associated-with-svr-cyber-actors",
+          "title": "Cybersecurity Advisory: Further TTPs associated with SVR cyber actors",
+          "filename": "Further-TTPs-associated-with-SVR-cyber-actors.pdf",
+          "url": "https://media.defense.gov/2021/May/07/2002637232/-1/-1/0/ADVISORY%20FURTHER%20TTPS%20ASSOCIATED%20WITH%20SVR%20CYBER%20ACTORS.PDF#2021-05-07",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/stop-malicious-cyber-activity-against-connected-operational-technology",
+          "title": "CSA: Stop Malicious Cyber Activity Against Connected Operational Technology",
+          "filename": "Stop-Malicious-Cyber-Activity-Against-Connected-Operational-Technology.pdf",
+          "url": "https://media.defense.gov/2021/Apr/29/2002630479/-1/-1/0/CSA_STOP-MCA-AGAINST-OT_UOO13672321.PDF#2021-04-29",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/russian-svr-targets-us-and-allied-networks",
+          "title": "CSA: Russian SVR Targets U.S. and Allied Networks",
+          "filename": "Russian-SVR-Targets-US-and-Allied-Networks.pdf",
+          "url": "https://media.defense.gov/2021/Apr/15/2002621240/-1/-1/0/CSA_SVR_TARGETS_US_ALLIES_UOO13234021.PDF#2021-04-15",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/embracing-a-zero-trust-security-model",
+          "title": "Info Sheet: Embracing a Zero Trust Security Model (February 2021)",
+          "filename": "Embracing-a-Zero-Trust-Security-Model.pdf",
+          "url": "https://media.defense.gov/2021/Feb/25/2002588479/-1/-1/0/CSI_EMBRACING_ZT_SECURITY_MODEL_UOO115131-21.PDF#2021-02-25",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Zero trust"
+        },
+        {
+          "id": "nsa/adopting-encrypted-dns-in-enterprise-environments",
+          "title": "Info Sheet: Adopting Encrypted DNS in Enterprise Environments (January 2021)",
+          "filename": "Adopting-Encrypted-DNS-in-Enterprise-Environments.pdf",
+          "url": "https://media.defense.gov/2021/Jan/14/2002564889/-1/-1/0/CSI_ADOPTING_ENCRYPTED_DNS_U_OO_102904_21.PDF#2021-01-14",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/eliminating-obsolete-tls-protocol-configurations",
+          "title": "Info Sheet: Eliminating Obsolete TLS Protocol Configurations (January 2021)",
+          "filename": "Eliminating-Obsolete-TLS-Protocol-Configurations.pdf",
+          "url": "https://media.defense.gov/2021/Jan/05/2002560140/-1/-1/0/ELIMINATING_OBSOLETE_TLS_UOO197443-20.PDF#2021-01-05",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/abridged-detecting-abuse-of-authentication-mechanisms",
+          "title": "Cybersecurity Advisory: (Abridged) Detecting Abuse of Authentication Mechanisms (December 2020)",
+          "filename": "Abridged-Detecting-Abuse-of-Authentication-Mechanisms.pdf",
+          "url": "https://media.defense.gov/2020/Dec/17/2002554124/-1/-1/0/AUTHENTICATION_MECHANISMS_CSA_EXEC_U_OO_198854_20.PDF#2020-12-17",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/full-detecting-abuse-of-authentication-mechanisms",
+          "title": "Cybersecurity Advisory: (Full) Detecting Abuse of Authentication Mechanisms (December 2020)",
+          "filename": "Full-Detecting-Abuse-of-Authentication-Mechanisms.pdf",
+          "url": "https://media.defense.gov/2020/Dec/17/2002554125/-1/-1/0/AUTHENTICATION_MECHANISMS_CSA_U_OO_198854_20.PDF#2020-12-17",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/russian-state-sponsored-actors-exploiting-vulnerability-in-vmware-workspace-one-access-using-compromised",
+          "title": "Cybersecurity Advisory: Russian State-Sponsored Actors Exploiting Vulnerability in VMware Workspace ONE Access Using Compromised Credentials (December 2020)",
+          "filename": "Russian-State-Sponsored-Actors-Exploiting-Vulnerability-in-VMware-Workspace-ONE-Access-Using-Compromised.pdf",
+          "url": "https://media.defense.gov/2020/Dec/07/2002547071/-1/-1/0/CSA_VMWARE%20ACCESS_U_OO_195076_20.PDF#2020-12-07",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/full-selecting-and-safely-using-collaboration-services-for-telework",
+          "title": "Info Sheet: (Full) Selecting and Safely Using Collaboration Services for Telework (November 2020 update)",
+          "filename": "Full-Selecting-and-Safely-Using-Collaboration-Services-for-Telework.pdf",
+          "url": "https://media.defense.gov/2020/Aug/14/2002477667/-1/-1/0/Collaboration_Services_UOO13459820_Full.PDF#2020-11-05.November-2020",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/abridged-selecting-and-safely-using-collaboration-services-for-telework",
+          "title": "Info Sheet: (Abridged) Selecting and Safely Using Collaboration Services for Telework (November 2020 update)",
+          "filename": "Abridged-Selecting-and-Safely-Using-Collaboration-Services-for-Telework.pdf",
+          "url": "https://media.defense.gov/2020/Aug/14/2002477670/-1/-1/0/Collaboration_Services_UOO13459820_Abridged.PDF#2020-11-05.November-2020",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/chinese-state-sponsored-actors-exploit-publicly-known-vulnerabilities",
+          "title": "Cybersecurity Advisory: Chinese State-Sponsored Actors Exploit Publicly Known Vulnerabilities (October 2020)",
+          "filename": "Chinese-State-Sponsored-Actors-Exploit-Publicly-Known-Vulnerabilities.pdf",
+          "url": "https://media.defense.gov/2020/Oct/20/2002519884/-1/-1/0/CSA_CHINESE_EXPLOIT_VULNERABILITIES_UOO179811.PDF#2020-10-20",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/full-configuring-ipsec-virtual-private-networks",
+          "title": "Info Sheet: (Full) Configuring IPsec Virtual Private Networks (February 2025 update)",
+          "filename": "Full-Configuring-IPsec-Virtual-Private-Networks.pdf",
+          "url": "https://media.defense.gov/2020/Jul/02/2002355501/-1/-1/0/Configuring_IPsec_VPN_UOO148260_20_V1_2..PDF#2020-10-16.February-2025",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/abridged-configuring-ipsec-virtual-private-networks",
+          "title": "Info Sheet: (Abridged) Configuring IPsec Virtual Private Networks (October 2020 update)",
+          "filename": "Abridged-Configuring-IPsec-Virtual-Private-Networks.pdf",
+          "url": "https://media.defense.gov/2020/Jul/02/2002355625/-1/-1/0/Securing_IPsec_VPN_executive_UOO148259_20_V1_2.PDF#2020-10-16.October-2020",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/selecting-secure-multi-factor-authentication-solutions",
+          "title": "CSI: Selecting Secure Multi-factor Authentication Solutions",
+          "filename": "Selecting-Secure-Multi-factor-Authentication-Solutions.pdf",
+          "url": "https://media.defense.gov/2024/Jul/31/2003515137/-1/-1/0/MULTIFACTOR_AUTHENTICATION_SOLUTIONS_UOO17091520.PDF#2020-09-22",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/compromised-personal-network-indicators-and-mitigations",
+          "title": "Compromised Personal Network Indicators and Mitigations",
+          "filename": "Compromised-Personal-Network-Indicators-and-Mitigations.pdf",
+          "url": "https://media.defense.gov/2020/Sep/17/2002499615/-1/-1/0/COMPROMISED_PERSONAL_NETWORK_INDICATORS_AND_MITIGATIONS_20200914_FINAL.PDF#2020-09-17",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/performing-out-of-band-network-management",
+          "title": "Performing Out-of-Band Network Management",
+          "filename": "Performing-Out-of-Band-Network-Management.pdf",
+          "url": "https://media.defense.gov/2020/Sep/17/2002499616/-1/-1/0/PERFORMING_OUT_OF_BAND_NETWORK_MANAGEMENT20200911.PDF#2020-09-17",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/hardening-network-devices",
+          "title": "Info Sheet: Hardening Network Devices (August 2020)",
+          "filename": "Hardening-Network-Devices.pdf",
+          "url": "https://media.defense.gov/2020/Aug/18/2002479461/-1/-1/0/HARDENING_NETWORK_DEVICES.PDF#2020-08-18",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/russian-gru-85th-gtsss-deploys-previously-undisclosed-drovorub-malware",
+          "title": "Cybersecurity Advisory: Russian GRU 85th GTsSS Deploys Previously Undisclosed Drovorub Malware",
+          "filename": "Russian-GRU-85th-GTsSS-Deploys-Previously-Undisclosed-Drovorub-Malware.pdf",
+          "url": "https://media.defense.gov/2020/Aug/13/2002476465/-1/-1/0/CSA_DROVORUB_RUSSIAN_GRU_MALWARE_AUG_2020.PDF#2020-08-13",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/limiting-location-data-exposure",
+          "title": "Info Sheet: Limiting Location Data Exposure (Updated: April 2026)",
+          "filename": "Limiting-Location-Data-Exposure.pdf",
+          "url": "https://media.defense.gov/2020/Aug/04/2002469874/-1/-1/0/Limiting%20Location%20Data%20Exposure_v1-1.PDF#2020-08-04.April-2026",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/mitigate-the-grub2-boothole-vulnerability",
+          "title": "Cybersecurity Advisory: Mitigate the GRUB2 BootHole Vulnerability",
+          "filename": "Mitigate-the-GRUB2-BootHole-Vulnerability.pdf",
+          "url": "https://media.defense.gov/2020/Jul/30/2002467902/-1/-1/0/CSA_MITIGATE_THE_GRUB2_BOOTHOLE_VULNERABILITY_20200730_NSA_GOV%20-%20COPY.PDF#2020-07-30",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/protect-operational-technologies-and-control-systems-against-cyber-attacks",
+          "title": "Advisory: Protect Operational Technologies and Control Systems against Cyber Attacks (July 2020)",
+          "filename": "Protect-Operational-Technologies-and-Control-Systems-against-Cyber-Attacks.pdf",
+          "url": "https://media.defense.gov/2020/Jul/23/2002462846/-1/-1/0/OT_ADVISORY-DUAL-OFFICIAL-20200722.PDF#2020-07-23",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/apt29-targets-covid-19-vaccine-development",
+          "title": "Advisory: APT29 Targets COVID-19 Vaccine Development (July 2020)",
+          "filename": "APT29-Targets-COVID-19-Vaccine-Development.pdf",
+          "url": "https://media.defense.gov/2020/Jul/16/2002457639/-1/-1/0/NCSC_APT29_ADVISORY-QUAD-OFFICIAL-20200709-1810.PDF#2020-07-16",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/patch-critical-vulnerability-in-windows-servers-using-dns-server-role",
+          "title": "Advisory: Patch Critical Vulnerability in Windows Servers using DNS Server Role (July 2020)",
+          "filename": "Patch-Critical-Vulnerability-in-Windows-Servers-using-DNS-Server-Role.pdf",
+          "url": "https://media.defense.gov/2020/Jul/16/2002458198/-1/-1/0/CSA_CVE20201350-V_1_0%20-%20COPY.PDF#2020-07-16",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/tens-virtual-machine-guide",
+          "title": "Tech Report: TENS Virtual Machine Guide (June 2020)",
+          "filename": "TENS-Virtual-Machine-Guide.pdf",
+          "url": "https://media.defense.gov/2020/Jun/03/2002310252/-1/-1/0/CSR-TENS-VIRTUAL-MACHINE-GUIDE-20200603.PDF#2020-06-03",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/exim-mail-transfer-agent-actively-exploited-by-russian-gru-cyber-actors",
+          "title": "Advisory: Exim Mail Transfer Agent Actively Exploited by Russian GRU Cyber Actors (May 2020)",
+          "filename": "Exim-Mail-Transfer-Agent-Actively-Exploited-by-Russian-GRU-Cyber-Actors.pdf",
+          "url": "https://media.defense.gov/2020/May/28/2002306626/-1/-1/0/CSA%20Sandworm%20Actors%20Exploiting%20Vulnerability%20in%20Exim%20Transfer%20Agent%2020200528.pdf#2020-05-28",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/detect-and-prevent-web-shell-malware",
+          "title": "Info Sheet: Detect and Prevent Web Shell Malware (April 2020)",
+          "filename": "Detect-and-Prevent-Web-Shell-Malware.pdf",
+          "url": "https://media.defense.gov/2020/Jun/09/2002313081/-1/-1/0/CSI-DETECT-AND-PREVENT-WEB-SHELL-MALWARE-20200422.PDF#2020-04-22",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/mitigating-cloud-vulnerabilities",
+          "title": "Info Sheet: Mitigating Cloud Vulnerabilities (January2020)",
+          "filename": "Mitigating-Cloud-Vulnerabilities.pdf",
+          "url": "https://media.defense.gov/2020/Jan/22/2002237484/-1/-1/0/CSI-MITIGATING-CLOUD-VULNERABILITIES_20200121.PDF#2020-01-22",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/critical-crypto-vulnerability-in-microsoft-windows-10",
+          "title": "Advisory: Critical Crypto Vulnerability in Microsoft Windows 10 (January 2020)",
+          "filename": "Critical-Crypto-Vulnerability-in-Microsoft-Windows-10.pdf",
+          "url": "https://media.defense.gov/2020/Jan/14/2002234275/-1/-1/0/CSA-WINDOWS-10-CRYPT-LIB-20190114.PDF#2020-01-14",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/mitigate-cve201919781-critical-vulnerability-in-citrix-adc",
+          "title": "Advisory: Mitigate CVE201919781 Critical Vulnerability in Citrix ADC (January 2020)",
+          "filename": "Mitigate-CVE201919781-Critical-Vulnerability-in-Citrix-ADC.pdf",
+          "url": "https://media.defense.gov/2020/Jan/10/2002233132/-1/-1/0/CSA%20FOR%20CITRIXADCANDCITRIXGATEWAY_20200109.PDF#2020-01-10",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/managing-risk-from-transport-layer-security-inspection",
+          "title": "Info Sheet: Managing Risk From Transport Layer Security Inspection (16 December 2019)",
+          "filename": "Managing-Risk-From-Transport-Layer-Security-Inspection.pdf",
+          "url": "https://media.defense.gov/2019/Dec/16/2002225460/-1/-1/0/INFO%20SHEET%20%20MANAGING%20RISK%20FROM%20TRANSPORT%20LAYER%20SECURITY%20INSPECTION.PDF#2019-12-17",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/patch-critical-vulnerability-in-atlassian-confluence",
+          "title": "Advisory: Patch Critical Vulnerability In Atlassian Confluence (October 2019)",
+          "filename": "Patch-Critical-Vulnerability-In-Atlassian-Confluence.pdf",
+          "url": "https://media.defense.gov/2019/Oct/30/2002203301/-1/-1/0/CONFLUENCE%20ADVISORY-OCT25.FINAL_20191028%20-%20NSAGOV.PDF#2019-10-30",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/hardening-siem-solution",
+          "title": "Tech Report: Hardening SIEM Solution (October 2019)",
+          "filename": "Hardening-SIEM-Solution.pdf",
+          "url": "https://media.defense.gov/2019/Oct/30/2002203425/-1/-1/0/HARDENING%20SIEM%20SOLUTIONS_20191008-NSAGOV.PDF#2019-10-30",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/turla-group-exploits-iranian-apt",
+          "title": "Advisory: Turla Group Exploits Iranian APT (October 2019)",
+          "filename": "Turla-Group-Exploits-Iranian-APT.pdf",
+          "url": "https://media.defense.gov/2019/Oct/18/2002197242/-1/-1/0/NSA_CSA_Turla_20191021%20ver%204%20-%20nsa.gov.pdf#2019-10-21",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/mitigating-recent-vpn-vulnerabilities",
+          "title": "Advisory: Mitigating Recent VPN Vulnerabilities (October 2019)",
+          "filename": "Mitigating-Recent-VPN-Vulnerabilities.pdf",
+          "url": "https://media.defense.gov/2019/Oct/07/2002191601/-1/-1/0/Mitigating%20Recent%20VPN%20Vulnerabilities%20-%20Copy.pdf#2019-10-07",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/continued-use-of-adobe-flash-invites-compromise",
+          "title": "Advisory: Continued Use Of Adobe Flash Invites Compromise (September 2019)",
+          "filename": "Continued-Use-Of-Adobe-Flash-Invites-Compromise.pdf",
+          "url": "https://media.defense.gov/2019/Sep/25/2002186834/-1/-1/0/CSA%20-%20CONTINUED%20USE%20OF%20ADOBE%20FLASH%20INVITES%20COMPROMISE.PDF#2019-09-25",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/update-and-upgrade-software-immediately",
+          "title": "Info Sheet: Update and Upgrade Software Immediately (August 2019)",
+          "filename": "Update-and-Upgrade-Software-Immediately.pdf",
+          "url": "https://media.defense.gov/2019/Sep/09/2002180319/-1/-1/0/Update%20and%20Upgrade%20Software%20Immediately.pdf#2019-08-30",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/segment-networks-and-deploy-application-aware-defenses",
+          "title": "Info Sheet: Segment Networks and Deploy Application-Aware Defenses (September 2019)",
+          "filename": "Segment-Networks-and-Deploy-Application-Aware-Defenses.pdf",
+          "url": "https://media.defense.gov/2019/Sep/09/2002180325/-1/-1/0/Segment%20Networks%20and%20Deploy%20Application%20Aware%20Defenses.pdf#2019-08-30",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/actively-manage-systems-and-configurations",
+          "title": "Info Sheet: Actively Manage Systems and Configurations (August 2019)",
+          "filename": "Actively-Manage-Systems-and-Configurations.pdf",
+          "url": "https://media.defense.gov/2019/Sep/09/2002180326/-1/-1/0/Actively%20Manage%20Systems%20and%20Configurations.pdf#2019-08-30",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/defend-privileges-and-accounts",
+          "title": "Info Sheet: Defend Privileges and Accounts (August 2019)",
+          "filename": "Defend-Privileges-and-Accounts.pdf",
+          "url": "https://media.defense.gov/2019/Sep/09/2002180330/-1/-1/0/Defend%20Privileges%20and%20Accounts.pdf#2019-08-30",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/enforce-signed-software-execution-policies",
+          "title": "Info Sheet: Enforce Signed Software Execution Policies (August 2019)",
+          "filename": "Enforce-Signed-Software-Execution-Policies.pdf",
+          "url": "https://media.defense.gov/2019/Sep/09/2002180334/-1/-1/0/Enforce%20Signed%20Software%20Execution%20Policies.pdf#2019-08-30",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/exercise-a-system-recovery-plan",
+          "title": "Info Sheet: Exercise a System Recovery Plan (August 2019)",
+          "filename": "Exercise-a-System-Recovery-Plan.pdf",
+          "url": "https://media.defense.gov/2019/Sep/09/2002180339/-1/-1/0/Exercise%20A%20System%20Recovery%20Plan.pdf#2019-08-30",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/integrate-threat-reputation-services",
+          "title": "Info Sheet: Integrate Threat Reputation Services (August 2019)",
+          "filename": "Integrate-Threat-Reputation-Services.pdf",
+          "url": "https://media.defense.gov/2019/Sep/09/2002180344/-1/-1/0/Integrate%20Threat%20Reputation%20Services.pdf#2019-08-30",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/leverage-modern-hardware-security-features",
+          "title": "Info Sheet: Leverage Modern Hardware Security Features (August 2019)",
+          "filename": "Leverage-Modern-Hardware-Security-Features.pdf",
+          "url": "https://media.defense.gov/2019/Sep/09/2002180345/-1/-1/0/Leverage%20Modern%20Hardware%20Security%20Features.pdf#2019-08-30",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/transition-to-multi-factor-authentication",
+          "title": "Info Sheet: Transition to Multi-Factor Authentication (August 2019)",
+          "filename": "Transition-to-Multi-Factor-Authentication.pdf",
+          "url": "https://media.defense.gov/2019/Sep/09/2002180346/-1/-1/0/Transition%20to%20Multi-factor%20Authentication.pdf#2019-08-30",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/continuously-hunt-for-network-intrusions",
+          "title": "Info Sheet: Continuously Hunt for Network Intrusions (August 2019)",
+          "filename": "Continuously-Hunt-for-Network-Intrusions.pdf",
+          "url": "https://media.defense.gov/2019/Sep/09/2002180360/-1/-1/0/Continuously%20Hunt%20for%20Network%20Intrusions.pdf#2019-08-30",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/top-10-mitigation-strategies",
+          "title": "Info Sheet: Top 10 Mitigation Strategies (March 2018)",
+          "filename": "Top-10-Mitigation-Strategies.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002158046/-1/-1/0/DDD-190716-666-071.PDF#2019-07-16",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/patch-remote-desktop-services-on-legacy-versions-of-windows",
+          "title": "Advisory: Patch Remote Desktop Services On Legacy Versions of Windows (June 2019)",
+          "filename": "Patch-Remote-Desktop-Services-On-Legacy-Versions-of-Windows.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002157854/-1/-1/0/CSA-BLUEKEEP_20190604.PDF#2019-06-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/defending-your-dns-infrastructure",
+          "title": "Info Sheet: Defending Your DNS Infrastructure (June 2019)",
+          "filename": "Defending-Your-DNS-Infrastructure.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002158054/-1/-1/0/DEFENDING%20YOUR%20DNS%20INFRASTRUCTURE_BANNERLESS%20.PDF#2019-06-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/boot-security-modes-recommendations",
+          "title": "Info Sheet: Boot Security Modes Recommendations (June 2019)",
+          "filename": "Boot-Security-Modes-Recommendations.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002158058/-1/-1/0/CSI-BOOT-SECURITY-MODES-AND-RECOMMENDATIONS.PDF#2019-06-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/guidance-for-vulnerabilities-affecting-modern-processors-update-2",
+          "title": "Advisory: Guidance For Vulnerabilities Affecting Modern Processors - Update 2 (May 2019)",
+          "filename": "Guidance-For-Vulnerabilities-Affecting-Modern-Processors-Update-2.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002157842/-1/-1/0/CSA-GUIDANCE_FOR_VULNERABILITIES_AFFECTING_MODERN_PROCESSORS_UPDATE2.PDF#2019-05-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/limiting-ptrace-on-production-linux-systems",
+          "title": "Info Sheet: Limiting ptrace on Production Linux Systems (May 2019)",
+          "filename": "Limiting-ptrace-on-Production-Linux-Systems.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002158062/-1/-1/0/CSI-LIMITING-PTRACE-ON-PRODUCTION-LINUX-SYSTEMS.PDF#2019-05-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/update-earlier-versions-of-solaris-to-11-4",
+          "title": "Advisory: Update Earlier Versions of Solaris to 11.4 (March 2019)",
+          "filename": "Update-Earlier-Versions-of-Solaris-to-11-4.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002157850/-1/-1/0/CSA-UPGRADE-SOLARIS11-4.PDF#2019-03-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/nsa-css-technical-cyber-threat-framework-v2",
+          "title": "Tech Report: NSA/CSS Technical Cyber Threat Framework v2 (November 2018)",
+          "filename": "NSA-CSS-Technical-Cyber-Threat-Framework-v2.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002158108/-1/-1/0/CTR_NSA-CSS-TECHNICAL-CYBER-THREAT-FRAMEWORK_V2.PDF#2018-11-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/identity-theft-threat-and-mitigations",
+          "title": "Info Sheet: Identity Theft Threat and Mitigations (September 2018)",
+          "filename": "Identity-Theft-Threat-and-Mitigations.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002158061/-1/-1/0/Identity%20Theft%20Threat%20and%20Mitigations.docx%20-%20Copy.pdf#2018-09-18",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/a-guide-to-border-gateway-protocol-bgp-best-practices",
+          "title": "Tech Report: A Guide to Border Gateway Protocol (BGP) Best Practices (September 2018)",
+          "filename": "A-Guide-to-Border-Gateway-Protocol-BGP-Best-Practices.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002158110/-1/-1/0/CTR-GUIDE-TO-BORDER-GATEWAY-PROTOCOL-BEST-PRACTICES.PDF#2018-09-10",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/cloud-security-basics",
+          "title": "Info Sheet: Cloud Security Basics (August 2018)",
+          "filename": "Cloud-Security-Basics.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002158059/-1/-1/0/CSI-CLOUD-SECURITY-BASICS.PDF#2018-08-29",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/blocking-unnecessary-advertising-web-content",
+          "title": "Info Sheet: Blocking Unnecessary Advertising Web Content (July 2018)",
+          "filename": "Blocking-Unnecessary-Advertising-Web-Content.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002158057/-1/-1/0/CSI-BLOCKING-UNNECESSARY-ADVERTISING-WEB-CONTENT.PDF#2018-07-05",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/wpa3-will-enhance-wi-fi-security",
+          "title": "Tech Report: WPA3 Will Enhance Wi-Fi Security (June 2018)",
+          "filename": "WPA3-Will-Enhance-Wi-Fi-Security.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002158109/-1/-1/0/CTR-CYBERSECURITY-TECHNICAL-REPORT-WPA3.PDF#2018-06-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/mobile-device-best-practices-when-traveling-oconus",
+          "title": "Info Sheet: Mobile Device Best Practices When Traveling OCONUS (May 2018)",
+          "filename": "Mobile-Device-Best-Practices-When-Traveling-OCONUS.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002158045/-1/-1/0/Mobile%20Device%20Best%20Practices%20When%20Traveling%20OCONUS%20-%20Copy.pdf#2018-05-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/steps-to-secure-web-browsing",
+          "title": "Info Sheet: Steps to Secure Web Browsing (May 2018)",
+          "filename": "Steps-to-Secure-Web-Browsing.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002158047/-1/-1/0/Steps%20to%20Secure%20Web%20Browsing%20-%20Copy.pdf#2018-05-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/drupal-unauthenticated-remote-code-execution-vulnerability",
+          "title": "Advisory: Drupal Unauthenticated Remote Code Execution Vulnerability (April 2018)",
+          "filename": "Drupal-Unauthenticated-Remote-Code-Execution-Vulnerability.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002157841/-1/-1/0/CSA-DRUPAL-REMOTE-CODE-EXECUTION-VULNERABILITY-CVE.PDF#2018-04-19",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/windows-10-for-enterprises-security-benefits-of-timely-adoption",
+          "title": "Info Sheet: Windows 10 for Enterprises Security Benefits of Timely Adoption (April 2018)",
+          "filename": "Windows-10-for-Enterprises-Security-Benefits-of-Timely-Adoption.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002158052/-1/-1/0/CSI-WINDOWS-10-FOR-ENTERPRISE-SECURITY-BENEFITS-OF-TIMELY-ADOPTION.PDF#2018-04-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/nctoc-top-5-security-operations-center-soc-principles",
+          "title": "Info Sheet: NCTOC Top 5 Security Operations Center (SOC) Principles (March 2018)",
+          "filename": "NCTOC-Top-5-Security-Operations-Center-SOC-Principles.pdf",
+          "url": "https://media.defense.gov/2019/Jul/19/2002159282/-1/-1/0/NCTOC-TOP-5-SOC-PRINCIPLES.PDF#2018-03-29",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/uefi-advantages-over-legacy-mode",
+          "title": "Info Sheet: UEFI Advantages Over Legacy Mode (March 2018)",
+          "filename": "UEFI-Advantages-Over-Legacy-Mode.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002158049/-1/-1/0/CSI-UEFI-ADVANTAGES-OVER-LEGACY-MODE.PDF#2018-03-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/uefi-lockdown-quick-guidance",
+          "title": "Info Sheet: UEFI Lockdown Quick Guidance (March 2018)",
+          "filename": "UEFI-Lockdown-Quick-Guidance.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002158050/-1/-1/0/CSI-UEFI-LOCKDOWN.PDF#2018-03-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/unfetter",
+          "title": "Info Sheet: UNFETTER (March 2018)",
+          "filename": "UNFETTER.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002158051/-1/-1/0/CSI-UNFETTER.PDF#2018-03-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/cisco-updates-critical-remote-code-execution-vulnerability-for-asa",
+          "title": "Advisory: CISCO Updates Critical Remote Code Execution Vulnerability for ASA (February 2018)",
+          "filename": "CISCO-Updates-Critical-Remote-Code-Execution-Vulnerability-for-ASA.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002157832/-1/-1/0/CSA-CISCO-ASA-CVE.PDF#2018-02-06",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/dotnetnuke-remote-code-execution-vulnerability",
+          "title": "Advisory: DotNetNuke Remote Code Execution Vulnerability (January 2018)",
+          "filename": "DotNetNuke-Remote-Code-Execution-Vulnerability.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002157839/-1/-1/0/CSA-DOTNETNUKE.PDF#2018-01-09",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/rsa-secureid-token-authentication-agent-vulnerabilities",
+          "title": "Advisory: RSA SecureID Token Authentication Agent Vulnerabilities (December 2017)",
+          "filename": "RSA-SecureID-Token-Authentication-Agent-Vulnerabilities.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002157849/-1/-1/0/CSA-RSA-SECURID.PDF#2017-12-11",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/rsa-key-generation-vulnerability-affecting-trusted-platform-modules",
+          "title": "Advisory: RSA Key Generation Vulnerability Affecting Trusted Platform Modules (October 2017)",
+          "filename": "RSA-Key-Generation-Vulnerability-Affecting-Trusted-Platform-Modules.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002157847/-1/-1/0/CSA-RSA-KEY-GENERATION-VULNERABILITY-AFFECTING-TRUSTED-PLATFORM-MODULES.PDF#2017-10-24",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/mitigations-for-key-reinstallation-attacks-against-wi-fi-protected-access-ii-wpa2",
+          "title": "Advisory: Mitigations for Key Reinstallation Attacks Against WI-FI Protected Access II (WPA2) (October 2017)",
+          "filename": "Mitigations-for-Key-Reinstallation-Attacks-Against-WI-FI-Protected-Access-II-WPA2.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002157846/-1/-1/0/CSA-MITIGATIONS-FOR-KEY-REINSTALLATION-ATTACKS-AGAINST-WIFI-ACCESS-II.PDF#2017-10-18",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/cisco-smart-install-protocol-misuse",
+          "title": "Advisory: CISCO Smart Install Protocol Misuse (August 2017)",
+          "filename": "CISCO-Smart-Install-Protocol-Misuse.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002157833/-1/-1/0/CSA-CISCO-SMART-INSTALL-PROTOCOL-MISUSE.PDF#2017-08-07",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "advisory"
+          ],
+          "verified": "2027-01-01",
+          "section": "Threat and vulnerability advisories"
+        },
+        {
+          "id": "nsa/uefi-defensive-practices-guidance",
+          "title": "Tech Report: UEFI Defensive Practices Guidance (July 2017)",
+          "filename": "UEFI-Defensive-Practices-Guidance.pdf",
+          "url": "https://media.defense.gov/2019/Jul/16/2002158107/-1/-1/0/CTR-UEFI-DEFENSIVE-PRACTICES-GUIDANCE.PDF#2017-07-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/validate-integrity-of-hardware-and-software",
+          "title": "Validate Integrity of Hardware and Software",
+          "filename": "Validate-Integrity-of-Hardware-and-Software.pdf",
+          "url": "https://media.defense.gov/2023/Oct/06/2003315571/-1/-1/0/VALIDATE%20INTEGRITY%20OF%20HARDWARE%20AND%20SOFTWARE.PDF#2016-06-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/network-device-integrity-ndi-on-cisco-ios-devices",
+          "title": "Network Device Integrity (NDI) on Cisco IOS Devices",
+          "filename": "Network-Device-Integrity-NDI-on-Cisco-IOS-Devices.pdf",
+          "url": "https://media.defense.gov/2023/Oct/06/2003315572/-1/-1/0/NETWORK%20DEVICE%20INTEGRITY%20ON%20CISCO%20IOS%20DEVICES.PDF#2016-02-23",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/network-device-integrity-ndi-methodology",
+          "title": "Network Device Integrity (NDI) Methodology",
+          "filename": "Network-Device-Integrity-NDI-Methodology.pdf",
+          "url": "https://media.defense.gov/2023/Oct/06/2003315573/-1/-1/0/NETWORK%20DEVICE%20INTEGRITY%20NDI%20METHODOLOGY.PDF#2016-02-23",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        },
+        {
+          "id": "nsa/operating-on-a-compromised-network",
+          "title": "Info Sheet: Operating on a Compromised Network (July 2014)",
+          "filename": "Operating-on-a-Compromised-Network.pdf",
+          "url": "https://media.defense.gov/2020/Jul/09/2002451274/-1/-1/0/OPERATING%20ON%20A%20COMPROMISED%20NETWORK%20-%20COPY.PDF#2014-07-01",
+          "mirrors": [],
+          "fetch": "http",
+          "keywords": [
+            "guidance"
+          ],
+          "verified": "2027-01-01",
+          "section": "Guidance and technical reports"
+        }
+      ]
     }
   }
 }

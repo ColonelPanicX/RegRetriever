@@ -28,8 +28,8 @@ you the source material and tells you where it came from. It does not judge comp
   the results straight away, with an Open folder button for each framework; failures are
   explained in plain English and stay ticked for a one-click retry. Dark, light or system
   appearance, and full keyboard and screen reader support.
-- **Thirty-four frameworks**, each rebuilt and checked against the live publisher sites since
-  December 2026 (see the table below). A full run is roughly 1,300 files and 3 GB, most of
+- **Thirty-five frameworks**, each rebuilt and checked against the live publisher sites since
+  December 2026 (see the table below). A full run is roughly 1,600 files and 3 GB, most of
   it the DISA STIG library.
 - **Reliable downloads.** Retries with backoff on rate limits and server errors, a headless
   browser fallback for sites that block plain HTTP clients, and a file check before
@@ -68,6 +68,7 @@ you the source material and tells you where it came from. It does not judge comp
 | CISA | Known Exploited Vulnerabilities catalog | cisa.gov |
 | CISA | Zero Trust Maturity Model | cisa.gov |
 | Threat Intel | MITRE ATT&CK: Enterprise, ICS and Mobile (STIX data and spreadsheets), philosophy papers | attack.mitre.org, github.com |
+| Threat Intel | NSA cybersecurity advisories and guidance: zero trust, cloud, AI, post-quantum, hardening guides, threat advisories | nsa.gov, media.defense.gov |
 | Frameworks | OWASP Application Security Verification Standard (ASVS), as PDF, Word, CSV and JSON | github.com/OWASP |
 | Frameworks | CIS Critical Security Controls v8: all 18 Controls with Safeguards and how to measure them | cisecurity.org |
 | Frameworks | CSA Cloud Controls Matrix and CAIQ 4.1, implementation guidelines, machine-readable files | cloudsecurityalliance.org |
@@ -113,6 +114,9 @@ Notes:
   auditing guidelines and the AI Controls Matrix need a login, so they are not fetched.
 - **Common Criteria** v3.1 Release 5 stays while the transition to CC:2022 runs, until
   12/31/2027.
+- **NSA:** everything on NSA's public list, which goes back to 2014, without its year-in-review
+  brochures, second copies and editions NSA has since replaced. NSA's sites need the browser, so
+  a first download takes about 15 minutes.
 - **GovRAMP:** the organization's bylaws, charters and fee schedule are left out.
 - **OMB memos and executive orders** that were rescinded or revoked are left out.
 - **Section 508:** the standards build in WCAG 2.0 Level A and AA, so that is the version
@@ -125,15 +129,14 @@ decided.
 
 ### More frameworks
 
-The code base still contains older downloaders for 6 more frameworks. Each one will
+The code base still contains older downloaders for 5 more frameworks. Each one will
 be re-checked against its live site and moved to the source catalog before the app offers
-it. Planned order:
+it.
 
-1. **Other public sources:** NSA cybersecurity advisories.
-2. **Documents you supply:** standards behind a paywall or login (ISO/IEC 27000 series, IEC
-   62443, PCI DSS, SOC 2, CIS Benchmarks). RegRetriever will never bypass a paywall or
-   login. Instead it will recognize these files when you add them to the folder and track
-   them alongside everything else.
+**Documents you supply** come next: standards behind a paywall or login (ISO/IEC 27000 series,
+IEC 62443, PCI DSS, SOC 2, CIS Benchmarks). RegRetriever will never bypass a paywall or login.
+Instead it will recognize these files when you add them to the folder and track them alongside
+everything else.
 
 ### Features
 

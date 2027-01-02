@@ -181,11 +181,10 @@ SERVICES: list[ServiceDef] = [
     ),
     ServiceDef(
         "nsa",
-        "NSA Cybersecurity Advisories",
+        "NSA cybersecurity advisories and guidance",
         nsa.run,
         "nsa",
-        "DoD / Defense",
-        acquisition="manual",
+        "Threat Intel",
     ),
     ServiceDef(
         "nispom",

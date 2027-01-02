@@ -55,6 +55,7 @@ CORE: list[tuple[str, str, str]] = [
     ("CISA", "cisa-kev", "Known Exploited Vulnerabilities"),
     ("CISA", "cisa-zt", "Zero Trust Maturity Model"),
     ("Threat Intel", "mitre-attack", "MITRE ATT&CK"),
+    ("Threat Intel", "nsa", "NSA cybersecurity advisories and guidance"),
     ("Frameworks", "owasp-asvs", "OWASP ASVS (application security)"),
     ("Frameworks", "cis-controls", "CIS Critical Security Controls"),
     ("Frameworks", "csa-ccm", "CSA Cloud Controls Matrix"),
