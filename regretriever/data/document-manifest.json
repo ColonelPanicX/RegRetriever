@@ -23,7 +23,7 @@
     "dod-icam":          { "total": 13, "automated": 13, "manual": 0 },
     "dod-8140":          { "total": 31, "automated": 31, "manual": 0 },
     "dod-cloud":         { "total": 17,  "automated": 17,  "manual": 0 },
-    "nsa":               { "total": 7,   "automated": 0,   "manual": 7 },
+    "nsa":               { "total": 275, "automated": 275, "manual": 0 },
     "nispom":            { "total": 2,  "automated": 2,  "manual": 0 },
     "cnss":              { "total": 61,   "automated": 61,   "manual": 0 },
     "mitre-attack":      { "total": 8,   "automated": 8,   "manual": 0 },
