@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "frameworks": {
     "nist-finals":       { "total": 689, "automated": 689, "manual": 0 },
     "nist-drafts":       { "total": 95, "automated": 95, "manual": 0 },
@@ -30,16 +30,16 @@
     "owasp-asvs":        { "total": 4,   "automated": 4,   "manual": 0 },
     "csa-ccm":           { "total": 2,   "automated": 2,   "manual": 0 },
     "cis-controls":      { "total": 21,   "automated": 21,   "manual": 0 },
-    "pci-dss":           { "total": 9,   "automated": 7,   "manual": 2 },
-    "soc2":              { "total": 1,   "automated": 1,   "manual": 0 },
+    "pci-dss":           { "total": 13, "automated": 0, "manual": 13 },
+    "soc2":              { "total": 3, "automated": 0, "manual": 3 },
     "cis-benchmarks":    { "dynamic": true, "note": "Directory scan — user-supplied files, no fixed list" },
     "hipaa":             { "total": 8,  "automated": 8,  "manual": 0 },
     "cjis":              { "total": 3,   "automated": 3,   "manual": 0 },
     "omb":               { "total": 22,   "automated": 22,   "manual": 0 },
     "executive-orders":  { "total": 17,   "automated": 17,   "manual": 0 },
     "ftc-safeguards":    { "total": 3,  "automated": 3,  "manual": 0 },
-    "iso27k":            { "total": 6,   "automated": 0,   "manual": 6 },
-    "iec62443":          { "total": 11,  "automated": 0,   "manual": 11 },
+    "iso27k":            { "total": 9, "automated": 0, "manual": 9 },
+    "iec62443":          { "total": 13, "automated": 0, "manual": 13 },
     "common-criteria":   { "total": 16,   "automated": 16,   "manual": 0 },
     "gdpr":              { "total": 3,   "automated": 3,   "manual": 0 }
   }

@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import webbrowser
+from functools import partial
 from pathlib import Path
-from typing import TYPE_CHECKING, Optional
+from typing import TYPE_CHECKING, Any, Callable, Optional
 
 from PySide6.QtCore import QModelIndex, QPersistentModelIndex, QRectF, Qt, QTimer
 from PySide6.QtGui import QColor, QFont, QPainter, QPen
@@ -15,6 +17,7 @@ from PySide6.QtWidgets import (
     QHeaderView,
     QLabel,
     QLineEdit,
+    QMessageBox,
     QStyle,
     QStyledItemDelegate,
     QStyleOptionViewItem,
@@ -24,7 +27,14 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from regretriever.engine import Document, documents_for, files_on_disk
+from regretriever.downloaders.supplied import AlreadyThere, SupplyError
+from regretriever.engine import (
+    Document,
+    Framework,
+    add_document,
+    documents_for,
+    files_on_disk,
+)
 from regretriever.gui import theme
 from regretriever.gui.selection import Picks, PlanItem, names_on_disk, plan, plural
 from regretriever.gui.widgets import button, children, label, top_items
@@ -35,6 +45,7 @@ if TYPE_CHECKING:
 KIND = Qt.ItemDataRole.UserRole  # ("group",) | ("fw", key) | ("section", key) | ("doc", key, name)
 ON_PC = Qt.ItemDataRole.UserRole + 1  # True: everything in this row is on this PC
 CHECKABLE = Qt.ItemFlag.ItemIsUserCheckable | Qt.ItemFlag.ItemIsEnabled
+DOCUMENT_FILES = "Documents (*.pdf *.docx *.doc *.xlsx *.xls *.pptx *.csv *.zip);;All files (*)"
 TRISTATE = CHECKABLE | Qt.ItemFlag.ItemIsAutoTristate
 
 
@@ -257,12 +268,23 @@ class LibraryView(QWidget):
                 group_item.setForeground(0, muted)
                 group_item.setFirstColumnSpanned(True)
                 group_item.setData(0, KIND, ("group", fw.group))
+                if fw.supplied:
+                    note = QTreeWidgetItem(
+                        group_item,
+                        ["Sold by their publisher, or behind a login. Get your copy, then add it."],
+                    )
+                    note.setFlags(Qt.ItemFlag.ItemIsEnabled)
+                    note.setForeground(0, muted)
+                    note.setFirstColumnSpanned(True)
             assert group_item is not None
             docs = self.docs.get(fw.key, [])
             here = self.on_disk.get(fw.key, set())
             have = sum(1 for d in docs if d.filename.lower() in here) if docs else len(here)
             here_docs += have
             here_fw += 1 if have else 0
+            if fw.supplied:
+                self._build_supplied(group_item, fw, docs, have, bold)
+                continue
             total = max(fw.expected, len([d for d in docs if not d.watched]))
             item = QTreeWidgetItem(
                 group_item,
@@ -335,6 +357,64 @@ class LibraryView(QWidget):
             self.tree.resizeColumnToContents(col)
         self._building = False
         self._update_summary()
+
+    def _build_supplied(
+        self,
+        group: QTreeWidgetItem,
+        fw: Framework,
+        docs: list[Document],
+        have: int,
+        bold: QFont,
+    ) -> None:
+        """A set whose documents the user adds: placeholders with buttons, nothing to tick."""
+        muted, good = QColor(theme.current.muted), QColor(theme.current.good)
+        count = f"{have} of {len(docs)} added" if fw.documents else f"{have} added"
+        item = QTreeWidgetItem(group, [fw.label, count, ""])
+        item.setFlags(Qt.ItemFlag.ItemIsEnabled)
+        item.setData(0, KIND, ("fw", fw.key))
+        item.setFont(0, bold)
+        item.setForeground(1, good if have else muted)
+        item.setTextAlignment(1, Qt.AlignmentFlag.AlignRight | _VCENTER)
+        what = "Add other files…" if fw.documents else "Add files…"
+        self._row_button(item, 2, what, f"{what[:-1]} to {fw.label}", partial(self._add_other, fw))
+        if not docs:  # no placeholders to carry the link
+            item.setText(1, "")
+            self._row_link(item, fw.get_from, fw.label)
+        here = self.on_disk.get(fw.key, set())
+        for d in docs:
+            added = d.filename.lower() in here
+            leaf = QTreeWidgetItem(item, [d.title, "", "" if d.placeholder else "Added"])
+            leaf.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemNeverHasChildren)
+            leaf.setData(0, KIND, ("doc", fw.key, d.filename.lower()))
+            leaf.setToolTip(0, f"{d.title}\n{d.filename}" if added else d.title)
+            leaf.setForeground(0, good if added else QColor(theme.current.text))
+            leaf.setForeground(2, good)
+            leaf.setTextAlignment(2, Qt.AlignmentFlag.AlignRight | _VCENTER)
+            if d.placeholder:
+                text = "Replace…" if added else "Add file…"
+                self._row_button(
+                    leaf, 2, text, f"{text[:-1]}: {d.title}", partial(self._add_one, fw, d, added)
+                )
+                if added:
+                    leaf.setText(1, "Added")
+                    leaf.setForeground(1, good)
+                    leaf.setTextAlignment(1, Qt.AlignmentFlag.AlignRight | _VCENTER)
+                else:
+                    self._row_link(leaf, d.get_from, d.title)
+
+    def _row_button(
+        self, item: QTreeWidgetItem, column: int, text: str, spoken: str, run: Callable[[], Any]
+    ) -> None:
+        b = button(text, "link")
+        b.setAccessibleName(spoken)
+        b.clicked.connect(lambda _checked=False: run())
+        b.setEnabled(column != 2 or not self.win.job_running)  # adding waits for a download
+        self.tree.setItemWidget(item, column, b)
+
+    def _row_link(self, item: QTreeWidgetItem, url: str, title: str) -> None:
+        self._row_button(
+            item, 1, "Where to get it", f"Where to get {title}", partial(webbrowser.open, url)
+        )
 
     @staticmethod
     def _have_text(have: int, total: int) -> str:
@@ -469,7 +549,8 @@ class LibraryView(QWidget):
         if items and not missing and have:
             notes.append("use Check for updates to look for newer versions")
         self.download_sub.setText(" · ".join(notes))
-        self.update_btn.setEnabled(any(self.on_disk.values()) and not self.win.job_running)
+        here = any(self.on_disk.get(fw.key) for fw in self._fetched())
+        self.update_btn.setEnabled(here and not self.win.job_running)
 
     # --- actions ---------------------------------------------------------------------
 
@@ -480,6 +561,42 @@ class LibraryView(QWidget):
         if picked:
             self.win.set_folder(Path(picked))
 
+    def _fetched(self) -> list[Framework]:
+        """The frameworks RegRetriever downloads, without the ones the user supplies."""
+        return [fw for fw in self.win.frameworks if not fw.supplied]
+
+    def _add_one(self, fw: Framework, doc: Document, replace: bool) -> None:
+        picked, _ = QFileDialog.getOpenFileName(
+            self, f"Your copy of {doc.title}", str(Path.home()), DOCUMENT_FILES
+        )
+        if picked and self._file_it(fw, Path(picked), doc.placeholder, replace):
+            self.refresh()
+
+    def _add_other(self, fw: Framework) -> None:
+        picked, _ = QFileDialog.getOpenFileNames(
+            self, f"Add files to {fw.label}", str(Path.home()), DOCUMENT_FILES
+        )
+        if [name for name in picked if self._file_it(fw, Path(name))]:
+            self.refresh()
+
+    def _file_it(
+        self, fw: Framework, source: Path, placeholder: str = "", replace: bool = False
+    ) -> bool:
+        """Copy one of the user's files into the folder. Says what went wrong, if anything."""
+        if self.win.job_running:  # the download writes the same record of files
+            return False
+        try:
+            add_document(self.win.folder, fw, source, placeholder, replace)
+            return True
+        except AlreadyThere as exc:
+            answer = QMessageBox.question(self, "Replace the file?", f"{exc} Replace it?")
+            return answer == QMessageBox.StandardButton.Yes and self._file_it(
+                fw, source, placeholder, True
+            )
+        except (SupplyError, OSError) as exc:
+            QMessageBox.warning(self, "The file was not added", str(exc))
+            return False
+
     def _download(self) -> None:
         work = [(p.framework, p.wanted) for p in self.plan() if p.missing]
         if work:
@@ -487,7 +604,7 @@ class LibraryView(QWidget):
             self.win.start_job(work)
 
     def _check_updates(self) -> None:
-        have: Work = [(fw, None) for fw in self.win.frameworks if self.on_disk.get(fw.key)]
+        have: Work = [(fw, None) for fw in self._fetched() if self.on_disk.get(fw.key)]
         if have:
             self.picks = self.read_picks()
             self.win.start_job(have, check_only=True)

@@ -129,7 +129,7 @@ def test_window_lists_every_framework_and_the_nist_series(qt_app, tmp_path):
 
     win = MainWindow(Settings(data_folder=str(tmp_path / "data"), refresh_catalog_on_start=False))
     lib = win.library
-    assert set(lib.fw_items) == {fw.key for fw in win.frameworks}
+    assert set(lib.fw_items) == {fw.key for fw in win.frameworks if not fw.supplied}
     nist = lib.fw_items["nist-finals"]
     series = [nist.child(i).text(0) for i in range(nist.childCount())]
     assert "SP 800" in series and "FIPS" in series

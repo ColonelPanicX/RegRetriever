@@ -103,6 +103,9 @@ class FrameworkSource:
     documents: tuple[DocumentEntry, ...] = ()
     probe_base: Optional[str] = None
     extra_pages: tuple[str, ...] = ()  # more pages to read links from, after source_page
+    # True: behind a payment, license or login, so the user adds their own copies. The
+    # documents are then placeholders, and their URLs say where to get each one.
+    supplied: bool = False
 
     @property
     def verified(self) -> Optional[str]:
@@ -200,6 +203,7 @@ def parse_catalog(raw: dict, origin: str = "bundled") -> Catalog:
             source_page=_check_url(entry.get("source_page"), f"{where} source_page"),
             discovery=discovery,
             documents=tuple(docs),
+            supplied=entry.get("supplied") is True,
             probe_base=_check_url(probe_base, f"{where} probe_base") if probe_base else None,
             extra_pages=tuple(
                 _check_url(u, f"{where} extra page") for u in entry.get("extra_pages", [])

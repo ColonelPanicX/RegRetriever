@@ -19,6 +19,7 @@ from typing import Any, Optional
 
 from regretriever import engine
 from regretriever.catalog import is_offline
+from regretriever.downloaders.supplied import AlreadyThere
 from regretriever.settings import load_settings, save_settings
 
 OK, PROBLEMS, USAGE, STOPPED = 0, 1, 2, 130
@@ -30,6 +31,7 @@ EPILOG = """examples:
   regretriever get cmmc hipaa                download two frameworks, or update them
   regretriever get nist-finals --only "*800-53*"   just the matching documents
   regretriever get --all --folder /srv/docs  everything, into another folder
+  regretriever add iso27k my-copy.pdf --as ISO-IEC-27001   file a standard you bought
 
 exit codes: 0 all fine, 1 some documents failed, 2 wrong command, 130 stopped with Ctrl+C
 """
@@ -79,6 +81,14 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--quiet", action="store_true", help="print only the summary and problems")
 
+    p = sub.add_parser(
+        "add", parents=[shared], help="file your own copy of a document RegRetriever cannot fetch"
+    )
+    p.add_argument("framework", help="a framework under 'Documents you supply'")
+    p.add_argument("file", type=Path, help="your copy; it is copied, not moved")
+    p.add_argument("--as", dest="document", metavar="NAME", help="which document it is, as listed")
+    p.add_argument("--replace", action="store_true", help="replace the copy already there")
+
     p = sub.add_parser("folder", help="show the folder documents are saved in, or change it")
     p.add_argument("path", nargs="?", type=Path, help="save documents here from now on")
     return parser
@@ -114,6 +124,8 @@ def _rows(folder: Path, fw: engine.Framework) -> list[dict[str, Any]]:
                 "file": doc.filename,
                 "section": doc.section,
                 "published": not doc.watched,
+                "supplied_by_you": fw.supplied,
+                "get_from": doc.get_from or None,
                 "path": str(path) if path else None,
             }
         )
@@ -124,6 +136,8 @@ def _print_rows(rows: list[dict[str, Any]], with_framework: bool = False) -> Non
     for row in rows:
         mark = "x" if row["path"] else " "
         note = "" if row["published"] or row["path"] else "  (not published right now)"
+        if row["supplied_by_you"] and not row["path"]:
+            note = "  (you supply this)"
         print(f"  [{mark}] {row['title']}{note}")
         where = f"{row['framework']}: " if with_framework else ""
         if with_framework or row["file"] != row["title"]:
@@ -142,6 +156,10 @@ def _list(args: argparse.Namespace, folder: Path) -> int:
             have = sum(1 for r in rows[fw.key] if r["path"])
             print(f"{fw.label} ({fw.key}): {have:,} of {len(rows[fw.key]):,} here")
             _print_rows(rows[fw.key])
+            if fw.supplied:
+                print(f"  Get them from {fw.get_from}")
+                name = " --as NAME" if fw.documents else ""
+                print(f"  then: regretriever add {fw.key} FILE{name}")
         return OK
 
     summary = [
@@ -151,6 +169,7 @@ def _list(args: argparse.Namespace, folder: Path) -> int:
             "group": fw.group,
             "documents": fw.expected,
             "here": len(engine.files_on_disk(folder, fw)),
+            "supplied_by_you": fw.supplied,
         }
         for fw in known
     ]
@@ -270,7 +289,13 @@ def _get(args: argparse.Namespace, folder: Path) -> int:
     if bool(args.framework) == args.all:
         return _fail("name the frameworks to download, or use --all. Run 'regretriever list'.")
     known = engine.frameworks(online=True)
-    chosen = known if args.all else _pick(known, args.framework)
+    chosen = [f for f in known if not f.supplied] if args.all else _pick(known, args.framework)
+    yours = [fw for fw in chosen if fw.supplied]
+    if yours:
+        return _fail(
+            f"{yours[0].label} cannot be downloaded: it is sold or behind a login. Get it from "
+            f"{yours[0].get_from}, then run 'regretriever add {yours[0].key} FILE'."
+        )
     wanted = None
     if args.only:
         wanted = _wanted(folder, chosen, args.only)
@@ -330,6 +355,30 @@ def _summary(results: engine.JobResults) -> int:
     return PROBLEMS if bad else OK
 
 
+# --- add ----------------------------------------------------------------------------
+
+
+def _add(args: argparse.Namespace, folder: Path) -> int:
+    (fw,) = _pick(engine.frameworks(online=True), [args.framework])
+    placeholder = ""
+    if args.document:
+        asked = args.document.lower()
+        names = {Path(d.placeholder).stem.lower(): d.placeholder for d in fw.documents}
+        placeholder = names.get(asked) or names.get(Path(asked).stem, "")
+        if not placeholder:
+            return _fail(f"{fw.key} lists no {args.document}. Run 'regretriever list {fw.key}'.")
+    try:
+        path = engine.add_document(
+            folder, fw, args.file.expanduser(), placeholder, replace=args.replace
+        )
+    except AlreadyThere as exc:
+        return _fail(f"{exc} Use --replace to replace it.")
+    except OSError as exc:
+        return _fail(f"{args.file} could not be copied: {exc}")
+    print(f"Added: {path}")
+    return OK
+
+
 # --- folder and entry point -----------------------------------------------------------
 
 
@@ -362,7 +411,7 @@ def run(argv: Optional[list[str]] = None) -> int:
         settings.refresh_catalog_on_start = False
     engine.apply_settings(settings)
     folder = args.folder.expanduser().resolve() if args.folder else settings.folder
-    commands = {"list": _list, "search": _search, "get": _get}
+    commands = {"list": _list, "search": _search, "get": _get, "add": _add}
     try:
         return commands[args.command](args, folder)
     except ValueError as exc:

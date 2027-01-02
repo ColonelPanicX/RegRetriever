@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "regretriever"
-version = "0.4.0-alpha.9"
+version = "0.4.0-alpha.10"
 description = "Download cybersecurity compliance documents from their publishers and keep them current"
 readme = "README.md"
 license = "Apache-2.0"
@@ -23,11 +23,6 @@ regretriever-gui = "regretriever.gui:main"
 [project.optional-dependencies]
 gui = [
     "PySide6-Essentials>=6.8",
-]
-# The retired text interface and its Markdown converter: python -m regretriever.tui
-legacy = [
-    "pymupdf>=1.24",
-    "textual>=8.2.3",
 ]
 
 [tool.setuptools.packages.find]
@@ -54,7 +49,7 @@ warn_return_any = true
 warn_unused_configs = true
 
 [[tool.mypy.overrides]]
-module = ["fitz", "bs4"]
+module = ["bs4"]
 ignore_missing_imports = true
 
 # Downloaders have pre-existing bs4 AttributeValueList type issues — Phase 2 scope
