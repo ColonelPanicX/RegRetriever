@@ -21,13 +21,15 @@ you the source material and tells you where it came from. It does not judge comp
 
 ## What it does today
 
-- **Desktop app** (Windows; also runs from source on Linux and macOS), built with Qt. Tick
+- **Desktop app** for Windows and Linux (also runs from source on macOS), built with Qt. Tick
   whole frameworks, a series (NIST SP 800, FIPS and so on) or single documents, press
   Download, and everything lands in one folder: `Documents\RegRetriever` by default. Only
   documents not already on the PC are downloaded. Shows progress with a Cancel button, then
   the results straight away, with an Open folder button for each framework; failures are
   explained in plain English and stay ticked for a one-click retry. Dark, light or system
   appearance, and full keyboard and screen reader support.
+- **Command line** for Windows and Linux, on the same engine and settings: list, search and
+  download from a terminal or a script.
 - **Thirty-five frameworks**, each rebuilt and checked against the live publisher sites since
   December 2026 (see the table below). A full run is roughly 1,600 files and 3 GB, most of
   it the DISA STIG library.
@@ -144,14 +146,9 @@ everything else.
   documents you supply marked as such.
 - **Check for updates:** pick up new and revised documents at the same URL while keeping
   the previous copy; a notice when a newer RegRetriever is out.
-- **Command line:** a plain command-line front end on the same engine as the desktop app,
-  replacing the current text interface.
-- **Search** the catalog by title or keyword before downloading.
+- **Search** the catalog by title or keyword in the desktop app, as the command line does.
 - **Weekly link check:** an automated check of every catalog URL that opens an issue when
   one breaks.
-- **Builds for Windows, macOS and Linux** made automatically for each release. The apps
-  will stay unsigned, so Windows SmartScreen and macOS Gatekeeper ask once before the
-  first run.
 - **Later:** optional conversion of downloaded documents to Markdown, control-level lookup
   and a read-only MCP server for AI tools. Downloading will never depend on any of these.
 
@@ -178,22 +175,44 @@ Download the latest pre-release zip from
 [Releases](https://github.com/ColonelPanicX/RegRetriever/releases), extract it, and run
 `RegRetriever.exe` from the extracted `RegRetriever` folder.
 
-To build it yourself, run this on Windows from the repository root after
-`uv sync --extra gui`:
+It needs no installation or admin rights. Keep the whole folder together, not just the
+`.exe`. The app is not signed, so Windows SmartScreen will warn the first time it runs.
 
-```powershell
-.\packaging\build-windows.ps1
+### Linux app
+
+Download `RegRetriever-<version>-linux-x86_64.tar.gz`, extract it, and run `RegRetriever` in
+the extracted folder. For 64-bit Intel and AMD systems from 2022 or later (glibc 2.35), such
+as Ubuntu 22.04 or Debian 12.
+
+### Command line
+
+Download the `regretriever-cli` archive for your system and run `regretriever` from the
+extracted folder, or use `uv run regretriever` from source. It has no desktop libraries, so it
+suits servers and scheduled jobs.
+
+```bash
+regretriever list                               # every framework, and how much of it you have
+regretriever list cmmc                          # the documents in one framework
+regretriever search "zero trust"                # find documents by title or file name
+regretriever get cmmc hipaa                     # download two frameworks, or update them
+regretriever get nist-finals --only "*800-53*"  # just the matching documents
+regretriever get --all --folder /srv/docs       # everything, into another folder
+regretriever folder /srv/docs                   # save documents here from now on
 ```
 
-It produces `dist\RegRetriever\RegRetriever.exe` (one folder). Copy the
-whole `RegRetriever` folder, not just the `.exe`. It needs no installation or admin rights.
-The app is not signed yet, so Windows SmartScreen will warn the first time it runs.
+`list` and `search` take `--json` for scripts. `get` ends with exit code 0 when all is well, 1
+when some documents failed, 2 for a wrong command and 130 when stopped with Ctrl+C.
 
-### Text interface (legacy)
+### Building the apps
 
-`uv run regretriever` opens the older terminal interface. It still lists all 37
-frameworks, including the ones not yet re-checked, which may fail. It will be replaced by
-the command-line front end on the roadmap.
+GitHub Actions builds and tests all four packages (see `.github/workflows/build.yml`). To
+build one yourself, on the system it is for:
+
+```bash
+uv sync --extra gui
+uv pip install "pyinstaller>=6.10"
+uv run --no-sync python packaging/build.py app    # or: cli
+```
 
 ## Where files go
 
@@ -245,14 +264,14 @@ open a pull request.
 - **Some DoD sites** (`media.defense.gov`, parts of `dodcio.defense.gov`) refuse automated
   access from some networks. RegRetriever reports these clearly rather than saving a bad
   file.
-- **Normalization:** the legacy text interface can convert PDFs, HTML and OSCAL JSON to
-  Markdown and JSON. The desktop app does not, and that converter will be replaced (see
-  the roadmap).
+- **Normalization:** converting documents to Markdown is not offered. The converter in the
+  retired text interface (`uv sync --extra legacy`, then `python -m regretriever.tui`) will be
+  replaced (see the roadmap).
 
 ## Development
 
 ```bash
-uv sync --extra gui
+uv sync --all-extras
 uv run ruff check regretriever/ scripts/
 uv run black --check regretriever/ scripts/
 uv run mypy regretriever/
@@ -266,9 +285,9 @@ changes have been tested.
 
 Apache License 2.0. See [LICENSE](LICENSE).
 
-The desktop app uses Qt for Python (PySide6) under the GNU LGPL version 3. The Windows
-app ships Qt as separate library files, with the license texts and a notice
-(`THIRD-PARTY-NOTICES.txt`) next to `RegRetriever.exe`.
+The desktop app uses Qt for Python (PySide6) under the GNU LGPL version 3. The packaged
+apps ship Qt as separate library files, with the license texts and a notice
+(`THIRD-PARTY-NOTICES.txt`) next to the program.
 
 The license covers RegRetriever's code only. Documents retrieved with RegRetriever remain
 under their publishers' terms.

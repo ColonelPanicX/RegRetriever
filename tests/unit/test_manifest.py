@@ -143,16 +143,20 @@ def test_load_manifest_returns_manifest(tmp_path: Path, monkeypatch: pytest.Monk
 
 
 @pytest.mark.unit
-def test_load_manifest_uses_valid_cache(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.mark.parametrize("cached, used", [("2999-01-01", True), ("2026-04-17", False)])
+def test_load_manifest_takes_the_newest(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, cached: str, used: bool
+) -> None:
+    """An older cached copy must not override the counts a newer app came with."""
     cache_file = tmp_path / "cache.json"
-    cache_file.write_text(json.dumps(_VALID_RAW), encoding="utf-8")
+    cache_file.write_text(json.dumps({**_VALID_RAW, "updated": cached}), encoding="utf-8")
 
+    monkeypatch.delenv("REGRETRIEVER_OFFLINE")
     monkeypatch.setattr("regretriever.manifest._CACHE_FILE", cache_file)
     monkeypatch.setattr("regretriever.manifest._CACHE_DIR", tmp_path)
     monkeypatch.setattr("regretriever.manifest._fetch_remote", lambda: None)
 
-    manifest = load_manifest()
-    assert manifest.updated == "2026-04-17"
+    assert (load_manifest().updated == cached) is used
 
 
 @pytest.mark.unit
@@ -163,6 +167,7 @@ def test_load_manifest_ignores_stale_cache(tmp_path: Path, monkeypatch: pytest.M
     stale_mtime = time.time() - (_CACHE_TTL_HOURS + 1) * 3600
     os.utime(cache_file, (stale_mtime, stale_mtime))
 
+    monkeypatch.delenv("REGRETRIEVER_OFFLINE")
     monkeypatch.setattr("regretriever.manifest._CACHE_FILE", cache_file)
     monkeypatch.setattr("regretriever.manifest._CACHE_DIR", tmp_path)
     monkeypatch.setattr("regretriever.manifest._fetch_remote", lambda: None)
@@ -181,6 +186,7 @@ def test_load_manifest_ignores_wrong_schema_cache(
     cache_file = tmp_path / "cache.json"
     cache_file.write_text(json.dumps(bad_cache), encoding="utf-8")
 
+    monkeypatch.delenv("REGRETRIEVER_OFFLINE")
     monkeypatch.setattr("regretriever.manifest._CACHE_FILE", cache_file)
     monkeypatch.setattr("regretriever.manifest._CACHE_DIR", tmp_path)
     monkeypatch.setattr("regretriever.manifest._fetch_remote", lambda: None)

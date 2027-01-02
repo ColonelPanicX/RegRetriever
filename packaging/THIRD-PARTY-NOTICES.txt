@@ -10,10 +10,14 @@ Qt for Python (PySide6 and Shiboken6)
   Version: see the PySide6 version in the "Qt version" line below.
   Source code: https://code.qt.io/cgit/pyside/pyside-setup.git/ and
   https://download.qt.io/official_releases/QtForPython/
-  The Qt libraries are shipped as separate files in the app folder (_internal\PySide6).
+  The Qt libraries are shipped as separate files in the app folder (_internal/PySide6 and _internal).
   You may replace them with your own build of the same Qt version.
 
 Playwright for Python - Apache License 2.0 - https://github.com/microsoft/playwright-python
 Requests - Apache License 2.0 - https://github.com/psf/requests
 Beautiful Soup - MIT License - https://www.crummy.com/software/BeautifulSoup/
 Python - Python Software Foundation License - https://www.python.org/
+
+On Linux the app folder also holds copies of the system libraries Qt needs (X11, XCB,
+Fontconfig, FreeType, GLib and others), unchanged from the Ubuntu release the app was built
+on. Their licenses and source code: https://packages.ubuntu.com/

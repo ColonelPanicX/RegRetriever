@@ -255,7 +255,7 @@ def _fetch_remote() -> Optional[Catalog]:
         return None
 
 
-def _offline() -> bool:
+def is_offline() -> bool:
     return os.environ.get("REGRETRIEVER_OFFLINE", "").strip().lower() in {"1", "true", "yes"}
 
 
@@ -279,7 +279,7 @@ def load_catalog() -> Catalog:
     to reload.
     """
     candidates = [_load_bundled()]
-    if not _offline():
+    if not is_offline():
         newer = _load_cached() or _fetch_remote()
         if newer is not None:
             candidates.append(newer)

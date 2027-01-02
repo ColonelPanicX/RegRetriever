@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os
 import sys
 import threading
 from pathlib import Path
@@ -24,7 +23,6 @@ from PySide6.QtWidgets import (
 )
 
 from regretriever import engine
-from regretriever.downloaders.base import set_browser_fallback
 from regretriever.gui import theme
 from regretriever.gui.library import LibraryView
 from regretriever.gui.results_view import ResultsView
@@ -53,7 +51,7 @@ class MainWindow(QMainWindow):
     def __init__(self, settings: Optional[Settings] = None) -> None:
         super().__init__()
         self.settings = settings or load_settings()
-        _apply_environment(self.settings)
+        engine.apply_settings(self.settings)
         self.setWindowTitle("RegRetriever")
         self.resize(1200, 760)
         self.setMinimumSize(1040, 660)
@@ -168,7 +166,7 @@ class MainWindow(QMainWindow):
     def change_setting(self, key: str, value: Any) -> None:
         setattr(self.settings, key, value)
         save_settings(self.settings)
-        _apply_environment(self.settings)
+        engine.apply_settings(self.settings)
         if key == "appearance":
             self.restyle()
 
@@ -267,14 +265,6 @@ class MainWindow(QMainWindow):
             assert self.job is not None
             self.job.join(timeout=15)
         event.accept()
-
-
-def _apply_environment(settings: Settings) -> None:
-    set_browser_fallback(settings.browser_fallback)
-    if settings.refresh_catalog_on_start:
-        os.environ.pop("REGRETRIEVER_OFFLINE", None)
-    else:
-        os.environ["REGRETRIEVER_OFFLINE"] = "1"
 
 
 def _us_date(iso: str) -> str:

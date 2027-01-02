@@ -1292,22 +1292,24 @@ wheels = [
 
 [[package]]
 name = "regretriever"
-version = "0.4.0a8"
+version = "0.4.0a9"
 source = { editable = "." }
 dependencies = [
     { name = "beautifulsoup4" },
     { name = "playwright" },
-    { name = "pymupdf", version = "1.26.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
-    { name = "pymupdf", version = "1.27.2.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
     { name = "requests", version = "2.32.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
     { name = "requests", version = "2.33.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
-    { name = "textual" },
 ]
 
 [package.optional-dependencies]
 gui = [
     { name = "pyside6-essentials", version = "6.10.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
     { name = "pyside6-essentials", version = "6.12.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
+]
+legacy = [
+    { name = "pymupdf", version = "1.26.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
+    { name = "pymupdf", version = "1.27.2.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
+    { name = "textual" },
 ]
 
 [package.dev-dependencies]
@@ -1328,12 +1330,12 @@ dev = [
 requires-dist = [
     { name = "beautifulsoup4", specifier = ">=4.12" },
     { name = "playwright", specifier = ">=1.44" },
-    { name = "pymupdf", specifier = ">=1.24" },
+    { name = "pymupdf", marker = "extra == 'legacy'", specifier = ">=1.24" },
     { name = "pyside6-essentials", marker = "extra == 'gui'", specifier = ">=6.8" },
     { name = "requests", specifier = ">=2.31" },
-    { name = "textual", specifier = ">=8.2.3" },
+    { name = "textual", marker = "extra == 'legacy'", specifier = ">=8.2.3" },
 ]
-provides-extras = ["gui"]
+provides-extras = ["gui", "legacy"]
 
 [package.metadata.requires-dev]
 dev = [
