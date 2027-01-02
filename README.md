@@ -28,8 +28,8 @@ you the source material and tells you where it came from. It does not judge comp
   the results straight away, with an Open folder button for each framework; failures are
   explained in plain English and stay ticked for a one-click retry. Dark, light or system
   appearance, and full keyboard and screen reader support.
-- **Twenty-nine frameworks**, each rebuilt and checked against the live publisher sites since
-  December 2026 (see the table below). A full run is roughly 1,200 files and 3 GB, most of
+- **Thirty-four frameworks**, each rebuilt and checked against the live publisher sites since
+  December 2026 (see the table below). A full run is roughly 1,300 files and 3 GB, most of
   it the DISA STIG library.
 - **Reliable downloads.** Retries with backoff on rate limits and server errors, a headless
   browser fallback for sites that block plain HTTP clients, and a file check before
@@ -51,6 +51,7 @@ you the source material and tells you where it came from. It does not judge comp
 | NIST | Risk Management Framework (RMF): core publications, step-by-step guides, roles, control baselines | csrc.nist.gov, nvlpubs.nist.gov |
 | NIST | OSCAL content: SP 800-53, 800-171, 800-172, CSF 2.0, SSDF and AI RMF as machine-readable JSON, with the 800-53B baselines | github.com/usnistgov |
 | FedRAMP | FedRAMP 20x rules and Rev. 5 templates | fedramp.gov |
+| FedRAMP | GovRAMP (formerly StateRAMP): assessment framework, control matrices, overlays, templates and guides | govramp.org |
 | DoD / Defense | CMMC program documents and 32 CFR Part 170 | dowcio.war.gov, cyberab.org, govinfo.gov |
 | DoD / Defense | DFARS / FAR cybersecurity, CUI, cloud and supply-chain clauses (32 sections) | ecfr.gov (eCFR API) |
 | DoD / Defense | DISA SRG/STIG Library Compilation | cyber.mil |
@@ -68,12 +69,16 @@ you the source material and tells you where it came from. It does not judge comp
 | CISA | Zero Trust Maturity Model | cisa.gov |
 | Threat Intel | MITRE ATT&CK: Enterprise, ICS and Mobile (STIX data and spreadsheets), philosophy papers | attack.mitre.org, github.com |
 | Frameworks | OWASP Application Security Verification Standard (ASVS), as PDF, Word, CSV and JSON | github.com/OWASP |
+| Frameworks | CIS Critical Security Controls v8: all 18 Controls with Safeguards and how to measure them | cisecurity.org |
+| Frameworks | CSA Cloud Controls Matrix and CAIQ 4.1, implementation guidelines, machine-readable files | cloudsecurityalliance.org |
+| Frameworks | Common Criteria: CC:2022, CEM:2022 and errata, and v3.1 Release 5 | commoncriteriaportal.org |
 | Policy / Regulatory | OMB memoranda on cybersecurity, privacy and AI now in force, Circular A-130 | whitehouse.gov, archives.gov |
 | Policy / Regulatory | Executive orders on cybersecurity, CUI and classified information | federalregister.gov, govinfo.gov |
 | Policy / Regulatory | CJIS Security Policy, Requirements Companion Document, use cases | le.fbi.gov |
 | Policy / Regulatory | Section 508: ICT standards (36 CFR Part 1194), WCAG 2.0, law, buying, authoring and testing guides, VPAT | ecfr.gov, section508.gov, access-board.gov, w3.org |
 | Policy / Regulatory | HIPAA Security, Breach Notification and Privacy Rules, HHS summaries | ecfr.gov, hhs.gov |
 | Policy / Regulatory | FTC Safeguards Rule (16 CFR Part 314) and FTC guides | ecfr.gov, ftc.gov |
+| Policy / Regulatory | GDPR: consolidated and as adopted, enforcement procedures | publications.europa.eu |
 
 Notes:
 
@@ -102,6 +107,13 @@ Notes:
 - **CNSS:** only what cnss.gov offers to the public; documents marked FOUO are not. The site's
   certificate comes from the DoD's own authority, so RegRetriever carries the DoD root
   certificate to check it, and uses it for that site only.
+- **CIS Controls:** the Controls Assessment Specification from CIS's documentation site, under
+  CC BY-NC-ND 4.0. The formatted v8.1 document needs a sign-up, so it is not fetched.
+- **CSA CCM:** free for internal reference; CSA requires a license for commercial use. The
+  auditing guidelines and the AI Controls Matrix need a login, so they are not fetched.
+- **Common Criteria** v3.1 Release 5 stays while the transition to CC:2022 runs, until
+  12/31/2027.
+- **GovRAMP:** the organization's bylaws, charters and fee schedule are left out.
 - **OMB memos and executive orders** that were rescinded or revoked are left out.
 - **Section 508:** the standards build in WCAG 2.0 Level A and AA, so that is the version
   included. The VPAT form is published by the Information Technology Industry Council.
@@ -113,12 +125,11 @@ decided.
 
 ### More frameworks
 
-The code base still contains older downloaders for 11 more frameworks. Each one will
+The code base still contains older downloaders for 6 more frameworks. Each one will
 be re-checked against its live site and moved to the source catalog before the app offers
 it. Planned order:
 
-1. **Other public sources:** NSA cybersecurity advisories, GovRAMP, CIS Controls, CSA Cloud
-   Controls Matrix, GDPR, Common Criteria.
+1. **Other public sources:** NSA cybersecurity advisories.
 2. **Documents you supply:** standards behind a paywall or login (ISO/IEC 27000 series, IEC
    62443, PCI DSS, SOC 2, CIS Benchmarks). RegRetriever will never bypass a paywall or
    login. Instead it will recognize these files when you add them to the folder and track
