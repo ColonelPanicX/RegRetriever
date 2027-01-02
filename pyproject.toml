@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "regretriever"
-version = "0.4.0-alpha.6"
+version = "0.4.0-alpha.7"
 description = "Download cybersecurity compliance documents from their publishers and keep them current"
 readme = "README.md"
 license = "Apache-2.0"
@@ -32,7 +32,7 @@ where = ["."]
 include = ["regretriever*"]
 
 [tool.setuptools.package-data]
-regretriever = ["data/*.json", "gui/assets/*.svg", "gui/assets/*.png", "gui/assets/*.ico"]
+regretriever = ["data/*.json", "data/*.pem", "gui/assets/*.svg", "gui/assets/*.png", "gui/assets/*.ico"]
 
 [tool.ruff]
 target-version = "py39"

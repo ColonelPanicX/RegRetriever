@@ -1,83 +1,123 @@
-"""Cybersecurity Executive Orders downloader.
+"""Executive orders on cybersecurity, as published in the Federal Register.
 
-Downloads PDF text of cybersecurity-relevant Executive Orders from the
-Federal Register. Uses the Federal Register JSON API to discover the PDF
-URL for each known document number, with a direct-URL fallback.
+Source (surveyed 01.01.2027): the Federal Register API. It gives each order's official PDF
+(on govinfo.gov) and the National Archives' notes on what later happened to it. The catalog
+lists the orders. Each run asks for two things:
 
-Curated EO list (document numbers from federalregister.gov):
-  - EO 14028 — Improving the Nation's Cybersecurity (May 2021)
-  - EO 14144 — Strengthening and Promoting Innovation in the Nation's
-               Cybersecurity (January 2025)
+- the notes of the listed orders: one revoked since is left out, with a notice;
+- orders published since the survey whose title is about cybersecurity: they are added.
 
-Note: Additional EOs (e.g., sustaining select EO 14144 provisions, expected
-June 2025) should be added here when their Federal Register document numbers
-are confirmed.
+Left out on purpose: orders that mention cybersecurity only in passing, and revoked ones
+(EO 14110 on AI, EO 14141 on AI infrastructure).
 """
 
 from __future__ import annotations
 
+import json
+import re
 from pathlib import Path
-from typing import TYPE_CHECKING, Optional
+from typing import TYPE_CHECKING, Any, Optional
+from urllib.parse import urlencode
 
-import requests
+from regretriever.catalog import DocumentEntry
+
+from .base import DownloadResult, FetchError, fetch_text, sanitize_filename
+from .pages import Listing, run_page_capture
 
 if TYPE_CHECKING:
     from regretriever.state import StateFile
 
-from .base import (
-    REQUEST_TIMEOUT,
-    USER_AGENT,
-    DownloadResult,
-    download_file,
-)
+CATALOG_KEY = "executive-orders"
+API = "https://www.federalregister.gov/api/v1/documents"
+SURVEYED = "2027-01-01"  # orders up to this date were looked at by hand
+FIELDS = ("executive_order_number", "title", "document_number", "pdf_url", "executive_order_notes")
 
-FR_API_BASE = "https://www.federalregister.gov/api/v1/documents"
-FR_PDF_BASE = "https://www.federalregister.gov/documents/full_text/pdf"
-
-# (doc_number, short_label, output_filename)
-KNOWN_EOS: list[tuple[str, str, str]] = [
-    (
-        "2021-10460",
-        "EO 14028 — Improving the Nation's Cybersecurity",
-        "EO-14028-Improving-Nations-Cybersecurity.pdf",
-    ),
-    (
-        "2025-01470",
-        "EO 14144 — Strengthening and Promoting Innovation in the Nation's Cybersecurity",
-        "EO-14144-Strengthening-Nations-Cybersecurity.pdf",
-    ),
-]
+_REVOKED = re.compile(r"^(?:Revoked|Superseded) by:?\s*(.+)$", re.MULTILINE)
+_ABOUT_CYBER = re.compile(r"\bcyber|cryptograph|information security", re.IGNORECASE)
 
 
-# ---------------------------------------------------------------------------
-# Federal Register API helpers
-# ---------------------------------------------------------------------------
+def keep(_url: str, _text: str) -> bool:
+    """The Federal Register's page is not read for links: the API answers."""
+    return False
 
 
-def _get_pdf_url(doc_number: str) -> str:
-    """Resolve the PDF URL for a Federal Register document number.
+def number_of(filename: str) -> str:
+    """ "EO-14028-Improving....pdf" -> "14028"."""
+    match = re.match(r"EO-(\d+)", filename)
+    return match[1] if match else ""
 
-    Falls back to the known URL pattern if the API is unavailable.
-    """
-    api_url = f"{FR_API_BASE}/{doc_number}.json"
-    headers = {"User-Agent": USER_AGENT}
+
+def document_number(url: str) -> str:
+    """The Federal Register's number in an official PDF address: ".../2021-10460.pdf"."""
+    return Path(url).stem
+
+
+def _ask(address: str) -> list[dict[str, Any]]:
+    reply = json.loads(fetch_text(None, address))
+    return list(reply.get("results") or [])
+
+
+def listed_address(docs: tuple[DocumentEntry, ...]) -> str:
+    numbers = ",".join(document_number(d.url) for d in docs)
+    return f"{API}/{numbers}.json?{urlencode([('fields[]', f) for f in FIELDS])}"
+
+
+def newer_address() -> str:
+    query = [
+        ("conditions[type][]", "PRESDOCU"),
+        ("conditions[presidential_document_type][]", "executive_order"),
+        ("conditions[term]", "cybersecurity"),
+        ("conditions[publication_date][gte]", SURVEYED),
+        ("per_page", "100"),
+        *(("fields[]", f) for f in FIELDS),
+    ]
+    return f"{API}.json?{urlencode(query)}"
+
+
+def read_listing(catalog_docs: tuple[DocumentEntry, ...]) -> Listing:
+    """The catalog's orders, less those revoked since, plus new ones on cybersecurity."""
     try:
-        resp = requests.get(api_url, headers=headers, timeout=REQUEST_TIMEOUT)
-        if resp.status_code == 200:
-            data = resp.json()
-            pdf_url = data.get("pdf_url") or data.get("full_text_xml_url")
-            if pdf_url and pdf_url.endswith(".pdf"):
-                return pdf_url
-    except requests.RequestException:
-        pass
-
-    # Fallback: construct direct PDF URL from known FR pattern
-    return f"{FR_PDF_BASE}/{doc_number}.pdf"
-
-
-# ---------------------------------------------------------------------------
-# Entry point
-# ---------------------------------------------------------------------------
+        status = _ask(listed_address(catalog_docs))
+        newer = _ask(newer_address())
+    except (FetchError, ValueError, AttributeError) as exc:
+        return Listing(
+            documents=catalog_docs,
+            names=frozenset(d.filename.lower() for d in catalog_docs),
+            live=frozenset(),
+            notice=(
+                f"Could not ask the Federal Register about newer or revoked orders, so the "
+                f"source catalog's list was used. ({exc})"
+            ),
+        )
+    revoked: dict[str, str] = {}
+    for order in status:
+        note = _REVOKED.search(order.get("executive_order_notes") or "")
+        if note:
+            revoked[str(order.get("executive_order_number"))] = note[1].strip()
+    documents = [d for d in catalog_docs if number_of(d.filename) not in revoked]
+    known = {number_of(d.filename) for d in catalog_docs}
+    for order in newer:
+        number, title = str(order.get("executive_order_number")), str(order.get("title"))
+        if number in known or not order.get("pdf_url") or not _ABOUT_CYBER.search(title):
+            continue
+        if _REVOKED.search(order.get("executive_order_notes") or ""):
+            continue
+        known.add(number)
+        documents.append(
+            DocumentEntry(
+                id=f"{CATALOG_KEY}/eo-{number}",
+                title=f"EO {number}: {title}",
+                filename=f"EO-{number}-{sanitize_filename(title).replace('_', '-')[:80]}.pdf",
+                url=str(order["pdf_url"]),
+            )
+        )
+    gone = "; ".join(f"EO {n} (by {by})" for n, by in revoked.items())
+    return Listing(
+        documents=tuple(documents),
+        names=frozenset(d.filename.lower() for d in (*catalog_docs, *documents)),
+        live=frozenset(),
+        notice=f"Revoked, so no longer downloaded: {gone}" if gone else "",
+    )
 
 
 def run(
@@ -86,38 +126,13 @@ def run(
     force: bool = False,
     state: Optional["StateFile"] = None,
 ) -> DownloadResult:
-    dest = output_dir / "executive-orders"
-    result = DownloadResult(framework="executive-orders")
-
-    # Resolve PDF URLs for each known EO
-    docs: list[tuple[str, str]] = []
-    for doc_number, label, filename in KNOWN_EOS:
-        try:
-            pdf_url = _get_pdf_url(doc_number)
-            docs.append((filename, pdf_url))
-        except Exception as exc:  # noqa: BLE001
-            result.errors.append((filename, f"Could not resolve URL for {label}: {exc}"))
-
-    if dry_run:
-        for filename, _url in docs:
-            target = dest / filename
-            if not force and target.exists() and target.stat().st_size > 0:
-                result.skipped.append(filename)
-            else:
-                result.downloaded.append(filename)
-        return result
-
-    dest.mkdir(parents=True, exist_ok=True)
-    session = requests.Session()
-
-    for filename, url in docs:
-        target = dest / filename
-        ok, msg = download_file(session, url, target, force=force, state=state)
-        if msg == "skipped":
-            result.skipped.append(filename)
-        elif ok:
-            result.downloaded.append(filename)
-        else:
-            result.errors.append((filename, f"{msg} ({url})"))
-
-    return result
+    return run_page_capture(
+        CATALOG_KEY,
+        output_dir,
+        CATALOG_KEY,
+        keep,
+        read_listing=read_listing,
+        dry_run=dry_run,
+        force=force,
+        state=state,
+    )
